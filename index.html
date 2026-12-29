@@ -168,6 +168,7 @@
           <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">IL / EL Terpisah • Anti Rancu</span>
           <span id="localBackupStatus" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">Auto-backup lokal: aktif</span>
           <span id="sheetsBackupStatus" class="hidden rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">Sheets: siap</span>
+          <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">v3.1 • by qaeudigital</span>
         </div>
         <h1 class="mt-2 text-lg font-bold tracking-tight text-slate-900 sm:text-2xl">Metadata &amp; Tracker Mikrostok + Canva Elements</h1>
         <p class="text-xs text-slate-600 sm:text-sm">Pemisahan <strong>IL vs EL</strong> otomatis + pelacakan <strong>Status Approval</strong>, <strong>Tanggal Upload</strong> &amp; <strong>Catatan</strong>.</p>
@@ -454,7 +455,11 @@
               <input id="autoBackupSheetsToggle" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
               <span>Aktifkan Auto-Backup ke Google Sheets saat menyimpan/ubah status</span>
             </label>
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700" title="Aktifkan hanya jika ingin menghapus aset lokal yang sudah dihapus di Sheets">
+                <input id="pullReplaceToggle" type="checkbox" class="h-3.5 w-3.5 rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+                <span>Timpa penuh</span>
+              </label>
               <button id="btnPullSheetsNow" type="button" class="rounded-xl border border-sky-300 bg-white px-4 py-2 text-xs font-bold text-sky-700 hover:bg-sky-50">Ambil / Update dari Sheets</button>
               <button id="btnBackupSheetsNow" type="button" class="rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white hover:bg-sky-700">Backup Sekarang</button>
             </div>
@@ -465,19 +470,19 @@
         <div class="mt-5 rounded-xl border border-slate-200 bg-slate-900 p-4 text-slate-100">
           <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-bold text-white">Kode Google Apps Script Siap Pakai (v3 Backup + Tarik Data)</div>
+              <div class="text-xs font-bold text-white">Kode Google Apps Script Siap Pakai (v3.1 Backup + Tarik Data Anti-Error Tanggal)</div>
               <div class="text-[11px] text-slate-300">Google Sheets → Extensions → Apps Script → Paste → Deploy Web App (Anyone)</div>
             </div>
             <button id="btnCopyAppsScript" type="button" class="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-slate-900 hover:bg-slate-100">Copy Kode Apps Script</button>
           </div>
           <pre id="appsScriptCode" class="max-h-56 overflow-auto rounded-lg bg-slate-950 p-3 font-mono text-[11px] leading-relaxed text-emerald-300">function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var payload = JSON.parse(e.postData.contents);
-  var rows = payload.rows || [];
+  var payload = JSON.parse((e &amp;&amp; e.postData &amp;&amp; e.postData.contents) || '{}');
+  var rows = Array.isArray(payload.rows) ? payload.rows : [];
   sheet.clearContents();
   sheet.appendRow(['Kode','Nama File','Tipe','Agensi','Status','Tanggal Upload','Catatan','Judul','Keyword']);
   rows.forEach(function(r) {
-    sheet.appendRow([r.kode, r.namaFile, r.tipe, r.agensi, r.status, r.tanggalUpload, r.catatan, r.judul, r.keyword]);
+    sheet.appendRow([r.kode || '', r.namaFile || '', r.tipe || 'IL', r.agensi || '', r.status || 'BELUM', r.tanggalUpload || '', r.catatan || '', r.judul || '', r.keyword || '']);
   });
   return ContentService.createTextOutput(JSON.stringify({ ok: true, count: rows.length }))
     .setMimeType(ContentService.MimeType.JSON);
@@ -490,20 +495,27 @@ function doGet(e) {
     return ContentService.createTextOutput(JSON.stringify({ ok: true, rows: [] }))
       .setMimeType(ContentService.MimeType.JSON);
   }
-  var headers = data[0];
+  var tz = Session.getScriptTimeZone();
   var rows = [];
   for (var i = 1; i &lt; data.length; i++) {
     var row = data[i];
+    var rawDate = row[5];
+    var dateStr = '';
+    if (rawDate instanceof Date) {
+      dateStr = Utilities.formatDate(rawDate, tz, 'yyyy-MM-dd');
+    } else if (rawDate) {
+      dateStr = String(rawDate).trim();
+    }
     rows.push({
-      kode: String(row[0] || ''),
-      namaFile: String(row[1] || ''),
-      tipe: String(row[2] || 'IL'),
-      agensi: String(row[3] || ''),
-      status: String(row[4] || 'BELUM'),
-      tanggalUpload: String(row[5] || ''),
-      catatan: String(row[6] || ''),
-      judul: String(row[7] || ''),
-      keyword: String(row[8] || '')
+      kode: String(row[0] || '').trim(),
+      namaFile: String(row[1] || '').trim(),
+      tipe: String(row[2] || 'IL').trim(),
+      agensi: String(row[3] || '').trim(),
+      status: String(row[4] || 'BELUM').trim(),
+      tanggalUpload: dateStr,
+      catatan: String(row[6] || '').trim(),
+      judul: String(row[7] || '').trim(),
+      keyword: String(row[8] || '').trim()
     });
   }
   return ContentService.createTextOutput(JSON.stringify({ ok: true, rows: rows }))
@@ -541,6 +553,65 @@ function doGet(e) {
                 <input id="uploadSampleCsvInput" type="file" accept=".csv,text/csv" class="hidden" />
               </label>
             </div>
+            <!-- Auto-filter hanya aset status BELUM agar aman dari error File Not Found -->
+            <div class="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5">
+              <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-emerald-900">
+                <input id="csvOnlyBelumToggle" type="checkbox" class="h-4 w-4 rounded border-emerald-300 text-emerald-600 focus:ring-emerald-500" />
+                <span>Hanya export yang <strong>BELUM Upload</strong> (otomatis tinggalkan Uploaded / Approved / Rejected)</span>
+              </label>
+              <p id="csvExportCountHint" class="mt-1 pl-6 text-[11px] font-medium text-emerald-800"></p>
+            </div>
+            <!-- Pengaturan Khusus CSV Canva (Artist & Locale) -->
+            <div id="canvaCsvSettingsBox" class="mt-3 hidden space-y-2 rounded-xl border border-indigo-200 bg-indigo-50/50 p-3">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-indigo-800">Pengaturan CSV Canva Elements</div>
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div class="sm:col-span-2">
+                  <label for="canvaArtistInput" class="mb-1 block text-[11px] font-semibold text-slate-700">Nama Artist Canva (kolom <code>artist</code>)</label>
+                  <input id="canvaArtistInput" type="text" placeholder="Contoh: Nama Akun / Studio Anda" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="canvaLocaleSelect" class="mb-1 block text-[11px] font-semibold text-slate-700">Bahasa (<code>locale</code>)</label>
+                  <select id="canvaLocaleSelect" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none">
+                    <option value="en">en (English)</option>
+                    <option value="en-US">en-US</option>
+                    <option value="id">id (Indonesia)</option>
+                    <option value="en-GB">en-GB</option>
+                    <option value="es">es</option>
+                    <option value="ja">ja</option>
+                    <option value="ko">ko</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <!-- Pengaturan Khusus CSV Shutterstock (Kategori Resmi & Flag Yes/No) -->
+            <div id="shutterstockCsvSettingsBox" class="mt-3 hidden space-y-2 rounded-xl border border-sky-200 bg-sky-50/70 p-3">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-sky-900">Pengaturan CSV Resmi Shutterstock</div>
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div>
+                  <label for="shutterstockCat1Select" class="mb-1 block text-[11px] font-semibold text-slate-700">Kategori 1 (Wajib Resmi)</label>
+                  <select id="shutterstockCat1Select" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:outline-none"></select>
+                </div>
+                <div>
+                  <label for="shutterstockCat2Select" class="mb-1 block text-[11px] font-semibold text-slate-700">Kategori 2 (Opsional)</label>
+                  <select id="shutterstockCat2Select" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:outline-none"></select>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold text-slate-700">
+                <label class="inline-flex cursor-pointer items-center gap-1.5">
+                  <input id="shutterstockIllustrationToggle" type="checkbox" class="h-3.5 w-3.5 rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+                  <span>Illustration (Yes)</span>
+                </label>
+                <label class="inline-flex cursor-pointer items-center gap-1.5">
+                  <input id="shutterstockEditorialToggle" type="checkbox" class="h-3.5 w-3.5 rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+                  <span>Editorial (Yes)</span>
+                </label>
+                <label class="inline-flex cursor-pointer items-center gap-1.5">
+                  <input id="shutterstockMatureToggle" type="checkbox" class="h-3.5 w-3.5 rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+                  <span>Mature content (Yes)</span>
+                </label>
+              </div>
+            </div>
+            <p id="csvAllSettingsHint" class="mt-2 text-[11px] text-slate-500">Pilih <strong>Canva Elements</strong> di dropdown untuk mengatur Artist/Locale, atau <strong>Shutterstock</strong> untuk mengatur kategori resmi.</p>
             <div id="csvTemplateStatus" class="mt-2 hidden flex flex-wrap items-center gap-2 text-[11px] font-medium text-indigo-700">
               <span id="csvTemplateStatusText"></span>
               <button id="btnClearCsvTemplate" type="button" class="rounded border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700 hover:bg-rose-100">Hapus Template</button>
@@ -549,6 +620,17 @@ function doGet(e) {
         </div>
       </section>
     </div>
+
+    <!-- Footer & Versi Aplikasi -->
+    <footer class="mt-8 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-center shadow-sm sm:flex sm:items-center sm:justify-between sm:px-5 sm:text-left">
+      <div class="text-xs text-slate-500">
+        &copy; <span id="footerYear">2026</span> <strong class="font-semibold text-slate-700">Metadata &amp; Tracker Mikrostok + Canva</strong> &bull; by <strong class="font-bold text-indigo-700">qaeudigital</strong>
+      </div>
+      <div class="mt-2 flex flex-wrap items-center justify-center gap-2 sm:mt-0">
+        <span class="rounded-full border border-indigo-100 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">Versi 3.1</span>
+        <span class="text-[11px] text-slate-400">Data tersimpan lokal di browser Anda</span>
+      </div>
+    </footer>
   </div>
 
   <script>
@@ -571,6 +653,17 @@ function doGet(e) {
         { id: 'dreamstime', name: 'Dreamstime', tipe: 'IL', maxTitle: 150, maxKw: 50, sep: ', ' },
         { id: 'getty', name: 'Getty Images', tipe: 'IL', maxTitle: 200, maxKw: 50, sep: ', ' },
         { id: 'miricanvas', name: 'Miricanvas', tipe: 'IL', maxTitle: 100, maxKw: 25, sep: ', ' }
+      ];
+
+      // Daftar 26 kategori resmi Shutterstock (untuk vektor EPS & ilustrasi)
+      const SHUTTERSTOCK_CATEGORIES = [
+        'Abstract', 'Animals/Wildlife', 'Arts', 'Backgrounds/Textures',
+        'Beauty/Fashion', 'Buildings/Landmarks', 'Business/Finance',
+        'Celebrities', 'Education', 'Food and drink', 'Healthcare/Medical',
+        'Holidays', 'Industrial', 'Interiors', 'Miscellaneous', 'Nature',
+        'Objects', 'Parks/Outdoor', 'People', 'Religion', 'Science',
+        'Signs/Symbols', 'Sports/Recreation', 'Technology', 'Transportation',
+        'Vintage'
       ];
 
       function todayISO() {
@@ -611,7 +704,23 @@ function doGet(e) {
             updatedAt: new Date().toLocaleString('id-ID')
           }
         ],
-        settings: { sheetsUrl: '', autoBackupSheets: false, lastLocalBackup: '', pinEnabled: false, pinCode: '', theme: 'auto', csvTemplates: {} }
+        settings: {
+          sheetsUrl: '',
+          autoBackupSheets: false,
+          lastLocalBackup: '',
+          pinEnabled: false,
+          pinCode: '',
+          theme: 'auto',
+          csvTemplates: {},
+          csvOnlyBelum: true,
+          canvaArtist: '',
+          canvaLocale: 'en',
+          shutterstockCat1: 'People',
+          shutterstockCat2: '',
+          shutterstockIllustration: true,
+          shutterstockEditorial: false,
+          shutterstockMature: false
+        }
       };
 
       const $ = id => document.getElementById(id);
@@ -649,7 +758,15 @@ function doGet(e) {
               pinEnabled: Boolean(parsed.settings?.pinEnabled),
               pinCode: parsed.settings?.pinCode || '',
               theme: ['auto', 'light', 'dark'].includes(parsed.settings?.theme) ? parsed.settings.theme : 'auto',
-              csvTemplates: parsed.settings?.csvTemplates && typeof parsed.settings.csvTemplates === 'object' ? parsed.settings.csvTemplates : {}
+              csvTemplates: parsed.settings?.csvTemplates && typeof parsed.settings.csvTemplates === 'object' ? parsed.settings.csvTemplates : {},
+              csvOnlyBelum: parsed.settings?.csvOnlyBelum !== undefined ? Boolean(parsed.settings.csvOnlyBelum) : true,
+              canvaArtist: String(parsed.settings?.canvaArtist || ''),
+              canvaLocale: String(parsed.settings?.canvaLocale || 'en'),
+              shutterstockCat1: SHUTTERSTOCK_CATEGORIES.includes(parsed.settings?.shutterstockCat1) ? parsed.settings.shutterstockCat1 : 'People',
+              shutterstockCat2: SHUTTERSTOCK_CATEGORIES.includes(parsed.settings?.shutterstockCat2) ? parsed.settings.shutterstockCat2 : '',
+              shutterstockIllustration: parsed.settings?.shutterstockIllustration !== undefined ? Boolean(parsed.settings.shutterstockIllustration) : true,
+              shutterstockEditorial: Boolean(parsed.settings?.shutterstockEditorial),
+              shutterstockMature: Boolean(parsed.settings?.shutterstockMature)
             }
           };
         } catch (err) {
@@ -667,31 +784,56 @@ function doGet(e) {
           $('localBackupStatus').textContent = 'Gagal simpan lokal';
         }
         renderStats();
+        renderCsvExportMeta();
         if (triggerSheets && db.settings.autoBackupSheets && db.settings.sheetsUrl) {
           sendBackupToSheets(true);
         }
       }
-
-      function getAgenciesForType(tipe) {
-        return db.agencies.filter(a => a.tipe === 'KEDUANYA' || a.tipe === tipe);
-      }
-
-      function getStatusObj(statuses, agencyId) {
-        const s = statuses?.[agencyId];
-        if (!s || typeof s !== 'object') return { status: 'BELUM', uploadDate: '', note: '' };
-        return {
-          status: STATUS_META[s.status] ? s.status : 'BELUM',
-          uploadDate: s.uploadDate || '',
-          note: s.note || ''
-        };
-      }
-
-      function showToast(msg) {
+      function showToast(msg, durationMs) {
         const t = $('toast');
         t.textContent = msg;
         t.classList.remove('hidden');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+        toastTimer = setTimeout(() => t.classList.add('hidden'), Number(durationMs) || 2400);
+      }
+
+      function normalizeDateISO(val) {
+        const s = String(val || '').trim();
+        if (!s) return '';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+        const isoMatch = s.match(/^(\d{4}-\d{2}-\d{2})T/);
+        if (isoMatch) return isoMatch[1];
+        const parsed = new Date(s);
+        if (!Number.isNaN(parsed.getTime())) {
+          const pad = n => String(n).padStart(2, '0');
+          return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}`;
+        }
+        return '';
+      }
+
+      function getShutterstockCategoryString() {
+        const c1 = SHUTTERSTOCK_CATEGORIES.includes(db.settings.shutterstockCat1) ? db.settings.shutterstockCat1 : 'People';
+        const c2 = SHUTTERSTOCK_CATEGORIES.includes(db.settings.shutterstockCat2) ? db.settings.shutterstockCat2 : '';
+        return c2 && c2 !== c1 ? `${c1},${c2}` : c1;
+      }
+
+      function cleanKeywordsForExport(rawList, maxKw, sep) {
+        const seen = new Set();
+        const out = [];
+        (Array.isArray(rawList) ? rawList : parseKeywords(rawList)).forEach(kw => {
+          const clean = String(kw || '').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+          if (!clean) return;
+          const key = clean.toLowerCase();
+          if (seen.has(key)) return;
+          seen.add(key);
+          out.push(clean);
+        });
+        const limit = Number(maxKw) > 0 ? Number(maxKw) : out.length;
+        const sliced = out.slice(0, limit);
+        return {
+          list: sliced,
+          text: sliced.join(sep || ', ')
+        };
       }
 
       function copyText(text, label) {
@@ -818,6 +960,24 @@ function doGet(e) {
 
       function parseKeywords(raw) {
         return String(raw || '').split(/[\n,]+/).map(s => s.trim().replace(/\s+/g, ' ')).filter(Boolean);
+      }
+
+      function getAgenciesForType(tipe) {
+        const t = String(tipe || 'IL').toUpperCase();
+        return db.agencies.filter(ag => ag.tipe === 'KEDUANYA' || ag.tipe === t);
+      }
+
+      function getStatusObj(statusesMap, agencyId) {
+        const raw = statusesMap && statusesMap[agencyId];
+        if (!raw || typeof raw !== 'object') {
+          return { status: 'BELUM', uploadDate: '', note: '' };
+        }
+        const st = String(raw.status || 'BELUM').toUpperCase();
+        return {
+          status: STATUS_META[st] ? st : 'BELUM',
+          uploadDate: normalizeDateISO(raw.uploadDate),
+          note: String(raw.note || '')
+        };
       }
 
       function renderStats() {
@@ -1083,80 +1243,105 @@ function doGet(e) {
                     <input type="date" data-inline-asset="${escapeHtml(a.id)}" data-inline-agency="${escapeHtml(ag.id)}" data-inline-field="uploadDate" value="${escapeHtml(st.uploadDate)}" ${isLocked ? 'disabled' : ''} class="rounded border border-black/10 bg-white/80 px-1.5 py-0.5 text-[11px] text-slate-900 ${isLocked ? 'opacity-50 cursor-not-allowed' : ''}" />
                     ${st.uploadDate ? `<button type="button" data-inline-clear-date="${escapeHtml(a.id)}" data-inline-agency="${escapeHtml(ag.id)}" ${isLocked ? 'disabled' : ''} title="${isLocked ? 'Buka kunci untuk hapus tanggal' : 'Hapus tanggal'}" aria-label="Hapus tanggal" class="rounded border border-black/10 bg-white/90 px-1.5 py-0.5 text-[11px] font-bold leading-none text-slate-600 ${isLocked ? 'opacity-40 cursor-not-allowed pointer-events-none' : 'hover:bg-rose-50 hover:border-rose-300 hover:text-rose-600'}">×</button>` : ''}
                   </div>
-                  ${st.status === 'REJECTED' || st.note ? `<input type="text" data-inline-asset="${escapeHtml(a.id)}" data-inline-agency="${escapeHtml(ag.id)}" data-inline-field="note" value="${escapeHtml(st.note)}" placeholder="Alasan/catatan" class="w-32 rounded border border-black/10 bg-white/90 px-1.5 py-0.5 text-[11px] text-slate-900" />` : ''}
+                  <input type="text" data-inline-asset="${escapeHtml(a.id)}" data-inline-agency="${escapeHtml(ag.id)}" data-inline-field="note" value="${escapeHtml(st.note)}" placeholder="Catatan..." class="min-w-[120px] flex-1 rounded border border-black/10 bg-white/80 px-2 py-0.5 text-[11px] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none" />
                 </div>
-                <div id="inline-preview-${escapeHtml(a.id)}__${escapeHtml(ag.id)}" class="mt-2 hidden space-y-1.5 rounded-lg border border-black/10 bg-white/95 p-2 text-[11px] text-slate-800">
+                <div id="inline-preview-${escapeHtml(a.id)}__${escapeHtml(ag.id)}" class="mt-2 hidden space-y-2 rounded-lg border border-black/10 bg-white/90 p-2 text-[11px] text-slate-800">
                   <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
-                      <span class="font-bold text-slate-900">Judul (${agTitle.length}/${ag.maxTitle}):</span>
-                      <span class="break-words">${escapeHtml(agTitle || '-')}</span>
+                      <span class="font-bold text-indigo-800">Judul (${agTitle.length}/${ag.maxTitle}):</span>
+                      <div class="mt-0.5 break-words">${escapeHtml(agTitle || '(belum ada judul)')}</div>
                     </div>
-                    <button type="button" data-copy-text="${escapeHtml(agTitle)}" data-copy-label="Judul ${escapeHtml(ag.name)}" class="shrink-0 rounded bg-slate-900 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-slate-800">Copy</button>
+                    <button type="button" data-copy-text="${escapeHtml(agTitle)}" data-copy-label="Judul ${escapeHtml(ag.name)}" class="shrink-0 rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white hover:bg-slate-800">Copy Judul</button>
                   </div>
-                  <div class="flex items-start justify-between gap-2 border-t border-slate-100 pt-1.5">
+                  <div class="flex items-start justify-between gap-2 border-t border-slate-200 pt-1.5">
                     <div class="min-w-0">
-                      <span class="font-bold text-slate-900">KW (${agKwList.length}/${ag.maxKw}):</span>
-                      <span class="break-words text-slate-700">${escapeHtml(agKwText || '-')}</span>
+                      <span class="font-bold text-indigo-800">Keyword (${agKwList.length}/${ag.maxKw}):</span>
+                      <div class="mt-0.5 break-words text-slate-700">${escapeHtml(agKwText || '(belum ada keyword)')}</div>
                     </div>
-                    <button type="button" data-copy-text="${escapeHtml(agKwText)}" data-copy-label="Keyword ${escapeHtml(ag.name)}" class="shrink-0 rounded bg-slate-900 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-slate-800">Copy</button>
+                    <button type="button" data-copy-text="${escapeHtml(agKwText)}" data-copy-label="Keyword ${escapeHtml(ag.name)}" class="shrink-0 rounded-lg bg-slate-900 px-2 py-1 text-[10px] font-bold text-white hover:bg-slate-800">Copy KW</button>
                   </div>
                 </div>
               </div>`;
           }).join('');
 
           return `
-            <article class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
-              <div class="flex flex-wrap items-start justify-between gap-2">
-                <div class="min-w-0">
+            <article class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm transition hover:border-indigo-200 sm:p-4">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="rounded-md px-2 py-0.5 text-[10px] font-bold ${a.tipe === 'EL' ? 'bg-purple-100 text-purple-800' : 'bg-indigo-100 text-indigo-800'}">${escapeHtml(a.tipe)}</span>
-                    <span class="rounded-md bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700">${escapeHtml(a.oldCode || '-')}</span>
-                    <h3 class="text-sm font-bold text-slate-900">${escapeHtml(a.plainName || '-')}</h3>
+                    <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${a.tipe === 'EL' ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-900 text-white'}">${escapeHtml(a.tipe || 'IL')}</span>
+                    ${a.oldCode ? `<span class="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-700">${escapeHtml(a.oldCode)}</span>` : ''}
+                    <span class="text-[11px] font-medium text-slate-500">${(a.keywords || []).length} keyword</span>
+                    ${a.updatedAt ? `<span class="text-[10px] text-slate-400">• ${escapeHtml(a.updatedAt)}</span>` : ''}
                   </div>
-                  <div class="mt-1 font-mono text-xs text-indigo-700">${escapeHtml(a.filename)} • <span class="font-sans text-slate-500">${(a.keywords || []).length} keyword</span></div>
+                  <h3 class="mt-1.5 text-sm font-bold text-slate-900">${escapeHtml(a.plainName || a.filename || 'Tanpa judul')}</h3>
+                  <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                    <code class="max-w-full truncate rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-[11px] font-semibold text-indigo-700">${escapeHtml(a.filename || '')}</code>
+                    <button type="button" data-copy-text="${escapeHtml(a.filename || '')}" data-copy-label="Nama file" class="rounded-lg border border-indigo-200 bg-indigo-50 px-2 py-1 text-[10px] font-bold text-indigo-700 hover:bg-indigo-100">Copy File</button>
+                  </div>
                 </div>
-                <div class="flex gap-1.5">
-                  <button type="button" data-edit-asset="${escapeHtml(a.id)}" ${isLocked ? 'disabled' : ''} title="${isLocked ? 'Buka kunci / masukkan PIN untuk edit metadata' : 'Edit metadata aset'}" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 ${isLocked ? 'opacity-40 cursor-not-allowed pointer-events-none' : 'hover:bg-slate-100'}">${isLocked ? '🔒 Edit Metadata' : 'Edit Metadata'}</button>
-                  <button type="button" data-del-asset="${escapeHtml(a.id)}" ${isLocked ? 'disabled' : ''} title="${isLocked ? 'Buka kunci untuk menghapus aset' : 'Hapus aset'}" class="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 ${isLocked ? 'opacity-40 cursor-not-allowed pointer-events-none' : 'hover:bg-rose-100'}">Hapus</button>
+                <div class="flex shrink-0 flex-wrap items-center gap-1.5">
+                  <button type="button" data-edit-asset="${escapeHtml(a.id)}" class="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100">Edit</button>
+                  <button type="button" data-del-asset="${escapeHtml(a.id)}" ${isLocked ? 'disabled' : ''} title="${isLocked ? 'Buka kunci / masukkan PIN untuk hapus aset' : 'Hapus aset'}" class="rounded-xl border px-3 py-1.5 text-xs font-bold ${isLocked ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 opacity-60' : 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'}">Hapus</button>
                 </div>
               </div>
-              <div class="mt-3 flex flex-wrap gap-2">${badgesHtml}</div>
+              <div class="mt-3 space-y-2">${badgesHtml || '<span class="text-xs text-slate-400">Belum ada agensi untuk tipe aset ini.</span>'}</div>
             </article>`;
         }).join('');
       }
 
       function renderAgenciesTable() {
-        $('agenciesTableBody').innerHTML = db.agencies.map(a => `
-          <tr class="hover:bg-slate-50">
-            <td class="px-3 py-2.5 font-bold text-slate-900">${escapeHtml(a.name)}</td>
-            <td class="px-3 py-2.5">
-              <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold ${a.tipe === 'EL' ? 'bg-purple-100 text-purple-800' : a.tipe === 'KEDUANYA' ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-800'}">${escapeHtml(a.tipe)}</span>
-            </td>
-            <td class="px-3 py-2.5 text-slate-700">${a.maxTitle} kar</td>
-            <td class="px-3 py-2.5 text-slate-700">${a.maxKw} kw</td>
-            <td class="px-3 py-2.5 text-right whitespace-nowrap">
-              <button type="button" data-edit-agency="${escapeHtml(a.id)}" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">Edit</button>
-              <button type="button" data-del-agency="${escapeHtml(a.id)}" ${isLocked ? 'disabled' : ''} title="${isLocked ? 'Buka kunci / masukkan PIN untuk menghapus agensi' : 'Hapus agensi'}" class="ml-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700 ${isLocked ? 'opacity-40 cursor-not-allowed pointer-events-none' : 'hover:bg-rose-100'}">Hapus</button>
-            </td>
-          </tr>`).join('');
+        const tbody = $('agenciesTableBody');
+        if (!tbody) return;
+        if (!db.agencies.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="px-3 py-6 text-center text-xs text-slate-400">Belum ada agensi terdaftar.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = db.agencies.map(a => {
+          const typeBadge = a.tipe === 'EL'
+            ? 'bg-indigo-100 text-indigo-800 border-indigo-200'
+            : a.tipe === 'KEDUANYA'
+              ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+              : 'bg-slate-100 text-slate-800 border-slate-200';
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-3 py-2.5 font-semibold text-slate-900">${escapeHtml(a.name)}</td>
+              <td class="px-3 py-2.5"><span class="rounded-full border px-2 py-0.5 text-[10px] font-bold ${typeBadge}">${escapeHtml(a.tipe)}</span></td>
+              <td class="px-3 py-2.5 text-slate-700">${escapeHtml(a.maxTitle)}</td>
+              <td class="px-3 py-2.5 text-slate-700">${escapeHtml(a.maxKw)}</td>
+              <td class="px-3 py-2.5 text-right">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" data-edit-agency="${escapeHtml(a.id)}" class="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100">Edit</button>
+                  <button type="button" data-del-agency="${escapeHtml(a.id)}" ${isLocked ? 'disabled' : ''} title="${isLocked ? 'Buka kunci / masukkan PIN untuk hapus agensi' : 'Hapus agensi'}" class="rounded-lg border px-2.5 py-1 text-[11px] font-bold ${isLocked ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 opacity-60' : 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'}">Hapus</button>
+                </div>
+              </td>
+            </tr>`;
+        }).join('');
       }
 
-      function buildFlatRows(agencyFilterId) {
+      function buildFlatRows(agencyFilterId, onlyBelum) {
         const rows = [];
         db.assets.forEach(a => {
           const ags = getAgenciesForType(a.tipe).filter(ag => !agencyFilterId || agencyFilterId === 'all' || ag.id === agencyFilterId);
           ags.forEach(ag => {
             const st = getStatusObj(a.statuses, ag.id);
+            if (onlyBelum && st.status !== 'BELUM') return;
+            const kwPack = cleanKeywordsForExport(a.keywords || [], ag.maxKw, ag.sep);
+            const rawTitle = (a.titlesByAgency && a.titlesByAgency[ag.id]) || a.plainName || '';
             rows.push({
+              agencyId: ag.id,
               kode: a.oldCode || '',
-              namaFile: a.filename || '',
+              namaFile: String(a.filename || '').trim(),
               tipe: a.tipe || 'IL',
               agensi: ag.name,
               status: st.status,
-              tanggalUpload: st.uploadDate || '',
+              tanggalUpload: normalizeDateISO(st.uploadDate),
               catatan: st.note || '',
-              judul: (a.titlesByAgency && a.titlesByAgency[ag.id]) || a.plainName || '',
-              keyword: (a.keywords || []).slice(0, ag.maxKw).join(ag.sep)
+              judul: String(rawTitle).replace(/\r?\n/g, ' ').trim(),
+              keyword: kwPack.text,
+              kwCount: kwPack.list.length,
+              maxTitle: ag.maxTitle || 200,
+              maxKw: ag.maxKw || 50
             });
           });
         });
@@ -1165,16 +1350,27 @@ function doGet(e) {
 
       function mapCsvHeaderValue(headerName, row, sampleDefaults) {
         const h = String(headerName || '').trim().toLowerCase();
+        const isSS = row.agencyId === 'shutterstock';
         if (['filename', 'file name', 'nama file', 'file'].includes(h)) return row.namaFile;
         if (['title', 'judul'].includes(h)) return row.judul;
         if (['description', 'desc', 'caption'].includes(h)) return row.judul;
         if (['keywords', 'keyword', 'tags', 'tag'].includes(h)) return row.keyword;
-        if (['categories', 'category', 'kategori'].includes(h)) return sampleDefaults[h] || 'Vectors';
-        if (['editorial'].includes(h)) return sampleDefaults[h] || 'no';
-        if (['mature content', 'mature'].includes(h)) return sampleDefaults[h] || 'no';
-        if (['illustration', 'is illustration'].includes(h)) return sampleDefaults[h] || 'yes';
-        if (['locale', 'language', 'lang'].includes(h)) return sampleDefaults[h] || 'en';
-        if (['artist', 'author', 'creator'].includes(h)) return sampleDefaults[h] || '';
+        if (['categories', 'category', 'kategori'].includes(h)) {
+          if (isSS) return getShutterstockCategoryString();
+          const defCat = sampleDefaults[h] || '';
+          return defCat && defCat.toLowerCase() !== 'vectors' ? defCat : getShutterstockCategoryString();
+        }
+        if (['editorial'].includes(h)) {
+          return isSS ? (db.settings.shutterstockEditorial ? 'Yes' : 'No') : (sampleDefaults[h] || 'No');
+        }
+        if (['mature content', 'mature'].includes(h)) {
+          return isSS ? (db.settings.shutterstockMature ? 'Yes' : 'No') : (sampleDefaults[h] || 'No');
+        }
+        if (['illustration', 'is illustration'].includes(h)) {
+          return isSS ? (db.settings.shutterstockIllustration ? 'Yes' : 'No') : (sampleDefaults[h] || 'Yes');
+        }
+        if (['locale', 'language', 'lang'].includes(h)) return db.settings.canvaLocale || sampleDefaults[h] || 'en';
+        if (['artist', 'author', 'creator'].includes(h)) return db.settings.canvaArtist || sampleDefaults[h] || '';
         if (['kode', 'code', 'id'].includes(h)) return row.kode;
         if (['tipe', 'type'].includes(h)) return row.tipe;
         if (['agensi', 'agency'].includes(h)) return row.agensi;
@@ -1185,8 +1381,43 @@ function doGet(e) {
       }
 
       function exportCsv(agencyFilterId) {
-        const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-        const rows = buildFlatRows(agencyFilterId);
+        const csvCell = v => `"${String(v ?? '').replace(/\r?\n/g, ' ').replace(/"/g, '""').trim()}"`;
+        const onlyBelum = Boolean(db.settings.csvOnlyBelum);
+        const allForAgency = buildFlatRows(agencyFilterId, false);
+        const rows = onlyBelum ? buildFlatRows(agencyFilterId, true) : allForAgency;
+
+        if (!rows.length) {
+          showToast(
+            onlyBelum && allForAgency.length
+              ? `Tidak ada aset berstatus BELUM (${allForAgency.length} sudah upload/review).`
+              : 'Belum ada data aset untuk agensi ini.',
+            3800
+          );
+          return;
+        }
+
+        // Validasi ringan agar tidak error saat upload ke Shutterstock / Canva
+        const warnings = [];
+        const missingExt = rows.filter(r => !/\.[a-z0-9]{2,5}$/i.test(r.namaFile)).length;
+        if (missingExt) warnings.push(`${missingExt} nama file tanpa ekstensi`);
+        const commaFile = rows.filter(r => r.namaFile.includes(',')).length;
+        if (commaFile) warnings.push(`${commaFile} nama file mengandung koma`);
+
+        if (agencyFilterId === 'shutterstock') {
+          const shortDesc = rows.filter(r => r.judul.length < 5).length;
+          const longDesc = rows.filter(r => r.judul.length > 200).length;
+          const lowKw = rows.filter(r => r.kwCount < 7).length;
+          if (shortDesc) warnings.push(`${shortDesc} deskripsi <5 kar`);
+          if (longDesc) warnings.push(`${longDesc} deskripsi >200 kar`);
+          if (lowKw) warnings.push(`${lowKw} aset <7 keyword (wajib min 7)`);
+        } else if (agencyFilterId === 'canva') {
+          const longTitle = rows.filter(r => r.judul.length > 50).length;
+          const emptyKw = rows.filter(r => r.kwCount < 1).length;
+          if (longTitle) warnings.push(`${longTitle} judul >50 kar`);
+          if (emptyKw) warnings.push(`${emptyKw} aset tanpa keyword`);
+          if (!(db.settings.canvaArtist || '').trim()) warnings.push('Artist Canva masih kosong');
+        }
+
         let lines = [];
         const customTpl = db.settings.csvTemplates?.[agencyFilterId];
 
@@ -1203,23 +1434,27 @@ function doGet(e) {
               r.namaFile,
               r.judul,
               r.keyword,
-              '',
-              'en',
+              db.settings.canvaArtist || '',
+              db.settings.canvaLocale || 'en',
               r.judul
             ].map(csvCell).join(','));
           });
         } else if (agencyFilterId === 'shutterstock') {
           // Format resmi bulk upload Shutterstock: Filename,Description,Keywords,Categories,Editorial,Mature content,illustration
+          const ssCats = getShutterstockCategoryString();
+          const ssEd = db.settings.shutterstockEditorial ? 'Yes' : 'No';
+          const ssMat = db.settings.shutterstockMature ? 'Yes' : 'No';
+          const ssIll = db.settings.shutterstockIllustration ? 'Yes' : 'No';
           lines.push(['Filename', 'Description', 'Keywords', 'Categories', 'Editorial', 'Mature content', 'illustration'].join(','));
           rows.forEach(r => {
             lines.push([
               r.namaFile,
               r.judul,
               r.keyword,
-              'Vectors',
-              'no',
-              'no',
-              'yes'
+              ssCats,
+              ssEd,
+              ssMat,
+              ssIll
             ].map(csvCell).join(','));
           });
         } else {
@@ -1242,15 +1477,16 @@ function doGet(e) {
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
-        showToast(
-          customTpl
-            ? `CSV mengikuti sampel (${customTpl.headers.length} kolom) berhasil diunduh!`
-            : agencyFilterId === 'canva'
-              ? 'CSV format resmi Canva berhasil diunduh!'
-              : agencyFilterId === 'shutterstock'
-                ? 'CSV format resmi Shutterstock berhasil diunduh!'
-                : 'CSV berhasil diunduh!'
-        );
+
+        const skipped = onlyBelum ? Math.max(0, allForAgency.length - rows.length) : 0;
+        const baseMsg = customTpl
+          ? `CSV sampel diunduh (${rows.length} baris${skipped ? `, ${skipped} dilewati` : ''}).`
+          : agencyFilterId === 'canva'
+            ? `CSV Canva diunduh (${rows.length} baris${skipped ? `, ${skipped} dilewati` : ''}).`
+            : agencyFilterId === 'shutterstock'
+              ? `CSV Shutterstock diunduh (${rows.length} baris${skipped ? `, ${skipped} dilewati` : ''}).`
+              : `CSV diunduh (${rows.length} baris${skipped ? `, ${skipped} dilewati` : ''}).`;
+        showToast(warnings.length ? `${baseMsg} Cek: ${warnings.join('; ')}.` : baseMsg, warnings.length ? 4800 : 2800);
       }
 
       async function sendBackupToSheets(silent) {
@@ -1258,27 +1494,29 @@ function doGet(e) {
         if (!url) { if (!silent) showToast('Masukkan URL Web App Google Apps Script dulu.'); return; }
         $('sheetsBackupStatus').classList.remove('hidden');
         $('sheetsBackupStatus').textContent = 'Sheets: mengirim...';
+        const rows = buildFlatRows('all', false);
         try {
-          const rows = buildFlatRows('all');
           await fetch(url, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ exportedAt: new Date().toISOString(), rows })
+            body: JSON.stringify({ updatedAt: new Date().toISOString(), rows })
           });
           const t = new Date().toLocaleTimeString('id-ID', { hour12: false });
-          $('sheetsBackupStatus').textContent = `Sheets: backup ${t}`;
-          $('sheetsSyncLog').textContent = `Status: terkirim ke Google Sheets pada ${t} (${rows.length} baris).`;
-          if (!silent) showToast('Backup terkirim ke Google Sheets!');
+          $('sheetsBackupStatus').textContent = `Sheets: terkirim ${t}`;
+          $('sheetsSyncLog').textContent = `Status: terkirim ${rows.length} baris ke Google Sheets pada ${t}.`;
+          if (!silent) showToast(`Backup terkirim ke Google Sheets (${rows.length} baris)!`);
         } catch (err) {
           $('sheetsBackupStatus').textContent = 'Sheets: gagal';
-          $('sheetsSyncLog').textContent = 'Status: gagal mengirim. Periksa URL Web App.';
-          if (!silent) showToast('Gagal kirim ke Google Sheets.');
+          $('sheetsSyncLog').textContent = 'Status: gagal mengirim ke Google Sheets. Periksa koneksi & URL Web App.';
+          if (!silent) showToast('Gagal kirim backup ke Google Sheets.');
         }
       }
 
-      function mergeRowsIntoAssets(rows) {
-        if (!Array.isArray(rows) || !rows.length) return 0;
+      function mergeRowsIntoAssets(rows, replaceAll) {
+        if (!Array.isArray(rows)) return 0;
+        if (replaceAll) db.assets = [];
+        if (!rows.length) return 0;
         let updatedCount = 0;
         rows.forEach(r => {
           const filename = String(r.namaFile || r.filename || '').trim();
@@ -1286,21 +1524,22 @@ function doGet(e) {
           if (!filename && !kode) return;
 
           let asset = db.assets.find(a =>
-            (filename && a.filename === filename) ||
+            (filename && String(a.filename || '').toLowerCase() === filename.toLowerCase()) ||
             (kode && a.oldCode && a.oldCode.toLowerCase() === kode.toLowerCase())
           );
 
-          const kwList = parseKeywords(r.keyword || r.keywords || '');
-          const tipe = (String(r.tipe || '').toUpperCase() === 'EL' || filename.endsWith('.svg')) ? 'EL' : 'IL';
+          const kwList = cleanKeywordsForExport(r.keyword || r.keywords || '', 200, ', ').list;
+          const tipe = (String(r.tipe || '').toUpperCase() === 'EL' || /\.svg$/i.test(filename)) ? 'EL' : 'IL';
           const extMatch = filename.match(/(\.[a-z0-9]+)$/i);
           const ext = extMatch ? extMatch[1].toLowerCase() : (tipe === 'EL' ? '.svg' : '.eps');
+          const rowTitle = String(r.judul || r.title || '').trim();
 
           if (!asset) {
             asset = {
               id: 'asset-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
               oldCode: kode,
               tipe,
-              plainName: String(r.judul || r.title || filename.replace(/\.[^.]+$/, '').replace(/-/g, ' ')),
+              plainName: rowTitle || filename.replace(/\.[^.]+$/, '').replace(/-/g, ' '),
               ext,
               filename: filename || `${slugify(kode)}.${ext.replace('.', '')}`,
               keywords: kwList,
@@ -1316,18 +1555,23 @@ function doGet(e) {
           if (r.agensi) {
             const ag = db.agencies.find(a => a.name.toLowerCase() === String(r.agensi).toLowerCase() || a.id === String(r.agensi).toLowerCase());
             if (ag) {
-              if (r.judul) asset.titlesByAgency[ag.id] = String(r.judul);
+              if (rowTitle) asset.titlesByAgency[ag.id] = rowTitle;
               const rawSt = String(r.status || 'BELUM').toUpperCase();
               const validSt = STATUS_META[rawSt] ? rawSt : 'BELUM';
               asset.statuses[ag.id] = {
                 status: validSt,
-                uploadDate: String(r.tanggalUpload || ''),
+                uploadDate: normalizeDateISO(r.tanggalUpload),
                 note: String(r.catatan || '')
               };
             }
-          } else if (r.title) {
-            const canvaAg = db.agencies.find(a => a.id === 'canva');
-            if (canvaAg) asset.titlesByAgency[canvaAg.id] = String(r.title);
+          } else if (rowTitle) {
+            // Deteksi agensi otomatis saat import CSV resmi (tanpa kolom Agensi)
+            const selectedFilter = $('csvAgencyFilter')?.value || '';
+            const inferredId = /\.svg$/i.test(filename)
+              ? 'canva'
+              : (selectedFilter && selectedFilter !== 'all' ? selectedFilter : 'shutterstock');
+            const targetAg = db.agencies.find(a => a.id === inferredId);
+            if (targetAg) asset.titlesByAgency[targetAg.id] = rowTitle;
           }
 
           asset.updatedAt = new Date().toLocaleString('id-ID');
@@ -1339,48 +1583,62 @@ function doGet(e) {
       async function pullFromSheets() {
         const url = (db.settings.sheetsUrl || '').trim();
         if (!url) return showToast('Masukkan URL Web App Google Apps Script dulu.');
+        const replaceAll = Boolean($('pullReplaceToggle')?.checked);
         $('sheetsBackupStatus').classList.remove('hidden');
         $('sheetsBackupStatus').textContent = 'Sheets: menarik data...';
         try {
-          const res = await fetch(url, { method: 'GET' });
+          const sep = url.includes('?') ? '&' : '?';
+          const res = await fetch(`${url}${sep}_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const json = await res.json();
           if (!json || !Array.isArray(json.rows)) {
             throw new Error('Format respons tidak sesuai. Pastikan Apps Script sudah memakai kode v3 (ada doGet).');
           }
-          const count = mergeRowsIntoAssets(json.rows);
+          const count = mergeRowsIntoAssets(json.rows, replaceAll);
+          if (replaceAll && $('pullReplaceToggle')) $('pullReplaceToggle').checked = false;
           saveDB(false);
           renderEditor();
           renderAssetsCards();
           renderBackupPanel();
           const t = new Date().toLocaleTimeString('id-ID', { hour12: false });
           $('sheetsBackupStatus').textContent = `Sheets: update ${t}`;
-          $('sheetsSyncLog').textContent = `Status: berhasil menarik ${count} baris data dari Google Sheets pada ${t}.`;
-          showToast(`Berhasil update ${count} baris dari Google Sheets!`);
+          $('sheetsSyncLog').textContent = `Status: berhasil ${replaceAll ? 'menimpa penuh' : 'menarik'} ${count} baris data dari Google Sheets pada ${t}.`;
+          showToast(replaceAll ? `Sinkron penuh selesai (${count} baris)!` : `Berhasil update ${count} baris dari Google Sheets!`);
         } catch (err) {
           $('sheetsBackupStatus').textContent = 'Sheets: gagal tarik';
-          $('sheetsSyncLog').textContent = 'Status: gagal menarik data. Pastikan Apps Script v3 (doGet) sudah di-deploy ulang.';
+          $('sheetsSyncLog').textContent = 'Status: gagal menarik data. Pastikan Apps Script v3.1 (doGet) sudah di-deploy ulang.';
           showToast('Gagal tarik data dari Google Sheets.');
         }
       }
 
-      function parseCsvLine(line) {
-        const result = [];
+      function parseCsvText(rawText) {
+        const text = String(rawText || '').replace(/^\uFEFF/, '');
+        const rows = [];
+        let row = [];
         let current = '';
         let inQuotes = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
           if (ch === '"') {
-            if (inQuotes && line[i + 1] === '"') { current += '"'; i++; }
+            if (inQuotes && next === '"') { current += '"'; i++; }
             else { inQuotes = !inQuotes; }
           } else if (ch === ',' && !inQuotes) {
-            result.push(current);
+            row.push(current);
             current = '';
+          } else if ((ch === '\r' || ch === '\n') && !inQuotes) {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(current);
+            current = '';
+            if (row.some(cell => cell.trim() !== '')) rows.push(row);
+            row = [];
           } else {
             current += ch;
           }
         }
-        result.push(current);
-        return result;
+        row.push(current);
+        if (row.some(cell => cell.trim() !== '')) rows.push(row);
+        return rows;
       }
 
       function openAgencyModal(agency) {
@@ -1440,8 +1698,59 @@ function doGet(e) {
           if ([...csvFilter.options].some(o => o.value === prevVal)) {
             csvFilter.value = prevVal;
           }
-          renderCsvTemplateStatus();
         }
+
+        const onlyBelumToggle = $('csvOnlyBelumToggle');
+        if (onlyBelumToggle) onlyBelumToggle.checked = Boolean(db.settings.csvOnlyBelum);
+
+        const canvaArtistInput = $('canvaArtistInput');
+        if (canvaArtistInput) canvaArtistInput.value = db.settings.canvaArtist || '';
+        const canvaLocaleSelect = $('canvaLocaleSelect');
+        if (canvaLocaleSelect) canvaLocaleSelect.value = db.settings.canvaLocale || 'en';
+
+        const ssCat1 = $('shutterstockCat1Select');
+        if (ssCat1) {
+          if (!ssCat1.options.length) {
+            ssCat1.innerHTML = SHUTTERSTOCK_CATEGORIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+          }
+          ssCat1.value = db.settings.shutterstockCat1 || 'People';
+        }
+        const ssCat2 = $('shutterstockCat2Select');
+        if (ssCat2) {
+          if (!ssCat2.options.length) {
+            ssCat2.innerHTML = '<option value="">(Tidak ada)</option>' + SHUTTERSTOCK_CATEGORIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+          }
+          ssCat2.value = db.settings.shutterstockCat2 || '';
+        }
+        const ssIll = $('shutterstockIllustrationToggle');
+        if (ssIll) ssIll.checked = Boolean(db.settings.shutterstockIllustration);
+        const ssEd = $('shutterstockEditorialToggle');
+        if (ssEd) ssEd.checked = Boolean(db.settings.shutterstockEditorial);
+        const ssMat = $('shutterstockMatureToggle');
+        if (ssMat) ssMat.checked = Boolean(db.settings.shutterstockMature);
+
+        renderCsvTemplateStatus();
+        renderCsvExportMeta();
+      }
+
+      function renderCsvExportMeta() {
+        const filterId = $('csvAgencyFilter')?.value || 'all';
+        const onlyBelum = Boolean(db.settings.csvOnlyBelum);
+        const canvaBox = $('canvaCsvSettingsBox');
+        const ssBox = $('shutterstockCsvSettingsBox');
+        const allHint = $('csvAllSettingsHint');
+        if (canvaBox) canvaBox.classList.toggle('hidden', filterId !== 'canva');
+        if (ssBox) ssBox.classList.toggle('hidden', filterId !== 'shutterstock');
+        if (allHint) allHint.classList.toggle('hidden', filterId === 'canva' || filterId === 'shutterstock');
+
+        const hint = $('csvExportCountHint');
+        if (!hint) return;
+        const allCount = buildFlatRows(filterId, false).length;
+        const belumCount = buildFlatRows(filterId, true).length;
+        const skipped = Math.max(0, allCount - belumCount);
+        hint.textContent = onlyBelum
+          ? `Siap export: ${belumCount} baris (BELUM)${skipped ? ` • ${skipped} dilewati (sudah upload/review)` : ''}.`
+          : `Siap export: ${allCount} baris (semua status termasuk yang sudah upload).`;
       }
 
       function renderCsvTemplateStatus() {
@@ -1689,6 +1998,9 @@ function doGet(e) {
         const idx = db.assets.findIndex(a => a.id === item.id);
         if (idx >= 0) { db.assets[idx] = item; showToast('Aset diperbarui!'); }
         else { db.assets.unshift(item); showToast('Aset baru disimpan!'); }
+        if (!form.kwApplied && form.kwRaw.trim()) {
+          showToast('Tersimpan! Catatan: keyword baru belum di-Apply.', 3500);
+        }
         saveDB(true);
         renderAssetsCards();
       });
@@ -1697,6 +2009,20 @@ function doGet(e) {
       $('assetSearchInput').addEventListener('input', renderAssetsCards);
       $('assetTypeFilter').addEventListener('change', renderAssetsCards);
       $('btnQuickExportCsv').addEventListener('click', () => exportCsv('all'));
+
+      $('assetsCardsContainer').addEventListener('input', e => {
+        const el = e.target.closest('[data-inline-asset]');
+        if (!el || el.dataset.inlineField !== 'note') return;
+        const asset = db.assets.find(a => a.id === el.dataset.inlineAsset);
+        if (!asset) return;
+        if (!asset.statuses) asset.statuses = {};
+        const agId = el.dataset.inlineAgency;
+        const prev = getStatusObj(asset.statuses, agId);
+        prev.note = el.value;
+        asset.statuses[agId] = prev;
+        asset.updatedAt = new Date().toLocaleString('id-ID');
+        saveDB(false);
+      });
 
       $('assetsCardsContainer').addEventListener('change', e => {
         const el = e.target.closest('[data-inline-asset]');
@@ -1832,7 +2158,42 @@ function doGet(e) {
         const filterId = $('csvAgencyFilter').value || 'all';
         exportCsv(filterId);
       });
-      $('csvAgencyFilter').addEventListener('change', renderCsvTemplateStatus);
+      $('csvAgencyFilter').addEventListener('change', () => {
+        renderCsvTemplateStatus();
+        renderCsvExportMeta();
+      });
+      $('csvOnlyBelumToggle').addEventListener('change', e => {
+        db.settings.csvOnlyBelum = e.target.checked;
+        saveDB(false);
+      });
+      $('canvaArtistInput').addEventListener('input', e => {
+        db.settings.canvaArtist = e.target.value;
+        saveDB(false);
+      });
+      $('canvaLocaleSelect').addEventListener('change', e => {
+        db.settings.canvaLocale = e.target.value;
+        saveDB(false);
+      });
+      $('shutterstockCat1Select').addEventListener('change', e => {
+        db.settings.shutterstockCat1 = e.target.value;
+        saveDB(false);
+      });
+      $('shutterstockCat2Select').addEventListener('change', e => {
+        db.settings.shutterstockCat2 = e.target.value;
+        saveDB(false);
+      });
+      $('shutterstockIllustrationToggle').addEventListener('change', e => {
+        db.settings.shutterstockIllustration = e.target.checked;
+        saveDB(false);
+      });
+      $('shutterstockEditorialToggle').addEventListener('change', e => {
+        db.settings.shutterstockEditorial = e.target.checked;
+        saveDB(false);
+      });
+      $('shutterstockMatureToggle').addEventListener('change', e => {
+        db.settings.shutterstockMature = e.target.checked;
+        saveDB(false);
+      });
       $('uploadSampleCsvInput').addEventListener('change', e => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -1845,19 +2206,20 @@ function doGet(e) {
         const reader = new FileReader();
         reader.onload = ev => {
           try {
-            const text = String(ev.target?.result || '').trim();
-            const lines = text.split(/\r?\n/).filter(Boolean);
-            if (!lines.length) return showToast('File sampel CSV kosong.');
-            const headers = parseCsvLine(lines[0]).map(h => h.trim()).filter(Boolean);
+            const parsedLines = parseCsvText(ev.target?.result || '');
+            if (!parsedLines.length) return showToast('File sampel CSV kosong.');
+            const headers = parsedLines[0].map(h => h.trim()).filter(Boolean);
             if (!headers.length) return showToast('Header CSV tidak terbaca.');
             const defaults = {};
-            if (lines.length >= 2) {
-              const sampleCols = parseCsvLine(lines[1]);
-              headers.forEach((h, idx) => {
+            if (parsedLines.length >= 2) {
+              const sampleRow = parsedLines[1];
+              headers.forEach((h, i) => {
                 const key = h.toLowerCase();
-                if (!['filename', 'file name', 'nama file', 'file', 'title', 'judul', 'description', 'desc', 'caption', 'keywords', 'keyword', 'tags', 'tag'].includes(key)) {
-                  defaults[key] = (sampleCols[idx] || '').trim();
+                if (['filename', 'file name', 'nama file', 'file', 'title', 'judul', 'description', 'desc', 'caption', 'keywords', 'keyword', 'tags', 'tag', 'kode', 'code', 'id', 'status', 'tanggal upload', 'upload date', 'date', 'catatan', 'note', 'notes'].includes(key)) {
+                  return;
                 }
+                const val = (sampleRow[i] || '').trim();
+                if (val) defaults[key] = val;
               });
             }
             if (!db.settings.csvTemplates) db.settings.csvTemplates = {};
@@ -1888,12 +2250,10 @@ function doGet(e) {
         const reader = new FileReader();
         reader.onload = ev => {
           try {
-            const text = String(ev.target?.result || '').trim();
-            const lines = text.split(/\r?\n/).filter(Boolean);
-            if (lines.length < 2) return showToast('File CSV kosong atau tidak memiliki data.');
-            const headers = parseCsvLine(lines[0]).map(h => h.trim().toLowerCase());
-            const rows = lines.slice(1).map(line => {
-              const cols = parseCsvLine(line);
+            const parsedLines = parseCsvText(ev.target?.result || '');
+            if (parsedLines.length < 2) return showToast('File CSV kosong atau tidak memiliki data.');
+            const headers = parsedLines[0].map(h => h.trim().toLowerCase());
+            const rows = parsedLines.slice(1).map(cols => {
               const obj = {};
               headers.forEach((h, i) => {
                 const val = (cols[i] || '').trim();
@@ -1904,12 +2264,16 @@ function doGet(e) {
                 else if (['status'].includes(h)) obj.status = val;
                 else if (['tanggal upload', 'upload date', 'date'].includes(h)) obj.tanggalUpload = val;
                 else if (['catatan', 'note', 'notes'].includes(h)) obj.catatan = val;
-                else if (['judul', 'title', 'description', 'desc', 'caption'].includes(h)) obj.judul = val;
-                else if (['keyword', 'keywords', 'tags', 'tag'].includes(h)) obj.keyword = val;
+                else if (['judul', 'title', 'description', 'desc', 'caption'].includes(h)) {
+                  if (val) obj.judul = val;
+                }
+                else if (['keyword', 'keywords', 'tags', 'tag'].includes(h)) {
+                  if (val) obj.keyword = val;
+                }
               });
               return obj;
             });
-            const count = mergeRowsIntoAssets(rows);
+            const count = mergeRowsIntoAssets(rows, false);
             saveDB(false);
             renderEditor();
             renderAssetsCards();
@@ -1960,6 +2324,8 @@ function doGet(e) {
       });
 
       // Init
+      const footerYearEl = $('footerYear');
+      if (footerYearEl) footerYearEl.textContent = String(new Date().getFullYear());
       applyTheme();
       form.oldCode = getNextCode(form.tipe);
       $('oldCodeInput').value = form.oldCode;
