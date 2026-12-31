@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Vector &amp; Asset Checker v4.0 — EPS + SVG + Auto-Zip</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-xl bg-slate-900 px-4 py-3 text-xs font-semibold text-white shadow-xl"></div>
+
+  <!-- Layar Kunci Sandi / PIN Awal -->
+  <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/90 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-xs rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-2xl">
+      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h2 id="lockTitle" class="text-base font-bold text-slate-900">Akses Terkunci</h2>
+      <p id="lockSubtitle" class="mt-1 text-xs text-slate-500">Masukkan sandi/PIN untuk membuka Vector &amp; Asset Checker.</p>
+      <form id="lockForm" class="mt-4 space-y-3">
+        <input id="lockPinInput" type="password" inputmode="numeric" maxlength="10" placeholder="PIN / Sandi" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-center font-mono text-base font-bold tracking-widest text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+        <p id="lockError" class="hidden text-xs font-semibold text-rose-600">Sandi/PIN salah.</p>
+        <button type="submit" class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700">Buka Aplikasi</button>
+      </form>
+      <button id="btnSkipPinFirst" type="button" class="mt-3 hidden text-[11px] font-semibold text-slate-400 hover:text-slate-600">Lanjut tanpa sandi</button>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan Sandi -->
+  <div id="pinSettingsModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[1px]">
+    <div class="w-full max-w-xs rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900">Atur Sandi / PIN Checker</h3>
+        <button id="btnClosePinSettings" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <div class="space-y-3">
+        <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-700">
+          <input id="enablePinToggle" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600" />
+          <span>Aktifkan kunci sandi saat dibuka</span>
+        </label>
+        <input id="newPinInput" type="password" maxlength="10" placeholder="Masukkan sandi/PIN baru" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-indigo-500 focus:bg-white focus:outline-none" />
+        <button id="btnSavePinSettings" type="button" class="w-full rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konten Utama -->
+  <div id="mainApp" class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
+    <!-- Header Hub -->
+    <header class="mb-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v4.0 • EPS + SVG</span>
+          <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">100% Lokal di Browser</span>
+        </div>
+        <h1 class="mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+          Vector &amp; Asset Checker
+        </h1>
+        <p class="mt-0.5 text-xs text-slate-600 sm:text-sm">
+          Periksa kelayakan <strong>.eps + .jpg</strong> (Magnific, Shutterstock, Adobe) &amp; <strong>.svg</strong> (Canva Elements) • <strong>Auto-Rename</strong> • <strong>Auto-Zip</strong>.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="index.html" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">← Kembali ke Tracker</a>
+        <button id="btnOpenPinSettings" type="button" class="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-800 hover:bg-amber-100">🔒 Atur Sandi</button>
+        <button id="btnLockNow" type="button" class="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800">Kunci</button>
+      </div>
+    </header>
+
+    <!-- Area Upload / Dropzone -->
+    <section class="mb-5">
+      <label
+        id="dropzone"
+        for="fileInput"
+        class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 px-6 py-9 text-center transition hover:border-indigo-500 hover:bg-indigo-50"
+      >
+        <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-sm">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+        </div>
+        <div class="text-sm font-bold text-slate-900 sm:text-base">
+          Pilih / Seret File <span class="text-indigo-700">.eps</span>, <span class="text-indigo-700">.svg</span>, dan <span class="text-indigo-700">.jpg</span>
+        </div>
+        <p class="mt-1 text-xs text-slate-500">
+          Bisa pilih banyak file sekaligus. Semua dicek lokal di HP/iPad — tidak ada file yang di-upload ke internet.
+        </p>
+        <input id="fileInput" type="file" multiple accept=".eps,.svg,.jpg,.jpeg" class="hidden" />
+      </label>
+    </section>
+
+    <!-- Panel Auto-Rename & Auto-Zip Global -->
+    <section id="renameZipBar" class="mb-5 hidden rounded-2xl border border-indigo-200 bg-white p-4 shadow-sm">
+      <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs font-bold uppercase tracking-wide text-indigo-800">Auto-Rename Cepat &amp; Auto-Zip</h2>
+        <span class="text-[11px] text-slate-500">Paste nama dasar dari Tracker (tanpa ekstensi)</span>
+      </div>
+      <div class="flex flex-col gap-2 sm:flex-row">
+        <input id="batchBaseNameInput" type="text" placeholder="Contoh: il1-young-man-holding-phone" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-xs font-semibold text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none" />
+        <button id="btnApplyBatchName" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">Terapkan ke Semua</button>
+        <button id="btnClearAll" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Bersihkan</button>
+      </div>
+    </section>
+
+    <!-- Ringkasan Cepat -->
+    <section id="summaryBar" class="mb-5 hidden grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Total Vektor</div>
+        <div id="statTotal" class="mt-1 text-2xl font-bold text-slate-900">0</div>
+      </div>
+      <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-700">Aman / Lolos</div>
+        <div id="statOk" class="mt-1 text-2xl font-bold text-emerald-900">0</div>
+      </div>
+      <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wide text-amber-700">Perlu Cek</div>
+        <div id="statWarn" class="mt-1 text-2xl font-bold text-amber-900">0</div>
+      </div>
+      <div class="rounded-2xl border border-rose-200 bg-rose-50/70 p-3.5 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wide text-rose-700">Berisiko Reject</div>
+        <div id="statFail" class="mt-1 text-2xl font-bold text-rose-900">0</div>
+      </div>
+    </section>
+
+    <!-- Daftar Hasil -->
+    <section id="resultsContainer" class="space-y-4"></section>
+
+    <!-- Panduan Singkat -->
+    <footer class="mt-8 rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-600 shadow-sm">
+      <div class="font-bold text-slate-800">Standar yang Dicek Otomatis:</div>
+      <ul class="mt-1.5 list-disc space-y-1 pl-5">
+        <li><strong>EPS (Magnific / Freepik / Shutterstock / Adobe):</strong> Header EPSF, ukuran <strong>0,5–80 MB</strong> (ada tombol perbesar aman <strong>≥ 550 KB</strong>), bebas raster tertanam, kepadatan node anti-AI, dan cek pasangan <strong>.jpg</strong> (2.000–10.000 px).</li>
+        <li><strong>SVG (Canva Elements):</strong> Bebas tag <code>&lt;text&gt;</code> (wajib <em>Convert to Curves</em>), bebas <code>&lt;image&gt;</code> (raster tertanam), bebas <code>&lt;filter&gt;</code> (blur/drop shadow), dan memiliki <code>viewBox</code> valid.</li>
+        <li><strong>Auto-Zip:</strong> Klik <strong>"Zip (.eps + .jpg)"</strong> pada kartu hasil untuk langsung membungkus pasangan file dengan nama rapi siap upload.</li>
+      </ul>
+    </footer>
+  </div>
+
+  <script src="checker.js"></script>
+</body>
+</html>
