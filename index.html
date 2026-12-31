@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metadata &amp; Tracker Mikrostok + Canva v4.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-xl bg-slate-900 px-4 py-3 text-xs font-semibold text-white shadow-xl"></div>
+
+  <!-- Layar Kunci Sandi / PIN Awal -->
+  <div id="appLockScreen" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/95 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-xs rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-2xl">
+      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h2 class="text-base font-bold text-slate-900">Tracker Terkunci</h2>
+      <p class="mt-1 text-xs text-slate-500">Masukkan PIN 4-digit untuk membuka dashboard.</p>
+      <form id="appLockForm" class="mt-4 space-y-3">
+        <input id="appLockInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-center font-mono text-xl font-bold tracking-[0.5em] text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none" />
+        <p id="appLockError" class="hidden text-xs font-semibold text-rose-600">PIN salah. Silakan coba lagi.</p>
+        <button type="submit" class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-700">Buka Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Verifikasi PIN Edit -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-[1px]">
+    <div class="w-full max-w-xs rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Masukkan PIN 4-Digit</h3>
+        <button id="btnClosePinModal" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <p class="mb-3 text-xs text-slate-600">Masukkan PIN untuk mengaktifkan edit tanggal &amp; hapus data.</p>
+      <form id="pinVerifyForm" class="space-y-3">
+        <input id="pinVerifyInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-center font-mono text-xl font-bold tracking-[0.5em] text-slate-900 focus:border-indigo-500 focus:outline-none" />
+        <p id="pinVerifyError" class="hidden text-center text-xs font-semibold text-rose-600">PIN salah.</p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="btnCancelPinModal" type="button" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700">Batal</button>
+          <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white">Buka Kunci</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah/Edit Mikrostok -->
+  <div id="agencyModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-[1px]">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 id="agencyModalTitle" class="text-base font-bold text-slate-900">+ Tambah Mikrostok</h3>
+        <button id="btnCloseAgencyModal" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <form id="addAgencyForm" class="space-y-3.5">
+        <input id="editAgencyId" type="hidden" value="" />
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-700">Nama Agensi</label>
+          <input id="newAgencyName" type="text" required placeholder="Contoh: Adobe Stock" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-700">Tipe Aset</label>
+          <select id="newAgencyType" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold">
+            <option value="IL">IL (Illustration / Microstock)</option>
+            <option value="EL">EL (Element — Canva Elements)</option>
+            <option value="KEDUANYA">KEDUANYA (IL &amp; EL)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Maks Karakter Judul</label>
+            <input id="newAgencyMaxTitle" type="number" min="10" max="500" value="200" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Maks Jumlah Keyword</label>
+            <input id="newAgencyMaxKw" type="number" min="1" max="200" value="50" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-700">Pemisah Keyword</label>
+          <select id="newAgencySep" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm">
+            <option value=", ">Koma + Spasi (tag1, tag2)</option>
+            <option value=",">Koma Tanpa Spasi (tag1,tag2)</option>
+            <option value="&#10;">Baris Baru (Enter)</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btnCancelAgencyModal" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700">Batal</button>
+          <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white">Simpan Agensi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Container Utama -->
+  <div class="mx-auto max-w-6xl px-3 py-4 sm:px-6 sm:py-6">
+    <!-- Header Hub -->
+    <header class="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v4.0 • Filter Trademark</span>
+          <span id="localBackupStatus" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">Auto-backup lokal: aktif</span>
+          <span id="sheetsBackupStatus" class="hidden rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">Sheets: siap</span>
+        </div>
+        <h1 class="mt-2 text-lg font-bold tracking-tight text-slate-900 sm:text-2xl">Metadata &amp; Tracker Mikrostok + Canva</h1>
+        <p class="text-xs text-slate-600 sm:text-sm">Pemisahan <strong>IL vs EL</strong> + <strong>Filter Keyword Rawan</strong> + <strong>Preset Cepat</strong> + <strong>Status Tracker</strong>.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="eps-checker.html" class="rounded-xl bg-purple-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-purple-700">Buka EPS/SVG Checker →</a>
+        <button id="btnToggleTheme" type="button" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">🌓 Auto</button>
+        <button type="button" data-toggle-lock class="lock-toggle-btn rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-800 shadow-sm hover:bg-amber-100">🔒 Terkunci (Aman)</button>
+      </div>
+    </header>
+
+    <!-- Statistik -->
+    <section class="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Total Aset</div>
+        <div id="statTotalAssets" class="mt-1 text-2xl font-bold text-slate-900">0</div>
+        <div id="statAssetSplit" class="text-[11px] text-slate-500">0 IL • 0 EL</div>
+      </div>
+      <div class="rounded-2xl border border-sky-200 bg-sky-50/70 p-3.5 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wide text-sky-700">Menunggu Review</div>
+        <div id="statUploaded" class="mt-1 text-2xl font-bold text-sky-900">0</div>
+        <div class="text-[11px] text-sky-700">Status Uploaded</div>
+      </div>
+      <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-700">Approved ✓</div>
+        <div id="statApproved" class="mt-1 text-2xl font-bold text-emerald-900">0</div>
+        <div class="text-[11px] text-emerald-700">Diterima agensi</div>
+      </div>
+      <div class="rounded-2xl border border-rose-200 bg-rose-50/70 p-3.5 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wide text-rose-700">Rejected ✗</div>
+        <div id="statRejected" class="mt-1 text-2xl font-bold text-rose-900">0</div>
+        <div class="text-[11px] text-rose-700">Perlu cek catatan</div>
+      </div>
+    </section>
+
+    <!-- Tab Navigasi -->
+    <nav class="mb-5 flex flex-wrap gap-2">
+      <button type="button" data-main-tab="editor" class="main-tab-btn rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white shadow-sm sm:text-sm">1–3. Editor Metadata</button>
+      <button type="button" data-main-tab="assets" class="main-tab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:text-sm">Daftar Aset (<span id="assetCountTab">0</span>)</button>
+      <button type="button" data-main-tab="rules" class="main-tab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:text-sm">Keyword Rawan &amp; Preset</button>
+      <button type="button" data-main-tab="agencies" class="main-tab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:text-sm">Kelola Mikrostok</button>
+      <button type="button" data-main-tab="backup" class="main-tab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:text-sm">Backup &amp; Export</button>
+    </nav>
+
+    <!-- PANEL 1: EDITOR METADATA -->
+    <div id="tab-editor" class="space-y-5">
+      <!-- Langkah 1 -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">1</span>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 sm:text-base">Langkah 1: Tipe Aset (IL / EL) &amp; Auto Nama File</h2>
+              <p class="text-xs text-slate-500">Pilih tipe file agar ekstensi dan daftar agensi otomatis tersaring.</p>
+            </div>
+          </div>
+          <span id="editingBadge" class="hidden rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-800">Mode Edit Aset</span>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-12">
+          <div class="md:col-span-2">
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Tipe Aset</label>
+            <select id="assetTypeSelect" class="w-full rounded-xl border border-slate-300 bg-indigo-50 px-3 py-2.5 text-sm font-bold text-indigo-900">
+              <option value="IL">IL (Ilustrasi)</option>
+              <option value="EL">EL (Element)</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Kode Lama</label>
+            <input id="oldCodeInput" type="text" placeholder="il1 / el1" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
+          </div>
+          <div class="md:col-span-6">
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Nama / Judul Biasa</label>
+            <input id="plainNameInput" type="text" placeholder="Contoh: Young man showing blank smartphone screen" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Ekstensi</label>
+            <select id="extSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold">
+              <option value=".eps">.eps</option>
+              <option value=".svg">.svg</option>
+              <option value=".png">.png</option>
+              <option value=".jpg">.jpg</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-3.5 flex flex-col gap-2 rounded-xl border border-indigo-100 bg-indigo-50/70 p-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold uppercase tracking-wide text-indigo-700">Nama File Otomatis (SEO-Friendly)</div>
+            <div id="autoFilenameOutput" class="mt-0.5 truncate font-mono text-sm font-bold text-slate-900">nama-file.eps</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnCopyBaseName" type="button" class="shrink-0 rounded-xl border border-indigo-300 bg-white px-3.5 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-50">Copy Tanpa Ekstensi</button>
+            <button id="btnCopyFilename" type="button" class="shrink-0 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">Copy Nama File</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Langkah 2 -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">2</span>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 sm:text-base">Langkah 2: Keyword, Preset &amp; Filter Rawan</h2>
+              <p class="text-xs text-slate-500">Deteksi otomatis kata merek/terlarang (bisa diedit di tab <strong>Keyword Rawan &amp; Preset</strong>).</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="kwCountBadge" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">0 keyword</span>
+            <span id="kwStatusBadge" class="rounded-full border border-emerald-300 bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Sudah di-Apply ✓</span>
+          </div>
+        </div>
+
+        <!-- Preset Keyword Quick Chips -->
+        <div class="mb-2.5 flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold text-slate-500">Preset Cepat:</span>
+          <div id="quickPresetsBar" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <textarea id="kwRawInput" rows="3" placeholder="Tempel keyword di sini (contoh: man, young man, smartphone, blank screen, line art, vector)" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm"></textarea>
+
+        <!-- Peringatan Keyword Rawan -->
+        <div id="riskyKwAlert" class="mt-3 hidden flex-col gap-2 rounded-xl border border-rose-300 bg-rose-50 p-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="text-xs font-semibold text-rose-800">
+            ⚠️ Terdeteksi keyword rawan/trademark: <span id="riskyKwList" class="font-bold underline"></span>
+          </div>
+          <button id="btnRemoveRiskyKw" type="button" class="shrink-0 rounded-lg bg-rose-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-rose-700">Hapus Keyword Rawan</button>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center gap-2.5">
+          <button id="btnApplyKw" type="button" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-700">OK / Apply Keyword</button>
+          <button id="btnApplyKwDedupe" type="button" class="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-bold text-indigo-800 hover:bg-indigo-100 sm:text-sm">Terapkan &amp; Bersihkan Duplikat</button>
+          <button id="btnClearKwChips" type="button" class="ml-auto rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Kosongkan Chip</button>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <div class="mb-2 text-[11px] font-bold uppercase tracking-wide text-slate-600">Chip Keyword Aktif</div>
+          <div id="kwChipsContainer" class="chip-scroll flex max-h-36 min-h-[38px] flex-wrap gap-1.5 overflow-y-auto"></div>
+        </div>
+      </section>
+
+      <!-- Langkah 3 -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">3</span>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 sm:text-base">Langkah 3: Copy per Agensi &amp; Status Tracker</h2>
+              <p id="filteredAgencyHint" class="text-xs text-slate-500">Menampilkan agensi sesuai tipe aset.</p>
+            </div>
+          </div>
+          <button id="btnOpenAgencyModalStep3" type="button" class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700">+ Tambah Mikrostok</button>
+        </div>
+
+        <div id="agencyTabsContainer" class="mb-4 flex flex-wrap gap-1.5"></div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 id="selectedAgencyTitle" class="text-sm font-bold text-slate-900">Canva Elements</h3>
+                <span id="selectedAgencyTypeBadge" class="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800">EL</span>
+              </div>
+              <p id="selectedAgencyLimits" class="text-xs text-slate-600">Batas judul: 50 karakter • Batas keyword: 20</p>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-semibold text-slate-700">
+                Judul untuk <span id="agencyTitleLabel">Canva Elements</span>
+                (<span id="agencyTitleCount">0</span>/<span id="agencyTitleMax">50</span> kar)
+              </label>
+              <div class="flex gap-1.5">
+                <button id="btnUsePlainNameTitle" type="button" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700">Samakan dgn Nama Biasa</button>
+                <button id="btnCopyTitle" type="button" class="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white">Copy Title</button>
+              </div>
+            </div>
+            <input id="agencyTitleInput" type="text" placeholder="Judul khusus untuk agensi ini" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            <p id="agencyTitleWarn" class="mt-1 hidden text-xs font-semibold text-amber-700"></p>
+          </div>
+
+          <div>
+            <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-700">Output Keyword (<span id="agencyKwUsed">0</span>/<span id="agencyKwMax">20</span>)</span>
+              <button id="btnCopyKw" type="button" class="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white">Copy Keywords</button>
+            </div>
+            <textarea id="agencyKwOutput" rows="2" readonly class="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs"></textarea>
+            <p id="agencyKwWarn" class="mt-1 hidden text-xs font-semibold text-amber-700"></p>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-700">Status Upload, Approval &amp; Tanggal:</span>
+            <button type="button" data-toggle-lock class="lock-toggle-btn rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-800">🔒 Terkunci (Aman)</button>
+          </div>
+          <div id="uploadStatusListContainer" class="space-y-2"></div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4">
+          <button id="btnResetForm" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700">Form Baru / Reset</button>
+          <button id="btnSaveAsset" type="button" class="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700">Simpan ke Daftar Aset</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANEL 2: DAFTAR ASET -->
+    <div id="tab-assets" class="hidden space-y-4">
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Daftar Aset &amp; Tracker (<span id="assetsTotalLabel">0</span>)</h2>
+            <p class="text-xs text-slate-500">Filter berdasarkan status, tipe, atau pencarian cepat.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="assetTypeFilter" class="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-semibold">
+              <option value="ALL">Semua Tipe</option>
+              <option value="IL">Hanya IL</option>
+              <option value="EL">Hanya EL</option>
+            </select>
+            <select id="assetStatusFilter" class="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-semibold">
+              <option value="ALL">Semua Status</option>
+              <option value="BELUM">Belum Upload</option>
+              <option value="UPLOADED">Uploaded (Review)</option>
+              <option value="APPROVED">Approved ✓</option>
+              <option value="REJECTED">Rejected ✗</option>
+            </select>
+            <input id="assetSearchInput" type="search" placeholder="Cari kode, nama, keyword..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:w-48" />
+          </div>
+        </div>
+        <div id="assetsCardsContainer" class="space-y-3"></div>
+      </section>
+    </div>
+
+    <!-- PANEL 3: KEYWORD RAWAN & PRESET (MANUAL EDITABLE) -->
+    <div id="tab-rules" class="hidden space-y-5">
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 class="text-base font-bold text-slate-900">Daftar Keyword Rawan / Trademark (Manual)</h2>
+        <p class="mt-1 text-xs text-slate-600">Tambahkan atau hapus kata yang rawan ditolak agensi langsung di sini — <strong>tanpa perlu update kode HTML</strong>. Tersimpan otomatis di browser.</p>
+        <div class="mt-3 flex gap-2">
+          <input id="newRiskyKwInput" type="text" placeholder="Contoh: iphone, nike, disney, lego" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium" />
+          <button id="btnAddRiskyKw" type="button" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700">+ Tambah</button>
+        </div>
+        <div id="riskyKwManageContainer" class="mt-3 flex flex-wrap gap-1.5"></div>
+      </section>
+
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 class="text-base font-bold text-slate-900">Preset Paket Keyword (Quick Tag 1-Klik)</h2>
+        <p class="mt-1 text-xs text-slate-600">Simpan grup keyword yang sering dipakai ulang agar tinggal 1 klik di Langkah 2.</p>
+        <div class="mt-3 grid gap-2 sm:grid-cols-12">
+          <input id="newPresetName" type="text" placeholder="Nama preset (mis. Line Art)" class="sm:col-span-3 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold" />
+          <input id="newPresetTags" type="text" placeholder="keyword1, keyword2, keyword3" class="sm:col-span-7 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs" />
+          <button id="btnAddPreset" type="button" class="sm:col-span-2 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white hover:bg-indigo-700">+ Simpan</button>
+        </div>
+        <div id="presetsManageContainer" class="mt-4 space-y-2"></div>
+      </section>
+    </div>
+
+    <!-- PANEL 4: KELOLA MIKROSTOK -->
+    <div id="tab-agencies" class="hidden space-y-4">
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Kelola Daftar Mikrostok &amp; Tipe Aset</h2>
+            <p class="text-xs text-slate-500">Atur agensi untuk <strong>IL</strong>, <strong>EL</strong>, atau <strong>KEDUANYA</strong>.</p>
+          </div>
+          <button id="btnOpenAgencyModalTab" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white">+ Tambah Mikrostok</button>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
+            <thead class="bg-slate-50 font-bold uppercase tracking-wide text-slate-600">
+              <tr>
+                <th class="px-3 py-2.5">Nama Agensi</th>
+                <th class="px-3 py-2.5">Tipe</th>
+                <th class="px-3 py-2.5">Maks Judul</th>
+                <th class="px-3 py-2.5">Maks KW</th>
+                <th class="px-3 py-2.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="agenciesTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANEL 5: BACKUP & EXPORT -->
+    <div id="tab-backup" class="hidden space-y-5">
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 class="text-base font-bold text-slate-900">Keamanan Kunci &amp; PIN 4-Digit</h2>
+        <p class="mt-1 text-xs text-slate-600">Jika diaktifkan, PIN akan diminta setiap kali halaman dibuka maupun saat membuka kunci edit.</p>
+        <div class="mt-3 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+          <label class="inline-flex cursor-pointer items-center gap-2.5 text-xs font-semibold text-slate-800">
+            <input id="pinEnabledToggle" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600" />
+            <span>Wajibkan PIN 4-digit (Layar Kunci Awal + Edit)</span>
+          </label>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="pinCodeInput" type="password" inputmode="numeric" maxlength="4" placeholder="Set 4 digit PIN" class="w-36 rounded-xl border border-slate-300 bg-white px-3 py-2 text-center font-mono text-sm font-bold tracking-[0.3em]" />
+            <button id="btnSavePin" type="button" class="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white">Simpan PIN</button>
+            <span id="pinStatusText" class="text-[11px] font-medium text-slate-500"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 class="text-base font-bold text-slate-900">Sinkron Google Sheets (Apps Script)</h2>
+        <div class="mt-3 space-y-3">
+          <input id="sheetsUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800">
+              <input id="autoBackupSheetsToggle" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600" />
+              <span>Auto-Backup saat simpan/ubah status</span>
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button id="btnPullSheetsNow" type="button" class="rounded-xl border border-sky-300 bg-white px-4 py-2 text-xs font-bold text-sky-700">Ambil dari Sheets</button>
+              <button id="btnBackupSheetsNow" type="button" class="rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white">Backup Sekarang</button>
+            </div>
+          </div>
+          <p id="sheetsSyncLog" class="text-xs text-slate-500">Status: belum ada pengiriman.</p>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 class="text-base font-bold text-slate-900">Export CSV &amp; Bulk Tandai Uploaded</h2>
+        <div class="mt-3 grid gap-4 md:grid-cols-2">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <h3 class="text-xs font-bold uppercase text-slate-700">Backup Penuh (JSON)</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button id="btnExportJson" type="button" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white">Export JSON</button>
+              <label class="cursor-pointer rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700">
+                <span>Import JSON</span>
+                <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="csvAgencyFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"></select>
+              <button id="btnExportCsv" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white">Export CSV</button>
+            </div>
+            <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-emerald-900">
+              <input id="csvOnlyBelumToggle" type="checkbox" class="h-4 w-4 rounded border-emerald-300 text-emerald-600" />
+              <span>Hanya export yang <strong>BELUM Upload</strong></span>
+            </label>
+            <div class="pt-1">
+              <button id="btnBulkMarkUploaded" type="button" class="hidden rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white hover:bg-sky-700">
+                ✓ Tandai Semua yang Di-export sebagai Uploaded
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="mt-8 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-center shadow-sm sm:flex sm:items-center sm:justify-between sm:px-5 sm:text-left">
+      <div class="text-xs text-slate-500">
+        &copy; <span id="footerYear">2026</span> <strong class="text-slate-700">Mikrostok Suite v4.0</strong> &bull; by <strong class="text-indigo-700">qaeudigital</strong>
+      </div>
+      <div class="mt-2 text-[11px] text-slate-400 sm:mt-0">Data tersimpan lokal di browser Anda</div>
+    </footer>
+  </div>
+
+  <script src="tracker.js"></script>
+</body>
+</html>
