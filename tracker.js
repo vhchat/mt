@@ -447,6 +447,88 @@
     }
   }
 
+  async function pullFromSheets() {
+    const url = (db.settings.sheetsUrl || '').trim();
+    if (!url) return showToast('Isi URL Web App Apps Script dulu.');
+    const btn = $('btnPullSheetsNow');
+    const prevText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Mengambil...';
+    $('sheetsSyncLog').textContent = 'Menghubungi Google Sheets...';
+
+    try {
+      const sep = url.includes('?') ? '&' : '?';
+      const res = await fetch(`${url}${sep}t=${Date.now()}`, { method: 'GET' });
+      const data = await res.json();
+      if (!data || !data.ok || !Array.isArray(data.rows)) {
+        throw new Error('Format respons Sheets tidak sesuai.');
+      }
+
+      const byFile = new Map();
+      data.rows.forEach(r => {
+        const fname = String(r.namaFile || '').trim();
+        if (!fname) return;
+        const key = fname.toLowerCase();
+        if (!byFile.has(key)) {
+          const extMatch = fname.match(/(\.[^.]+)$/);
+          byFile.set(key, {
+            id: 'asset-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+            oldCode: String(r.kode || '').trim(),
+            tipe: String(r.tipe || 'IL').toUpperCase() === 'EL' ? 'EL' : 'IL',
+            plainName: String(r.judul || fname.replace(/\.[^.]+$/, '')).trim(),
+            ext: extMatch ? extMatch[1].toLowerCase() : '.eps',
+            filename: fname,
+            keywords: parseKeywords(r.keyword || ''),
+            titlesByAgency: {},
+            statuses: {},
+            updatedAt: new Date().toLocaleString('id-ID')
+          });
+        }
+        const item = byFile.get(key);
+        const ag = db.agencies.find(a => a.name.toLowerCase() === String(r.agensi || '').trim().toLowerCase());
+        if (ag) {
+          if (r.judul) item.titlesByAgency[ag.id] = String(r.judul).trim();
+          item.statuses[ag.id] = {
+            status: STATUS_META[String(r.status || 'BELUM').toUpperCase()] ? String(r.status).toUpperCase() : 'BELUM',
+            uploadDate: String(r.tanggalUpload || '').trim(),
+            note: String(r.catatan || '').trim()
+          };
+        }
+        const rowKws = parseKeywords(r.keyword || '');
+        if (rowKws.length > item.keywords.length) item.keywords = rowKws;
+      });
+
+      let mergedCount = 0;
+      byFile.forEach((incoming, key) => {
+        const idx = db.assets.findIndex(a => String(a.filename || '').toLowerCase() === key);
+        if (idx >= 0) {
+          const existing = db.assets[idx];
+          existing.oldCode = incoming.oldCode || existing.oldCode;
+          existing.tipe = incoming.tipe || existing.tipe;
+          existing.plainName = existing.plainName || incoming.plainName;
+          existing.titlesByAgency = { ...(existing.titlesByAgency || {}), ...incoming.titlesByAgency };
+          existing.statuses = { ...(existing.statuses || {}), ...incoming.statuses };
+          if (incoming.keywords.length > (existing.keywords || []).length) existing.keywords = incoming.keywords;
+          existing.updatedAt = incoming.updatedAt;
+        } else {
+          db.assets.unshift(incoming);
+        }
+        mergedCount++;
+      });
+
+      saveDB(false);
+      renderAssetsCards();
+      $('sheetsSyncLog').textContent = `Berhasil mengambil ${data.rows.length} baris (${mergedCount} aset) dari Sheets.`;
+      showToast(`Sinkron selesai: ${mergedCount} aset diperbarui!`);
+    } catch (err) {
+      $('sheetsSyncLog').textContent = `Gagal mengambil data: ${err.message || 'Cek URL & izin Web App.'}`;
+      showToast('Gagal mengambil data dari Sheets.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = prevText;
+    }
+  }
+
   function exportCsv(filterId) {
     const onlyBelum = Boolean(db.settings.csvOnlyBelum);
     const rows = [];
@@ -647,6 +729,7 @@
   $('pinEnabledToggle').addEventListener('change', e => { db.settings.pinEnabled = e.target.checked; saveDB(false); renderBackupPanel(); });
   $('sheetsUrlInput').addEventListener('input', e => { db.settings.sheetsUrl = e.target.value.trim(); saveDB(false); });
   $('autoBackupSheetsToggle').addEventListener('change', e => { db.settings.autoBackupSheets = e.target.checked; saveDB(false); });
+  $('btnPullSheetsNow').addEventListener('click', () => pullFromSheets());
   $('btnBackupSheetsNow').addEventListener('click', () => sendBackupToSheets(false));
   $('csvOnlyBelumToggle').addEventListener('change', e => { db.settings.csvOnlyBelum = e.target.checked; saveDB(false); });
   $('btnExportCsv').addEventListener('click', () => exportCsv($('csvAgencyFilter').value || 'all'));
