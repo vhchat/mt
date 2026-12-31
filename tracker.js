@@ -71,7 +71,7 @@
           pinEnabled: Boolean(parsed.settings?.pinEnabled),
           pinCode: parsed.settings?.pinCode || '',
           theme: parsed.settings?.theme || 'auto',
-          csvOnlyBelum: parsed.settings?.csvOnlyBelum !== undefined ? Boolean(parsed.settings.csvOnlyBelum) : true,
+          csvOnlyBelum: parsed.settings?.csvOnlyBelum !== undefined ? Boolean(parsed.settings?.csvOnlyBelum) : true,
           canvaArtist: parsed.settings?.canvaArtist || '',
           canvaLocale: parsed.settings?.canvaLocale || 'en',
           riskyKeywords: Array.isArray(parsed.settings?.riskyKeywords) ? parsed.settings.riskyKeywords : [...DEFAULT_RISKY_KEYWORDS],
