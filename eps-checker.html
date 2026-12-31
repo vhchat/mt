@@ -142,14 +142,16 @@
     <!-- Panel Auto-Rename & Auto-Zip Global -->
     <section id="renameZipBar" class="mb-5 hidden rounded-2xl border border-indigo-200 bg-white p-4 shadow-sm">
       <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xs font-bold uppercase tracking-wide text-indigo-800">Auto-Rename Cepat &amp; Auto-Zip</h2>
-        <span class="text-[11px] text-slate-500">Paste nama dasar dari Tracker (tanpa ekstensi)</span>
+        <h2 class="text-xs font-bold uppercase tracking-wide text-indigo-800">Auto-Rename Cepat dari Tracker &amp; Auto-Zip</h2>
+        <span class="text-[11px] text-slate-500">Cukup ketik kode (mis. <strong>il1</strong>) atau klik tombol ambil otomatis</span>
       </div>
       <div class="flex flex-col gap-2 sm:flex-row">
-        <input id="batchBaseNameInput" type="text" placeholder="Contoh: il1-young-man-holding-phone" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-xs font-semibold text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none" />
-        <button id="btnApplyBatchName" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">Terapkan ke Semua</button>
+        <input id="batchBaseNameInput" type="text" placeholder="Ketik kode: il1 / il2 / el1 atau nama dasar..." class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-xs font-semibold text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none" />
+        <button id="btnAutoMatchTracker" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700">Ambil dari Tracker</button>
+        <button id="btnApplyBatchName" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">Terapkan</button>
         <button id="btnClearAll" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Bersihkan</button>
       </div>
+      <p id="trackerSyncHint" class="mt-2 text-[11px] text-slate-500"></p>
     </section>
 
     <!-- Ringkasan Cepat -->
@@ -629,6 +631,25 @@
       return new Blob([updatedText], { type: 'application/postscript' });
     }
 
+    function getTrackerAssets() {
+      try {
+        const raw = localStorage.getItem('microstock_canva_tracker_v3');
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed.assets) ? parsed.assets : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function findAssetNameByCode(codeStr, assets) {
+      const target = String(codeStr || '').trim().toLowerCase();
+      if (!target) return null;
+      const found = assets.find(a => String(a.oldCode || '').trim().toLowerCase() === target);
+      if (!found || !found.filename) return null;
+      return found.filename.replace(/\.[^.]+$/, '');
+    }
+
     function triggerDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -660,15 +681,58 @@
       if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
     });
 
+    $('btnAutoMatchTracker').addEventListener('click', () => {
+      const assets = getTrackerAssets();
+      if (!assets.length) {
+        $('trackerSyncHint').textContent = 'Data Tracker kosong di browser ini. Buka index.html dulu atau tarik dari Sheets.';
+        return showToast('Data Tracker tidak ditemukan.');
+      }
+
+      const rawInput = $('batchBaseNameInput').value.trim().toLowerCase();
+      let matchedCount = 0;
+
+      // Jika input berupa kode tunggal seperti il1, el2, terapkan ke semua atau file yang cocok
+      const singleMatch = rawInput ? findAssetNameByCode(rawInput, assets) : null;
+      if (singleMatch) {
+        currentReports.forEach((r, idx) => {
+          r.baseName = currentReports.length === 1 ? singleMatch : `${singleMatch}-${idx + 1}`;
+          matchedCount++;
+        });
+      } else {
+        // Cocokkan otomatis tiap file berdasarkan kode di nama file (mis. il1, il2, el1)
+        currentReports.forEach(r => {
+          const codeMatch = r.baseName.toLowerCase().match(/\b(il|el)\d+\b/);
+          if (codeMatch) {
+            const newName = findAssetNameByCode(codeMatch[0], assets);
+            if (newName) {
+              r.baseName = newName;
+              matchedCount++;
+            }
+          }
+        });
+      }
+
+      if (matchedCount > 0) {
+        renderReports();
+        $('trackerSyncHint').textContent = `Berhasil mencocokkan ${matchedCount} file dari Tracker (${assets.length} aset tersedia).`;
+        showToast(`${matchedCount} file di-rename dari Tracker!`);
+      } else {
+        $('trackerSyncHint').textContent = `Tidak ada kode yang cocok. Ketik kode (mis. il1) atau pastikan nama file mengandung kode.`;
+        showToast('Kode belum cocok di Tracker.');
+      }
+    });
+
     $('btnApplyBatchName').addEventListener('click', () => {
       const raw = $('batchBaseNameInput').value.trim();
-      if (!raw) return showToast('Isi nama dasar dulu.');
-      const clean = slugify(raw);
+      if (!raw) return showToast('Isi kode atau nama dasar dulu.');
+      const assets = getTrackerAssets();
+      const matchedFromTracker = findAssetNameByCode(raw, assets);
+      const clean = matchedFromTracker || slugify(raw);
       currentReports.forEach((r, idx) => {
         r.baseName = currentReports.length === 1 ? clean : `${clean}-${idx + 1}`;
       });
       renderReports();
-      showToast('Nama file diterapkan ke semua.');
+      showToast(matchedFromTracker ? `Nama dari Tracker (${raw}) diterapkan!` : 'Nama file diterapkan ke semua.');
     });
 
     $('btnClearAll').addEventListener('click', () => {
