@@ -8,7 +8,123 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* =====================================================================
+       Mikrostok Suite v4.0 — Complete Built-in Stylesheet
+       Deep Calm Dark Mode + Kontras Tajam untuk Semua Kartu & Badge
+       ===================================================================== */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .chip-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .chip-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    /* DARK MODE — DEEP CALM (Gelap, Lembut, Tidak Silau) */
+    html.dark body { background-color: #0b0e14 !important; color: #c9d1d9 !important; }
+    html.dark .chip-scroll::-webkit-scrollbar-thumb { background: #2d3648; }
+
+    /* Latar Dasar & Kartu */
+    html.dark .bg-white { background-color: #12161f !important; }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/60,
+    html.dark .bg-slate-50\/70 { background-color: #0e121a !important; }
+    html.dark .bg-slate-100 { background-color: #171c26 !important; }
+    html.dark .bg-slate-200 { background-color: #1e2532 !important; }
+
+    /* Border */
+    html.dark .border-slate-100,
+    html.dark .border-slate-200 { border-color: #212836 !important; }
+    html.dark .border-slate-300 { border-color: #2d3648 !important; }
+
+    /* Teks Netral */
+    html.dark .text-slate-900 { color: #e2e8f0 !important; }
+    html.dark .text-slate-800 { color: #cbd5e1 !important; }
+    html.dark .text-slate-700 { color: #a9b4c4 !important; }
+    html.dark .text-slate-600 { color: #8b96a8 !important; }
+    html.dark .text-slate-500 { color: #6f7c91 !important; }
+    html.dark .text-slate-400 { color: #566275 !important; }
+
+    /* Input, Select, Textarea */
+    html.dark input:not([type="checkbox"]),
+    html.dark select,
+    html.dark textarea {
+      background-color: #0d1118 !important;
+      color: #e2e8f0 !important;
+      border-color: #2d3648 !important;
+    }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder { color: #566275 !important; }
+
+    /* Aksen Indigo */
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/50,
+    html.dark .bg-indigo-50\/70 { background-color: rgba(99, 102, 241, 0.16) !important; }
+    html.dark .bg-indigo-100 { background-color: rgba(99, 102, 241, 0.24) !important; }
+    html.dark .border-indigo-100,
+    html.dark .border-indigo-200,
+    html.dark .border-indigo-300 { border-color: rgba(129, 140, 248, 0.30) !important; }
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-800,
+    html.dark .text-indigo-900 { color: #c7d2fe !important; }
+
+    /* Aksen Sky (Uploaded / Menunggu Review / Sheets) */
+    html.dark .bg-sky-50,
+    html.dark .bg-sky-50\/70 { background-color: rgba(14, 165, 233, 0.16) !important; }
+    html.dark .bg-sky-100 { background-color: rgba(14, 165, 233, 0.24) !important; }
+    html.dark .border-sky-200,
+    html.dark .border-sky-300 { border-color: rgba(56, 189, 248, 0.30) !important; }
+    html.dark .text-sky-700,
+    html.dark .text-sky-800,
+    html.dark .text-sky-900 { color: #bae6fd !important; }
+
+    /* Aksen Emerald (Approved / Aman / Lolos) */
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/70 { background-color: rgba(16, 185, 129, 0.16) !important; }
+    html.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.24) !important; }
+    html.dark .border-emerald-200,
+    html.dark .border-emerald-300 { border-color: rgba(52, 211, 153, 0.30) !important; }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-900 { color: #a7f3d0 !important; }
+
+    /* Aksen Amber (Perlu Cek / Terkunci) */
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.16) !important; }
+    html.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.24) !important; }
+    html.dark .border-amber-200,
+    html.dark .border-amber-300 { border-color: rgba(251, 191, 36, 0.30) !important; }
+    html.dark .text-amber-700,
+    html.dark .text-amber-800,
+    html.dark .text-amber-900 { color: #fde68a !important; }
+
+    /* Aksen Rose (Rejected / Trademark) */
+    html.dark .bg-rose-50,
+    html.dark .bg-rose-50\/70 { background-color: rgba(244, 63, 94, 0.16) !important; }
+    html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.24) !important; }
+    html.dark .border-rose-200,
+    html.dark .border-rose-300 { border-color: rgba(251, 113, 133, 0.30) !important; }
+    html.dark .text-rose-700,
+    html.dark .text-rose-800,
+    html.dark .text-rose-900 { color: #fecdd3 !important; }
+
+    /* Aksen Purple (SVG / Canva Elements) */
+    html.dark .bg-purple-50,
+    html.dark .bg-purple-100 { background-color: rgba(168, 85, 247, 0.20) !important; }
+    html.dark .text-purple-800 { color: #e9d5ff !important; }
+
+    /* Tabel & Divider */
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+    html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #212836 !important; }
+
+    /* Hover lembut */
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-100:hover { background-color: #1c2330 !important; }
+    html.dark .hover\:bg-indigo-50:hover,
+    html.dark .hover\:bg-indigo-100:hover { background-color: rgba(99, 102, 241, 0.26) !important; }
+    html.dark .hover\:bg-amber-100:hover { background-color: rgba(245, 158, 11, 0.26) !important; }
+    html.dark .hover\:bg-rose-50:hover { background-color: rgba(244, 63, 94, 0.24) !important; }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
   <!-- Toast -->
