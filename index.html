@@ -1366,6 +1366,52 @@
       showToast(db.settings.geminiApiKey ? 'Gemini API Key disimpan!' : 'API Key dihapus.');
     });
 
+    // ---- EVENT LISTENERS NAVIGASI, TEMA, KUNCI & LANGKAH 1 ----
+    document.querySelectorAll('.main-tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      activeMainTab = btn.dataset.mainTab;
+      renderMainTabs();
+      if (activeMainTab === 'assets') renderAssetsCards();
+      if (activeMainTab === 'rules') renderRulesPanel();
+      if (activeMainTab === 'agencies') renderAgenciesTable();
+      if (activeMainTab === 'backup') renderBackupPanel();
+    }));
+
+    $('btnToggleTheme').addEventListener('click', () => {
+      const order = ['auto', 'dark', 'light'];
+      db.settings.theme = order[(order.indexOf(db.settings.theme || 'auto') + 1) % 3];
+      saveDB(false); applyTheme();
+    });
+
+    document.querySelectorAll('[data-toggle-lock]').forEach(btn => btn.addEventListener('click', () => {
+      if (!isLocked) { isLocked = true; renderLockButtons(); renderEditor(); renderAssetsCards(); return; }
+      if (db.settings.pinEnabled && /^\d{4}$/.test(db.settings.pinCode || '')) {
+        $('pinVerifyInput').value = ''; $('pinVerifyError').classList.add('hidden');
+        $('pinModal').classList.remove('hidden'); $('pinModal').classList.add('flex');
+      } else { isLocked = false; renderLockButtons(); renderEditor(); renderAssetsCards(); }
+    }));
+
+    $('btnClosePinModal').addEventListener('click', () => $('pinModal').classList.add('hidden'));
+    $('btnCancelPinModal').addEventListener('click', () => $('pinModal').classList.add('hidden'));
+    $('pinVerifyForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if ($('pinVerifyInput').value === db.settings.pinCode) {
+        $('pinModal').classList.add('hidden'); isLocked = false;
+        renderLockButtons(); renderEditor(); renderAssetsCards(); showToast('Mode Edit aktif.');
+      } else { $('pinVerifyError').classList.remove('hidden'); }
+    });
+
+    $('assetTypeSelect').addEventListener('change', e => {
+      form.tipe = e.target.value; form.ext = form.tipe === 'EL' ? '.svg' : '.eps';
+      $('extSelect').value = form.ext;
+      if (!form.editingId) { form.oldCode = getNextCode(form.tipe); $('oldCodeInput').value = form.oldCode; }
+      renderEditor();
+    });
+    $('oldCodeInput').addEventListener('input', e => { form.oldCode = e.target.value; renderEditor(); });
+    $('plainNameInput').addEventListener('input', e => { form.plainName = e.target.value; renderEditor(); });
+    $('extSelect').addEventListener('change', e => { form.ext = e.target.value; renderEditor(); });
+    $('btnCopyFilename').addEventListener('click', () => copyText($('autoFilenameOutput').textContent, 'Nama file'));
+    $('btnCopyBaseName').addEventListener('click', () => copyText($('autoFilenameOutput').textContent.replace(/\.[^.]+$/, ''), 'Nama tanpa ekstensi'));
+
     $('kwRawInput').addEventListener('input', e => { form.kwRaw = e.target.value; form.kwApplied = false; renderEditor(); });
     $('btnApplyKw').addEventListener('click', () => { form.appliedKeywords = parseKeywords(form.kwRaw); form.kwApplied = true; renderEditor(); showToast('Keyword diterapkan.'); });
     $('btnApplyKwDedupe').addEventListener('click', () => {
