@@ -1548,6 +1548,49 @@
     $('autoBackupSheetsToggle').addEventListener('change', e => { db.settings.autoBackupSheets = e.target.checked; saveDB(false); });
     $('btnPullSheetsNow').addEventListener('click', () => pullFromSheets());
     $('btnBackupSheetsNow').addEventListener('click', () => sendBackupToSheets(false));
+    $('btnExportJson').addEventListener('click', () => {
+      const jsonStr = JSON.stringify(db, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `mikrostok-backup-${todayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+      showToast('Backup JSON berhasil diunduh!');
+    });
+    $('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          if (!parsed || typeof parsed !== 'object') throw new Error('Format JSON tidak valid.');
+          if (Array.isArray(parsed.agencies) && parsed.agencies.length) db.agencies = parsed.agencies;
+          if (Array.isArray(parsed.assets)) db.assets = parsed.assets;
+          if (parsed.settings && typeof parsed.settings === 'object') {
+            db.settings = { ...db.settings, ...parsed.settings };
+          }
+          saveDB(false);
+          applyTheme();
+          applyLanguage();
+          renderStats();
+          renderEditor();
+          renderAssetsCards();
+          renderRulesPanel();
+          renderAgenciesTable();
+          renderBackupPanel();
+          showToast('Data JSON berhasil diimpor!');
+        } catch (err) {
+          showToast(`Gagal import JSON: ${err.message || 'File rusak'}`);
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    });
     $('csvOnlyBelumToggle').addEventListener('change', e => { db.settings.csvOnlyBelum = e.target.checked; saveDB(false); });
     $('btnExportCsv').addEventListener('click', () => exportCsv($('csvAgencyFilter').value || 'all'));
     $('btnBulkMarkUploaded').addEventListener('click', () => {
