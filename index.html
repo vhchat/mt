@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Metadata &amp; Tracker Mikrostok + Canva v4.0</title>
+  <title>Metadata &amp; Tracker Mikrostok + Canva v4.7</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -220,7 +220,7 @@
     <header class="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v4.0 • Filter Trademark</span>
+          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v4.7 • AI Vision + 2 Style + ID/EN</span>
           <span id="localBackupStatus" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">Auto-backup lokal: aktif</span>
           <span id="sheetsBackupStatus" class="hidden rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">Sheets: siap</span>
         </div>
@@ -229,6 +229,7 @@
       </div>
       <div class="flex flex-wrap gap-2">
         <a href="eps-checker.html" class="rounded-xl bg-purple-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-purple-700">Buka EPS/SVG Checker →</a>
+        <button id="btnToggleLang" type="button" class="rounded-xl border border-indigo-300 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-100">🌐 ID</button>
         <button id="btnToggleTheme" type="button" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">🌓 Auto</button>
         <button type="button" data-toggle-lock class="lock-toggle-btn rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-800 shadow-sm hover:bg-amber-100">🔒 Terkunci (Aman)</button>
       </div>
@@ -341,6 +342,41 @@
         <div class="mb-2.5 flex flex-wrap items-center gap-1.5">
           <span class="text-[11px] font-bold text-slate-500">Preset Cepat:</span>
           <div id="quickPresetsBar" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Bar AI Generator -->
+        <div class="mb-3 flex flex-col gap-2 rounded-xl border border-purple-200 bg-purple-50/70 p-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-[11px] font-semibold text-purple-900">
+              ✨ <strong>AI Generator (Teks atau Gambar):</strong> Upload gambar agar AI membaca isinya langsung, atau pakai Nama/Judul Biasa.
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <label class="cursor-pointer rounded-lg border border-purple-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-purple-700 hover:bg-purple-50">
+                <span>🖼️ Pilih Gambar</span>
+                <input id="aiImageInput" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="btnAiGenerateMeta" type="button" class="rounded-lg bg-purple-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-sm hover:bg-purple-700">✨ Generate AI</button>
+              <button id="btnCopyAiPrompt" type="button" class="rounded-lg border border-purple-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-purple-700 hover:bg-purple-50">Copy Prompt</button>
+            </div>
+          </div>
+
+          <!-- Pilihan Style & Prompt Khusus -->
+          <div class="grid gap-2 sm:grid-cols-12">
+            <select id="aiStyleSelect" class="sm:col-span-4 rounded-lg border border-purple-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-800">
+              <option value="lineart">Style: Line Art</option>
+              <option value="flat">Style: Flat Illustration</option>
+            </select>
+            <input id="aiCustomPromptInput" type="text" placeholder="Instruksi gaya khusus (opsional, tersimpan otomatis)..." class="sm:col-span-8 rounded-lg border border-purple-200 bg-white px-2.5 py-1.5 text-[11px]" />
+          </div>
+
+          <div id="aiImagePreviewWrap" class="hidden items-center gap-2.5 rounded-lg border border-purple-200 bg-white/80 p-2">
+            <img id="aiImagePreview" src="" alt="Preview" class="h-12 w-12 rounded-md border border-slate-200 object-cover" />
+            <div class="min-w-0 flex-1">
+              <div id="aiImageName" class="truncate text-[11px] font-bold text-slate-800"></div>
+              <div class="text-[10px] text-purple-700">Siap dianalisis AI Vision ✓</div>
+            </div>
+            <button id="btnRemoveAiImage" type="button" class="rounded-md bg-rose-50 px-2 py-1 text-[10px] font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
+          </div>
         </div>
 
         <textarea id="kwRawInput" rows="3" placeholder="Tempel keyword di sini (contoh: man, young man, smartphone, blank screen, line art, vector)" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm"></textarea>
@@ -513,6 +549,16 @@
     <!-- PANEL 5: BACKUP & EXPORT -->
     <div id="tab-backup" class="hidden space-y-5">
       <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <h2 class="text-base font-bold text-slate-900">✨ Pengaturan AI (Gemini API Key)</h2>
+        <p class="mt-1 text-xs text-slate-600">API Key disimpan <strong>lokal di browser</strong> (aman untuk GitHub Pages publik). Dapatkan gratis di <a href="https://aistudio.google.com/app/apikey" target="_blank" class="font-bold text-indigo-700 underline">Google AI Studio</a>.</p>
+        <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+          <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy... (Paste Gemini API Key di sini)" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-mono" />
+          <button id="btnSaveGeminiKey" type="button" class="rounded-xl bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-700">Simpan Key</button>
+        </div>
+        <p id="geminiKeyStatus" class="mt-1.5 text-[11px] font-medium text-slate-500"></p>
+      </section>
+
+      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <h2 class="text-base font-bold text-slate-900">Keamanan Kunci &amp; PIN 4-Digit</h2>
         <p class="mt-1 text-xs text-slate-600">Jika diaktifkan, PIN akan diminta setiap kali halaman dibuka maupun saat membuka kunci edit.</p>
         <div class="mt-3 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
@@ -581,7 +627,7 @@
 
     <footer class="mt-8 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-center shadow-sm sm:flex sm:items-center sm:justify-between sm:px-5 sm:text-left">
       <div class="text-xs text-slate-500">
-        &copy; <span id="footerYear">2026</span> <strong class="text-slate-700">Mikrostok Suite v4.0</strong> &bull; by <strong class="text-indigo-700">qaeudigital</strong>
+        &copy; <span id="footerYear">2026</span> <strong class="text-slate-700">Mikrostok Suite v4.6</strong> &bull; by <a href="https://www.shutterstock.com/id/g/qaeu" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 hover:underline">qaeudigital</a> &bull; <a href="mailto:qaeudigital@gmail.com" class="hover:text-indigo-700 hover:underline">qaeudigital@gmail.com</a>
       </div>
       <div class="mt-2 text-[11px] text-slate-400 sm:mt-0">Data tersimpan lokal di browser Anda</div>
     </footer>
@@ -661,9 +707,13 @@
             pinEnabled: Boolean(parsed.settings?.pinEnabled),
             pinCode: parsed.settings?.pinCode || '',
             theme: parsed.settings?.theme || 'auto',
+            lang: parsed.settings?.lang === 'en' ? 'en' : 'id',
             csvOnlyBelum: parsed.settings?.csvOnlyBelum !== undefined ? Boolean(parsed.settings?.csvOnlyBelum) : true,
             canvaArtist: parsed.settings?.canvaArtist || '',
             canvaLocale: parsed.settings?.canvaLocale || 'en',
+            geminiApiKey: parsed.settings?.geminiApiKey || '',
+            aiStyle: parsed.settings?.aiStyle === 'flat' ? 'flat' : 'lineart',
+            aiCustomPrompt: parsed.settings?.aiCustomPrompt || '',
             riskyKeywords: Array.isArray(parsed.settings?.riskyKeywords) ? parsed.settings.riskyKeywords : [...DEFAULT_RISKY_KEYWORDS],
             keywordPresets: Array.isArray(parsed.settings?.keywordPresets) ? parsed.settings.keywordPresets : JSON.parse(JSON.stringify(DEFAULT_PRESETS))
           }
@@ -674,7 +724,8 @@
           assets: [],
           settings: {
             sheetsUrl: '', autoBackupSheets: false, pinEnabled: false, pinCode: '',
-            theme: 'auto', csvOnlyBelum: true, canvaArtist: '', canvaLocale: 'en',
+            theme: 'auto', lang: 'id', csvOnlyBelum: true, canvaArtist: '', canvaLocale: 'en',
+            geminiApiKey: '', aiStyle: 'lineart', aiCustomPrompt: '',
             riskyKeywords: [...DEFAULT_RISKY_KEYWORDS],
             keywordPresets: JSON.parse(JSON.stringify(DEFAULT_PRESETS))
           }
@@ -777,6 +828,45 @@
       $('btnToggleTheme').textContent = mode === 'dark' ? '🌙 Gelap' : mode === 'light' ? '☀️ Terang' : '🌓 Auto';
     }
 
+    function applyLanguage() {
+      const lang = db.settings.lang === 'en' ? 'en' : 'id';
+      const isEn = lang === 'en';
+      document.documentElement.lang = lang;
+      if ($('btnToggleLang')) {
+        $('btnToggleLang').textContent = isEn ? '🌐 EN' : '🌐 ID';
+      }
+
+      const tabs = document.querySelectorAll('.main-tab-btn');
+      if (tabs[0]) tabs[0].textContent = isEn ? '1–3. Metadata Editor' : '1–3. Editor Metadata';
+      if (tabs[1]) tabs[1].innerHTML = isEn ? `Assets List (<span id="assetCountTab">${db.assets.length}</span>)` : `Daftar Aset (<span id="assetCountTab">${db.assets.length}</span>)`;
+      if (tabs[2]) tabs[2].textContent = isEn ? 'Risky KW & Presets' : 'Keyword Rawan & Preset';
+      if (tabs[3]) tabs[3].textContent = isEn ? 'Manage Agencies' : 'Kelola Mikrostok';
+      if (tabs[4]) tabs[4].textContent = isEn ? 'Backup & Export' : 'Backup & Export';
+
+      const setTxt = (id, text) => { if ($(id)) $(id).textContent = text; };
+      setTxt('btnCopyBaseName', isEn ? 'Copy No Ext' : 'Copy Tanpa Ekstensi');
+      setTxt('btnCopyFilename', isEn ? 'Copy Filename' : 'Copy Nama File');
+      setTxt('btnApplyKw', isEn ? 'OK / Apply Keywords' : 'OK / Apply Keyword');
+      setTxt('btnApplyKwDedupe', isEn ? 'Apply & Remove Duplicates' : 'Terapkan & Bersihkan Duplikat');
+      setTxt('btnClearKwChips', isEn ? 'Clear Chips' : 'Kosongkan Chip');
+      setTxt('btnResetForm', isEn ? 'New Form / Reset' : 'Form Baru / Reset');
+      setTxt('btnSaveAsset', isEn ? 'Save to Assets List' : 'Simpan ke Daftar Aset');
+      setTxt('btnExportJson', isEn ? 'Export JSON' : 'Export JSON');
+      setTxt('btnExportCsv', isEn ? 'Export CSV' : 'Export CSV');
+      setTxt('btnPullSheetsNow', isEn ? 'Pull from Sheets' : 'Ambil dari Sheets');
+      setTxt('btnBackupSheetsNow', isEn ? 'Backup Now' : 'Backup Sekarang');
+      setTxt('btnSaveGeminiKey', isEn ? 'Save Key' : 'Simpan Key');
+    }
+
+    if ($('btnToggleLang')) {
+      $('btnToggleLang').addEventListener('click', () => {
+        db.settings.lang = db.settings.lang === 'en' ? 'id' : 'en';
+        saveDB(false);
+        applyLanguage();
+        showToast(db.settings.lang === 'en' ? 'Language switched to English' : 'Bahasa diganti ke Indonesia');
+      });
+    }
+
     function renderStats() {
       let il = 0, el = 0, up = 0, ap = 0, rj = 0;
       db.assets.forEach(a => {
@@ -793,7 +883,7 @@
       $('statUploaded').textContent = up;
       $('statApproved').textContent = ap;
       $('statRejected').textContent = rj;
-      $('assetCountTab').textContent = db.assets.length;
+      if ($('assetCountTab')) $('assetCountTab').textContent = db.assets.length;
     }
 
     function renderMainTabs() {
@@ -1000,6 +1090,8 @@
     }
 
     function renderBackupPanel() {
+      $('geminiApiKeyInput').value = db.settings.geminiApiKey || '';
+      $('geminiKeyStatus').textContent = db.settings.geminiApiKey ? 'Status: API Key tersimpan di browser ✓' : 'Status: Belum ada API Key (tombol Generate AI butuh key).';
       $('pinEnabledToggle').checked = Boolean(db.settings.pinEnabled);
       $('pinStatusText').textContent = db.settings.pinEnabled && /^\d{4}$/.test(db.settings.pinCode || '') ? 'Status: PIN Aktif 🔒' : 'Status: Nonaktif';
       $('sheetsUrlInput').value = db.settings.sheetsUrl || '';
@@ -1139,50 +1231,140 @@
       showToast(`CSV diunduh (${rows.length} baris).`);
     }
 
-    document.querySelectorAll('.main-tab-btn').forEach(btn => btn.addEventListener('click', () => {
-      activeMainTab = btn.dataset.mainTab;
-      renderMainTabs();
-      if (activeMainTab === 'assets') renderAssetsCards();
-      if (activeMainTab === 'rules') renderRulesPanel();
-      if (activeMainTab === 'agencies') renderAgenciesTable();
-      if (activeMainTab === 'backup') renderBackupPanel();
-    }));
+    // ---- AI GENERATOR (GEMINI + VISION GAMBAR + STYLE PRESET) ----
+    let aiImageData = null; // { mimeType, base64, name }
 
-    $('btnToggleTheme').addEventListener('click', () => {
-      const order = ['auto', 'dark', 'light'];
-      db.settings.theme = order[(order.indexOf(db.settings.theme || 'auto') + 1) % 3];
-      saveDB(false); applyTheme();
+    const AI_STYLE_INSTRUCTIONS = {
+      lineart: 'This is a finished clean LINE ART / MONOLINE vector illustration. Emphasize keywords like line art, monoline, outline, stroke, minimalist, clean vector, linear. Do NOT include words like modular kit, builder, or customizable.',
+      flat: 'This is a finished FLAT VECTOR illustration (NOT a modular kit or builder pack). Emphasize keywords like flat design, flat illustration, modern, geometric, clean shapes, colorful, vector illustration. Do NOT include words like modular kit, builder, or mix and match.'
+    };
+
+    function getAiStyleInstruction() {
+      const styleKey = db.settings.aiStyle === 'flat' ? 'flat' : 'lineart';
+      const base = AI_STYLE_INSTRUCTIONS[styleKey];
+      const custom = (db.settings.aiCustomPrompt || '').trim();
+      return custom ? `${base} Additional style instructions: ${custom}` : base;
+    }
+
+    $('aiStyleSelect').value = db.settings.aiStyle === 'flat' ? 'flat' : 'lineart';
+    $('aiCustomPromptInput').value = db.settings.aiCustomPrompt || '';
+
+    $('aiStyleSelect').addEventListener('change', e => {
+      db.settings.aiStyle = e.target.value;
+      saveDB(false);
     });
 
-    document.querySelectorAll('[data-toggle-lock]').forEach(btn => btn.addEventListener('click', () => {
-      if (!isLocked) { isLocked = true; renderLockButtons(); renderEditor(); renderAssetsCards(); return; }
-      if (db.settings.pinEnabled && /^\d{4}$/.test(db.settings.pinCode || '')) {
-        $('pinVerifyInput').value = ''; $('pinVerifyError').classList.add('hidden');
-        $('pinModal').classList.remove('hidden'); $('pinModal').classList.add('flex');
-      } else { isLocked = false; renderLockButtons(); renderEditor(); renderAssetsCards(); }
-    }));
-
-    $('btnClosePinModal').addEventListener('click', () => $('pinModal').classList.add('hidden'));
-    $('btnCancelPinModal').addEventListener('click', () => $('pinModal').classList.add('hidden'));
-    $('pinVerifyForm').addEventListener('submit', e => {
-      e.preventDefault();
-      if ($('pinVerifyInput').value === db.settings.pinCode) {
-        $('pinModal').classList.add('hidden'); isLocked = false;
-        renderLockButtons(); renderEditor(); renderAssetsCards(); showToast('Mode Edit aktif.');
-      } else { $('pinVerifyError').classList.remove('hidden'); }
+    $('aiCustomPromptInput').addEventListener('input', e => {
+      db.settings.aiCustomPrompt = e.target.value;
+      saveDB(false);
     });
 
-    $('assetTypeSelect').addEventListener('change', e => {
-      form.tipe = e.target.value; form.ext = form.tipe === 'EL' ? '.svg' : '.eps';
-      $('extSelect').value = form.ext;
-      if (!form.editingId) { form.oldCode = getNextCode(form.tipe); $('oldCodeInput').value = form.oldCode; }
-      renderEditor();
+    $('aiImageInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        const commaIdx = result.indexOf(',');
+        if (commaIdx === -1) return showToast('Gagal membaca gambar.');
+        aiImageData = {
+          mimeType: file.type || 'image/jpeg',
+          base64: result.slice(commaIdx + 1),
+          name: file.name
+        };
+        $('aiImagePreview').src = result;
+        $('aiImageName').textContent = file.name;
+        $('aiImagePreviewWrap').classList.remove('hidden');
+        $('aiImagePreviewWrap').classList.add('flex');
+        showToast('Gambar siap dianalisis AI!');
+      };
+      reader.readAsDataURL(file);
     });
-    $('oldCodeInput').addEventListener('input', e => { form.oldCode = e.target.value; renderEditor(); });
-    $('plainNameInput').addEventListener('input', e => { form.plainName = e.target.value; renderEditor(); });
-    $('extSelect').addEventListener('change', e => { form.ext = e.target.value; renderEditor(); });
-    $('btnCopyFilename').addEventListener('click', () => copyText($('autoFilenameOutput').textContent, 'Nama file'));
-    $('btnCopyBaseName').addEventListener('click', () => copyText($('autoFilenameOutput').textContent.replace(/\.[^.]+$/, ''), 'Nama tanpa ekstensi'));
+
+    $('btnRemoveAiImage').addEventListener('click', () => {
+      aiImageData = null;
+      $('aiImageInput').value = '';
+      $('aiImagePreviewWrap').classList.add('hidden');
+      $('aiImagePreviewWrap').classList.remove('flex');
+    });
+
+    $('btnCopyAiPrompt').addEventListener('click', () => {
+      const desc = form.plainName.trim() || 'vector illustration';
+      const styleNote = getAiStyleInstruction();
+      const prompt = `Buatkan metadata microstock bahasa Inggris untuk aset ${form.tipe === 'EL' ? 'Canva Element (SVG)' : 'Ilustrasi Vektor (EPS)'} bertema: "${desc}". Gaya: ${styleNote} Berikan 1 judul SEO-friendly (maks 10 kata, tanpa tanda baca) dan 35 keyword relevan dipisahkan koma (tanpa merek/trademark).`;
+      copyText(prompt, 'Prompt AI');
+    });
+
+    $('btnAiGenerateMeta').addEventListener('click', async () => {
+      const apiKey = (db.settings.geminiApiKey || '').trim();
+      if (!apiKey) {
+        activeMainTab = 'backup';
+        renderMainTabs();
+        renderBackupPanel();
+        return showToast('Isi Gemini API Key dulu di tab Backup & Export.');
+      }
+      const desc = form.plainName.trim();
+      if (!desc && !aiImageData) return showToast('Isi Nama/Judul Biasa di Langkah 1 atau pilih gambar dulu.');
+
+      const btn = $('btnAiGenerateMeta');
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Berpikir...';
+
+      try {
+        const assetLabel = form.tipe === 'EL' ? 'Canva Element SVG' : 'vector illustration EPS';
+        const styleNote = getAiStyleInstruction();
+        const promptText = aiImageData
+          ? `You are a microstock SEO expert. Analyze this image (${assetLabel})${desc ? ` with hint "${desc}"` : ''}. Style context: ${styleNote} Respond ONLY with valid JSON (no markdown fences) in this exact format: {"title":"SEO friendly English title max 12 words","keywords":["kw1","kw2","...35 lowercase relevant single or two-word keywords, no trademarks or brands"]}`
+          : `You are a microstock SEO expert. For this ${assetLabel} concept: "${desc}". Style context: ${styleNote} Respond ONLY with valid JSON (no markdown fences) in this exact format: {"title":"SEO friendly English title max 12 words","keywords":["kw1","kw2","...35 lowercase relevant single or two-word keywords, no trademarks or brands"]}`;
+
+        const parts = [{ text: promptText }];
+        if (aiImageData) {
+          parts.push({ inlineData: { mimeType: aiImageData.mimeType, data: aiImageData.base64 } });
+        }
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts }] })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || 'Gagal memanggil Gemini API.');
+
+        const rawText = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```json|```/gi, '').trim();
+        const parsed = JSON.parse(rawText);
+
+        if (parsed.title) {
+          form.plainName = parsed.title.trim();
+          $('plainNameInput').value = form.plainName;
+          getAgenciesForType(form.tipe).forEach(ag => {
+            form.titlesByAgency[ag.id] = parsed.title.trim().slice(0, ag.maxTitle);
+          });
+        }
+        if (Array.isArray(parsed.keywords) && parsed.keywords.length) {
+          const cleanKws = [...new Set(parsed.keywords.map(k => String(k).toLowerCase().trim()).filter(Boolean))];
+          form.appliedKeywords = cleanKws;
+          form.kwRaw = cleanKws.join(', ');
+          $('kwRawInput').value = form.kwRaw;
+          form.kwApplied = true;
+        }
+        renderEditor();
+        showToast(aiImageData ? '✨ Metadata dibuat dari gambar!' : '✨ Judul & keyword berhasil dibuat AI!');
+      } catch (err) {
+        showToast(`AI Error: ${err.message || 'Cek API Key'}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+    });
+
+    $('btnSaveGeminiKey').addEventListener('click', () => {
+      db.settings.geminiApiKey = $('geminiApiKeyInput').value.trim();
+      saveDB(false);
+      renderBackupPanel();
+      showToast(db.settings.geminiApiKey ? 'Gemini API Key disimpan!' : 'API Key dihapus.');
+    });
 
     $('kwRawInput').addEventListener('input', e => { form.kwRaw = e.target.value; form.kwApplied = false; renderEditor(); });
     $('btnApplyKw').addEventListener('click', () => { form.appliedKeywords = parseKeywords(form.kwRaw); form.kwApplied = true; renderEditor(); showToast('Keyword diterapkan.'); });
@@ -1332,6 +1514,7 @@
 
     $('footerYear').textContent = new Date().getFullYear();
     applyTheme();
+    applyLanguage();
     checkAppLock();
     form.oldCode = getNextCode('IL');
     $('oldCodeInput').value = form.oldCode;
