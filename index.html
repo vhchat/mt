@@ -3,39 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Metadata &amp; Tracker Mikrostok + Canva v4.7</title>
+  <title>Metadata &amp; Tracker Mikrostok + Canva v4.8</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* =====================================================================
-       Mikrostok Suite v4.0 — Complete Built-in Stylesheet
-       Deep Calm Dark Mode + Kontras Tajam untuk Semua Kartu & Badge
-       ===================================================================== */
+    /* Typography & Scrollbar */
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    .chip-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .chip-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .chip-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
 
-    /* DARK MODE — DEEP CALM (Gelap, Lembut, Tidak Silau) */
-    html.dark body { background-color: #0b0e14 !important; color: #c9d1d9 !important; }
-    html.dark .chip-scroll::-webkit-scrollbar-thumb { background: #2d3648; }
+    .chip-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    /* =================================================================
+       DARK MODE — DEEP CALM (Gelap, Lembut, Kontras Tajam)
+       ================================================================= */
+    html.dark {
+      color-scheme: dark;
+    }
+
+    html.dark body {
+      background-color: #0b0e14 !important;
+      color: #c9d1d9 !important;
+    }
+
+    html.dark .chip-scroll::-webkit-scrollbar-thumb {
+      background: #2d3648;
+    }
 
     /* Latar Dasar & Kartu */
-    html.dark .bg-white { background-color: #12161f !important; }
+    html.dark .bg-white {
+      background-color: #12161f !important;
+    }
+
+    html.dark .bg-white\/80,
+    html.dark #aiImagePreviewWrap {
+      background-color: rgba(18, 22, 31, 0.90) !important;
+    }
+
     html.dark .bg-slate-50,
     html.dark .bg-slate-50\/60,
-    html.dark .bg-slate-50\/70 { background-color: #0e121a !important; }
-    html.dark .bg-slate-100 { background-color: #171c26 !important; }
-    html.dark .bg-slate-200 { background-color: #1e2532 !important; }
+    html.dark .bg-slate-50\/70 {
+      background-color: #0e121a !important;
+    }
+
+    html.dark .bg-slate-100 {
+      background-color: #171c26 !important;
+    }
+
+    html.dark .bg-slate-200 {
+      background-color: #1e2532 !important;
+    }
+
+    html.dark .bg-slate-900 {
+      background-color: #293548 !important;
+    }
 
     /* Border */
     html.dark .border-slate-100,
-    html.dark .border-slate-200 { border-color: #212836 !important; }
-    html.dark .border-slate-300 { border-color: #2d3648 !important; }
+    html.dark .border-slate-200 {
+      border-color: #212836 !important;
+    }
+
+    html.dark .border-slate-300 {
+      border-color: #2d3648 !important;
+    }
+
+    html.dark .border-black\/10 {
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
 
     /* Teks Netral */
     html.dark .text-slate-900 { color: #e2e8f0 !important; }
@@ -53,83 +98,154 @@
       color: #e2e8f0 !important;
       border-color: #2d3648 !important;
     }
+
     html.dark input::placeholder,
-    html.dark textarea::placeholder { color: #566275 !important; }
+    html.dark textarea::placeholder {
+      color: #566275 !important;
+    }
+
+    html.dark .focus\:bg-white:focus {
+      background-color: #161b26 !important;
+    }
 
     /* Aksen Indigo */
     html.dark .bg-indigo-50,
     html.dark .bg-indigo-50\/50,
-    html.dark .bg-indigo-50\/70 { background-color: rgba(99, 102, 241, 0.16) !important; }
-    html.dark .bg-indigo-100 { background-color: rgba(99, 102, 241, 0.24) !important; }
+    html.dark .bg-indigo-50\/70 {
+      background-color: rgba(99, 102, 241, 0.16) !important;
+    }
+    html.dark .bg-indigo-100 {
+      background-color: rgba(99, 102, 241, 0.24) !important;
+    }
     html.dark .border-indigo-100,
     html.dark .border-indigo-200,
-    html.dark .border-indigo-300 { border-color: rgba(129, 140, 248, 0.30) !important; }
+    html.dark .border-indigo-300 {
+      border-color: rgba(129, 140, 248, 0.30) !important;
+    }
     html.dark .text-indigo-700,
     html.dark .text-indigo-800,
-    html.dark .text-indigo-900 { color: #c7d2fe !important; }
+    html.dark .text-indigo-900 {
+      color: #c7d2fe !important;
+    }
 
     /* Aksen Sky (Uploaded / Menunggu Review / Sheets) */
     html.dark .bg-sky-50,
-    html.dark .bg-sky-50\/70 { background-color: rgba(14, 165, 233, 0.16) !important; }
-    html.dark .bg-sky-100 { background-color: rgba(14, 165, 233, 0.24) !important; }
+    html.dark .bg-sky-50\/70 {
+      background-color: rgba(14, 165, 233, 0.16) !important;
+    }
+    html.dark .bg-sky-100 {
+      background-color: rgba(14, 165, 233, 0.24) !important;
+    }
     html.dark .border-sky-200,
-    html.dark .border-sky-300 { border-color: rgba(56, 189, 248, 0.30) !important; }
+    html.dark .border-sky-300 {
+      border-color: rgba(56, 189, 248, 0.30) !important;
+    }
     html.dark .text-sky-700,
     html.dark .text-sky-800,
-    html.dark .text-sky-900 { color: #bae6fd !important; }
+    html.dark .text-sky-900 {
+      color: #bae6fd !important;
+    }
 
     /* Aksen Emerald (Approved / Aman / Lolos) */
     html.dark .bg-emerald-50,
-    html.dark .bg-emerald-50\/70 { background-color: rgba(16, 185, 129, 0.16) !important; }
-    html.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.24) !important; }
+    html.dark .bg-emerald-50\/70 {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    html.dark .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.24) !important;
+    }
     html.dark .border-emerald-200,
-    html.dark .border-emerald-300 { border-color: rgba(52, 211, 153, 0.30) !important; }
+    html.dark .border-emerald-300 {
+      border-color: rgba(52, 211, 153, 0.30) !important;
+    }
     html.dark .text-emerald-700,
     html.dark .text-emerald-800,
-    html.dark .text-emerald-900 { color: #a7f3d0 !important; }
+    html.dark .text-emerald-900 {
+      color: #a7f3d0 !important;
+    }
 
     /* Aksen Amber (Perlu Cek / Terkunci) */
     html.dark .bg-amber-50,
-    html.dark .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.16) !important; }
-    html.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.24) !important; }
+    html.dark .bg-amber-50\/70 {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+    }
+    html.dark .bg-amber-100 {
+      background-color: rgba(245, 158, 11, 0.24) !important;
+    }
     html.dark .border-amber-200,
-    html.dark .border-amber-300 { border-color: rgba(251, 191, 36, 0.30) !important; }
+    html.dark .border-amber-300 {
+      border-color: rgba(251, 191, 36, 0.30) !important;
+    }
     html.dark .text-amber-700,
     html.dark .text-amber-800,
-    html.dark .text-amber-900 { color: #fde68a !important; }
+    html.dark .text-amber-900 {
+      color: #fde68a !important;
+    }
 
     /* Aksen Rose (Rejected / Trademark) */
     html.dark .bg-rose-50,
-    html.dark .bg-rose-50\/70 { background-color: rgba(244, 63, 94, 0.16) !important; }
-    html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.24) !important; }
+    html.dark .bg-rose-50\/70 {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+    }
+    html.dark .bg-rose-100 {
+      background-color: rgba(244, 63, 94, 0.24) !important;
+    }
     html.dark .border-rose-200,
-    html.dark .border-rose-300 { border-color: rgba(251, 113, 133, 0.30) !important; }
+    html.dark .border-rose-300 {
+      border-color: rgba(251, 113, 133, 0.30) !important;
+    }
     html.dark .text-rose-700,
     html.dark .text-rose-800,
-    html.dark .text-rose-900 { color: #fecdd3 !important; }
+    html.dark .text-rose-900 {
+      color: #fecdd3 !important;
+    }
 
-    /* Aksen Purple (SVG / Canva Elements) */
+    /* Aksen Purple (Box AI Generator & Preview Gambar) */
     html.dark .bg-purple-50,
-    html.dark .bg-purple-50\/70,
-    html.dark .bg-purple-100 { background-color: rgba(168, 85, 247, 0.20) !important; }
+    html.dark .bg-purple-50\/70 {
+      background-color: rgba(168, 85, 247, 0.16) !important;
+    }
+    html.dark .bg-purple-100 {
+      background-color: rgba(168, 85, 247, 0.24) !important;
+    }
     html.dark .border-purple-200,
-    html.dark .border-purple-300 { border-color: rgba(192, 132, 252, 0.30) !important; }
+    html.dark .border-purple-300 {
+      border-color: rgba(192, 132, 252, 0.30) !important;
+    }
     html.dark .text-purple-700,
     html.dark .text-purple-800,
-    html.dark .text-purple-900 { color: #e9d5ff !important; }
-    html.dark .hover\:bg-purple-50:hover { background-color: rgba(168, 85, 247, 0.26) !important; }
+    html.dark .text-purple-900 {
+      color: #e9d5ff !important;
+    }
 
     /* Tabel & Divider */
     html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
-    html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #212836 !important; }
+    html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #212836 !important;
+    }
 
-    /* Hover lembut */
+    /* Hover Lembut */
     html.dark .hover\:bg-slate-50:hover,
-    html.dark .hover\:bg-slate-100:hover { background-color: #1c2330 !important; }
+    html.dark .hover\:bg-slate-100:hover {
+      background-color: #1c2330 !important;
+    }
     html.dark .hover\:bg-indigo-50:hover,
-    html.dark .hover\:bg-indigo-100:hover { background-color: rgba(99, 102, 241, 0.26) !important; }
-    html.dark .hover\:bg-amber-100:hover { background-color: rgba(245, 158, 11, 0.26) !important; }
-    html.dark .hover\:bg-rose-50:hover { background-color: rgba(244, 63, 94, 0.24) !important; }
+    html.dark .hover\:bg-indigo-100:hover {
+      background-color: rgba(99, 102, 241, 0.26) !important;
+    }
+    html.dark .hover\:bg-amber-100:hover {
+      background-color: rgba(245, 158, 11, 0.26) !important;
+    }
+    html.dark .hover\:bg-rose-50:hover {
+      background-color: rgba(244, 63, 94, 0.24) !important;
+    }
+    html.dark .hover\:bg-rose-100:hover {
+      background-color: rgba(244, 63, 94, 0.30) !important;
+    }
+    html.dark .hover\:bg-purple-50:hover,
+    html.dark .hover\:bg-purple-100:hover {
+      background-color: rgba(168, 85, 247, 0.26) !important;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
@@ -226,7 +342,7 @@
     <header class="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v4.7 • AI Vision + 2 Style + ID/EN</span>
+          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v4.8 • AI Vision + 2 Style + ID/EN</span>
           <span id="localBackupStatus" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">Auto-backup lokal: aktif</span>
           <span id="sheetsBackupStatus" class="hidden rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">Sheets: siap</span>
         </div>
@@ -633,7 +749,7 @@
 
     <footer class="mt-8 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-center shadow-sm sm:flex sm:items-center sm:justify-between sm:px-5 sm:text-left">
       <div class="text-xs text-slate-500">
-        &copy; <span id="footerYear">2026</span> <strong class="text-slate-700">Mikrostok Suite v4.6</strong> &bull; by <a href="https://www.shutterstock.com/id/g/qaeu" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 hover:underline">qaeudigital</a> &bull; <a href="mailto:qaeudigital@gmail.com" class="hover:text-indigo-700 hover:underline">qaeudigital@gmail.com</a>
+        &copy; <span id="footerYear">2026</span> <strong class="text-slate-700">Mikrostok Suite v4.8</strong> &bull; by <a href="https://www.shutterstock.com/id/g/qaeu" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 hover:underline">qaeudigital</a> &bull; <a href="mailto:qaeudigital@gmail.com" class="hover:text-indigo-700 hover:underline">qaeudigital@gmail.com</a>
       </div>
       <div class="mt-2 text-[11px] text-slate-400 sm:mt-0">Data tersimpan lokal di browser Anda</div>
     </footer>
@@ -1329,17 +1445,54 @@
           parts.push({ inlineData: { mimeType: aiImageData.mimeType, data: aiImageData.base64 } });
         }
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts }] })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data?.error?.message || 'Gagal memanggil Gemini API.');
+        // Gunakan gemini-helium (model andalan Google AI Plus) dengan thinking minimal,
+        // lalu otomatis fallback ke gemini-3.5-flash-lite jika kuota/region tidak tersedia.
+        const candidateModels = ['gemini-helium', 'gemini-3.5-flash-lite'];
+        let data = null;
+        let usedModel = '';
+        let lastErr = null;
 
-        const rawText = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```json|```/gi, '').trim();
-        const parsed = JSON.parse(rawText);
+        for (const model of candidateModels) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts }],
+              generationConfig: {
+                thinkingConfig: { thinkingLevel: 'MINIMAL' }
+              }
+            })
+          });
+          const json = await res.json().catch(() => ({}));
+
+          if (res.ok) {
+            data = json;
+            usedModel = model;
+            break;
+          }
+
+          const errMsg = json?.error?.message || `HTTP ${res.status}: Gagal memanggil Gemini API.`;
+          lastErr = new Error(errMsg);
+
+          // Jika API Key salah atau tidak berizin, hentikan langsung tanpa coba model cadangan
+          const errStatus = json?.error?.status || '';
+          const isAuthErr = res.status === 401 || res.status === 403 || /api key/i.test(errMsg) || errStatus === 'UNAUTHENTICATED';
+          if (isAuthErr) throw lastErr;
+        }
+
+        if (!data) throw (lastErr || new Error('Semua model Gemini gagal merespons.'));
+
+        // Ambil teks respons non-thinking pertama agar aman pada Gemini Helium & 3.x
+        const resParts = data?.candidates?.[0]?.content?.parts || [];
+        const rawText = (resParts.find(p => !p.thought && p.text)?.text || '')
+          .replace(/`{3}json|`{3}/gi, '')
+          .trim();
+
+        // Ekstrak objek JSON dengan aman walau ada teks tambahan di luar kurung kurawal
+        const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) throw new Error(`Respons dari ${usedModel} kosong atau bukan JSON valid.`);
+        const parsed = JSON.parse(jsonMatch[0]);
 
         if (parsed.title) {
           form.plainName = parsed.title.trim();
@@ -1356,23 +1509,16 @@
           form.kwApplied = true;
         }
         renderEditor();
-        showToast(aiImageData ? '✨ Metadata dibuat dari gambar!' : '✨ Judul & keyword berhasil dibuat AI!');
+        showToast(aiImageData ? `✨ Metadata dibuat dari gambar! (${usedModel})` : `✨ Judul & keyword berhasil dibuat! (${usedModel})`);
       } catch (err) {
-        showToast(`AI Error: ${err.message || 'Cek API Key'}`);
+        showToast(`Error AI: ${err.message || 'Gagal memanggil Gemini API.'}`);
       } finally {
         btn.disabled = false;
         btn.textContent = prevText;
       }
     });
 
-    $('btnSaveGeminiKey').addEventListener('click', () => {
-      db.settings.geminiApiKey = $('geminiApiKeyInput').value.trim();
-      saveDB(false);
-      renderBackupPanel();
-      showToast(db.settings.geminiApiKey ? 'Gemini API Key disimpan!' : 'API Key dihapus.');
-    });
-
-    // ---- EVENT LISTENERS NAVIGASI, TEMA, KUNCI & LANGKAH 1 ----
+    // ---- EVENT LISTENERS ----
     document.querySelectorAll('.main-tab-btn').forEach(btn => btn.addEventListener('click', () => {
       activeMainTab = btn.dataset.mainTab;
       renderMainTabs();
@@ -1460,6 +1606,41 @@
     $('btnCopyTitle').addEventListener('click', () => copyText($('agencyTitleInput').value, 'Title'));
     $('btnCopyKw').addEventListener('click', () => copyText($('agencyKwOutput').value, 'Keywords'));
 
+    // Listener perubahan status, tanggal, dan catatan di Langkah 3 (Editor)
+    $('uploadStatusListContainer').addEventListener('change', e => {
+      const stEl = e.target.closest('[data-form-status]');
+      if (stEl) {
+        if (isLocked) { renderEditor(); return showToast('Buka kunci dulu untuk mengubah status.'); }
+        const agId = stEl.dataset.formStatus;
+        const st = getStatusObj(form.statuses, agId);
+        st.status = STATUS_META[stEl.value] ? stEl.value : 'BELUM';
+        if ((st.status === 'UPLOADED' || st.status === 'APPROVED') && !st.uploadDate) {
+          st.uploadDate = todayISO();
+        }
+        if (st.status === 'BELUM') st.uploadDate = '';
+        form.statuses[agId] = st;
+        renderEditor();
+        return;
+      }
+      const dtEl = e.target.closest('[data-form-date]');
+      if (dtEl) {
+        if (isLocked) { renderEditor(); return showToast('Buka kunci dulu untuk mengubah tanggal.'); }
+        const agId = dtEl.dataset.formDate;
+        const st = getStatusObj(form.statuses, agId);
+        st.uploadDate = dtEl.value;
+        form.statuses[agId] = st;
+      }
+    });
+
+    $('uploadStatusListContainer').addEventListener('input', e => {
+      const ntEl = e.target.closest('[data-form-note]');
+      if (!ntEl) return;
+      const agId = ntEl.dataset.formNote;
+      const st = getStatusObj(form.statuses, agId);
+      st.note = ntEl.value;
+      form.statuses[agId] = st;
+    });
+
     $('btnSaveAsset').addEventListener('click', () => {
       const src = [form.oldCode.trim(), form.plainName.trim()].filter(Boolean).join(' ');
       if (!src) return showToast('Isi nama atau kode dulu.');
@@ -1535,7 +1716,83 @@
         };
         $('oldCodeInput').value = form.oldCode; $('plainNameInput').value = form.plainName; $('kwRawInput').value = form.kwRaw;
         activeMainTab = 'editor'; renderMainTabs(); renderEditor();
+        return;
       }
+      const delBtn = e.target.closest('[data-del-asset]');
+      if (delBtn) {
+        if (isLocked) return showToast('Buka kunci dulu untuk menghapus aset.');
+        if (delBtn.dataset.confirmDel !== '1') {
+          delBtn.dataset.confirmDel = '1';
+          delBtn.textContent = 'Yakin?';
+          setTimeout(() => {
+            if (delBtn.isConnected) {
+              delBtn.dataset.confirmDel = '0';
+              delBtn.textContent = 'Hapus';
+            }
+          }, 3000);
+          return;
+        }
+        db.assets = db.assets.filter(a => a.id !== delBtn.dataset.delAsset);
+        saveDB(true);
+        renderAssetsCards();
+        showToast('Aset dihapus.');
+      }
+    });
+
+    // Simpan perubahan status, tanggal, dan catatan langsung di Daftar Aset
+    $('assetsCardsContainer').addEventListener('change', e => {
+      const el = e.target.closest('[data-inline-asset]');
+      if (!el) return;
+      const assetId = el.dataset.inlineAsset;
+      const agencyId = el.dataset.inlineAgency;
+      const field = el.dataset.inlineField;
+      const asset = db.assets.find(x => x.id === assetId);
+      if (!asset) return;
+      if (!asset.statuses) asset.statuses = {};
+      const st = getStatusObj(asset.statuses, agencyId);
+
+      if (field === 'status') {
+        if (isLocked) { renderAssetsCards(); return showToast('Buka kunci dulu untuk mengubah status.'); }
+        st.status = STATUS_META[el.value] ? el.value : 'BELUM';
+        if ((st.status === 'UPLOADED' || st.status === 'APPROVED') && !st.uploadDate) {
+          st.uploadDate = todayISO();
+        }
+        if (st.status === 'BELUM') {
+          st.uploadDate = '';
+        }
+        asset.statuses[agencyId] = st;
+        asset.updatedAt = new Date().toLocaleString('id-ID');
+        saveDB(true);
+        renderAssetsCards();
+        const agName = db.agencies.find(g => g.id === agencyId)?.name || agencyId;
+        showToast(`${agName}: diubah ke ${STATUS_META[st.status].label}`);
+      } else if (field === 'uploadDate') {
+        if (isLocked) { renderAssetsCards(); return showToast('Buka kunci dulu untuk mengubah tanggal.'); }
+        st.uploadDate = el.value;
+        asset.statuses[agencyId] = st;
+        asset.updatedAt = new Date().toLocaleString('id-ID');
+        saveDB(true);
+        showToast('Tanggal upload disimpan.');
+      } else if (field === 'note') {
+        st.note = el.value;
+        asset.statuses[agencyId] = st;
+        asset.updatedAt = new Date().toLocaleString('id-ID');
+        saveDB(true);
+      }
+    });
+
+    // Simpan catatan secara lokal saat mengetik tanpa kehilangan fokus kursor
+    $('assetsCardsContainer').addEventListener('input', e => {
+      const el = e.target.closest('[data-inline-field="note"]');
+      if (!el) return;
+      const asset = db.assets.find(x => x.id === el.dataset.inlineAsset);
+      if (!asset) return;
+      if (!asset.statuses) asset.statuses = {};
+      const st = getStatusObj(asset.statuses, el.dataset.inlineAgency);
+      st.note = el.value;
+      asset.statuses[el.dataset.inlineAgency] = st;
+      asset.updatedAt = new Date().toLocaleString('id-ID');
+      saveDB(false);
     });
 
     $('btnSavePin').addEventListener('click', () => {
