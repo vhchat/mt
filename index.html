@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f46e5" />
-  <title>Metadata &amp; Tracker Mikrostok + Canva v5.0</title>
+  <title>Metadata &amp; Tracker Mikrostok + Canva v5.1</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Inter -->
@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
-       Mikrostok Suite v5.0 — Complete Stylesheet
+       Mikrostok Suite v5.1 — Complete Stylesheet
        Deep Calm Dark Mode + Kontras Tajam untuk Semua Kartu, AI & Input
        ===================================================================== */
     body {
@@ -270,7 +270,7 @@
     <header class="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v5.0 • AI Vision + 2 Style + CSV</span>
+          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v5.1 • AI Vision + 2 Style + CSV</span>
           <span id="localBackupStatus" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">Auto-backup lokal: aktif</span>
           <span id="sheetsBackupStatus" class="hidden rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">Sheets: siap</span>
         </div>
@@ -699,7 +699,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 id="lblCsvTplTitle" class="text-xs font-bold uppercase tracking-wide text-indigo-900">Template Sampel CSV &amp; Default Kolom</h3>
-              <p class="text-[11px] text-slate-600">Otomatis mendukung format resmi <strong>Freepik/Magnific</strong> (pemisah <code>;</code> tanpa BOM), <strong>Shutterstock</strong>, &amp; <strong>Canva</strong>. Kamu juga bisa upload sampel <code>.csv</code> asli agensi.</p>
+              <p class="text-[11px] text-slate-600">Otomatis mendukung format resmi <strong>Freepik/Magnific</strong> (pemisah <code>;</code>, tanpa BOM, kolom <code>ai</code> = <strong>no/yes</strong>), <strong>Shutterstock</strong>, &amp; <strong>Canva</strong>. Kamu juga bisa upload sampel <code>.csv</code> asli agensi.</p>
             </div>
           </div>
 
@@ -711,12 +711,13 @@
             </label>
             <select id="freepikHeaderPreset" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold" title="Format header default Freepik/Magnific">
               <option value="filename;title;keywords">Freepik: filename;title;keywords</option>
+              <option value="filename;title;keywords;ai">Freepik: filename;title;keywords;ai</option>
               <option value="filename;title;tags">Freepik: filename;title;tags</option>
               <option value="File name;Title;Keywords">Freepik: File name;Title;Keywords</option>
             </select>
           </div>
 
-          <div class="grid gap-2 sm:grid-cols-3">
+          <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <label class="mb-1 block text-[10px] font-bold uppercase text-slate-500">Artist Canva</label>
               <input id="canvaArtistInput" type="text" placeholder="Contoh: qaeudigital" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
@@ -729,10 +730,17 @@
               <label class="mb-1 block text-[10px] font-bold uppercase text-slate-500">Kategori Default Shutterstock</label>
               <input id="shutterstockCatInput" type="text" placeholder="Objects,People" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
             </div>
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase text-slate-500">Kolom AI (Freepik/Magnific)</label>
+              <select id="freepikAiValueSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold">
+                <option value="no">no (Non-AI)</option>
+                <option value="yes">yes (AI)</option>
+              </select>
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span class="text-[11px] text-slate-500">Header Freepik/Magnific otomatis tanpa kutip &amp; tanpa BOM agar lolos validasi.</span>
+            <span class="text-[11px] text-slate-500">Header Freepik/Magnific otomatis tanpa kutip &amp; tanpa BOM; kolom <code>ai</code> memakai <code>no</code> / <code>yes</code> (tanpa kutip berlebih).</span>
             <button id="btnSaveCsvDefaults" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700">💾 Simpan Pengaturan CSV</button>
           </div>
 
@@ -744,7 +752,7 @@
     <!-- Footer -->
     <footer class="mt-8 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-center shadow-sm sm:flex sm:items-center sm:justify-between sm:px-5 sm:text-left">
       <div class="text-xs text-slate-500">
-        &copy; <span id="footerYear">2027</span> <strong class="text-slate-700">Mikrostok Suite v5.0</strong> &bull; by <a href="https://www.shutterstock.com/id/g/qaeu" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 hover:underline">qaeudigital</a> &bull; <a href="mailto:qaeudigital@gmail.com" class="hover:text-indigo-700 hover:underline">qaeudigital@gmail.com</a>
+        &copy; <span id="footerYear">2027</span> <strong class="text-slate-700">Mikrostok Suite v5.1</strong> &bull; by <a href="https://www.shutterstock.com/id/g/qaeu" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 hover:underline">qaeudigital</a> &bull; <a href="mailto:qaeudigital@gmail.com" class="hover:text-indigo-700 hover:underline">qaeudigital@gmail.com</a>
       </div>
       <div id="lblFooterNote" class="mt-2 text-[11px] text-slate-400 sm:mt-0">Data tersimpan lokal di browser Anda</div>
     </footer>
@@ -891,7 +899,7 @@
     let isLocked = true;
     let toastTimer = null;
     let lastExportedTargets = [];
-    let aiImageData = null; // { mimeType, base64, name, sizeKB }
+    let aiImageData = null; // { mimeType, base64, dataUrl, name, sizeKB }
 
     let form = {
       editingId: null,
@@ -942,6 +950,7 @@
             canvaLocale: s.canvaLocale || 'en',
             shutterstockCategories: s.shutterstockCategories || 'Objects',
             freepikHeaderPreset: s.freepikHeaderPreset || 'filename;title;keywords',
+            freepikAiValue: s.freepikAiValue === 'yes' ? 'yes' : 'no',
             csvTemplates: s.csvTemplates && typeof s.csvTemplates === 'object' ? s.csvTemplates : {},
             geminiApiKey: s.geminiApiKey || '',
             aiStyle: s.aiStyle === 'flat' ? 'flat' : 'line_art',
@@ -958,8 +967,8 @@
             lang: 'id', sheetsUrl: '', autoBackupSheets: false, pinEnabled: false, pinCode: '',
             theme: 'auto', csvOnlyBelum: true, canvaArtist: '', canvaLocale: 'en',
             shutterstockCategories: 'Objects', freepikHeaderPreset: 'filename;title;keywords',
-            csvTemplates: {}, geminiApiKey: '', aiStyle: 'line_art', aiCustomStyle: '',
-            riskyKeywords: [...DEFAULT_RISKY_KEYWORDS],
+            freepikAiValue: 'no', csvTemplates: {}, geminiApiKey: '', aiStyle: 'line_art',
+            aiCustomStyle: '', riskyKeywords: [...DEFAULT_RISKY_KEYWORDS],
             keywordPresets: JSON.parse(JSON.stringify(DEFAULT_PRESETS))
           }
         };
@@ -970,7 +979,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
         const timeStr = new Date().toLocaleTimeString('id-ID', { hour12: false });
-        $('localBackupStatus').textContent = (lang() === 'en' ? 'Auto-backup: ' : 'Auto-backup: ') + timeStr;
+        $('localBackupStatus').textContent = 'Auto-backup: ' + timeStr;
       } catch (err) {
         showToast('Gagal menyimpan lokal (memori penuh).');
       }
@@ -1578,6 +1587,7 @@
       $('canvaLocaleInput').value = db.settings.canvaLocale || 'en';
       $('shutterstockCatInput').value = db.settings.shutterstockCategories || '';
       $('freepikHeaderPreset').value = db.settings.freepikHeaderPreset || 'filename;title;keywords';
+      $('freepikAiValueSelect').value = db.settings.freepikAiValue === 'yes' ? 'yes' : 'no';
 
       const prevExportAg = $('csvAgencyFilter').value;
       const optionsHtml = db.agencies.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`).join('');
@@ -1590,6 +1600,8 @@
       $('csvSampleAgencySelect').innerHTML = optionsHtml;
       if (prevSampleAg && [...$('csvSampleAgencySelect').options].some(o => o.value === prevSampleAg)) {
         $('csvSampleAgencySelect').value = prevSampleAg;
+      } else if (db.agencies.some(a => a.id === 'freepik')) {
+        $('csvSampleAgencySelect').value = 'freepik';
       }
 
       renderCsvTemplateList();
@@ -1606,11 +1618,20 @@
         const tpl = tpls[agId];
         const ag = db.agencies.find(x => x.id === agId);
         const agLabel = ag ? ag.name : agId;
+        const delim = tpl.delimiter || ',';
+        const sampleRow = (tpl.headers || []).map(h => mapCsvColumnValue(h, {
+          filename: 'il1-contoh.eps',
+          title: 'Sample Title',
+          keywords: 'vector, illustration',
+          tipe: ag && ag.tipe === 'EL' ? 'EL' : 'IL'
+        })).map(v => csvEscapeCell(v, delim)).join(delim);
+
         return `
           <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-white px-3 py-2 text-xs">
-            <div class="min-w-0">
-              <div class="font-bold text-slate-900">${escapeHtml(agLabel)} <span class="font-normal text-slate-500">(${escapeHtml(tpl.sampleName || 'sample.csv')} • pemisah <code>${escapeHtml(tpl.delimiter || ',')}</code>)</span></div>
-              <div class="truncate font-mono text-[10px] text-indigo-700">${escapeHtml((tpl.headers || []).join(tpl.delimiter || ','))}</div>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-slate-900">${escapeHtml(agLabel)} <span class="font-normal text-slate-500">(${escapeHtml(tpl.sampleName || 'sample.csv')} • pemisah <code>${escapeHtml(delim)}</code>)</span></div>
+              <div class="truncate font-mono text-[10px] font-bold text-indigo-700">${escapeHtml((tpl.headers || []).join(delim))}</div>
+              <div class="truncate font-mono text-[10px] text-slate-500">${escapeHtml(sampleRow)}</div>
             </div>
             <button type="button" data-del-csv-tpl="${escapeHtml(agId)}" class="shrink-0 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
           </div>`;
@@ -1749,14 +1770,17 @@
       if (['illustration', 'vector'].includes(key)) return 'Yes';
       if (['mature content', 'mature', 'adult', 'nsfw'].includes(key)) return 'No';
       if (['editorial'].includes(key)) return 'No';
-      if (['is ai', 'ai', 'ai generated'].includes(key)) return 'false';
+      if (['is ai', 'ai', 'ai generated', 'is ai generated', 'created with ai', 'created by ai', 'generated by ai', 'generative ai', 'ai content'].includes(key)) {
+        return db.settings.freepikAiValue === 'yes' ? 'yes' : 'no';
+      }
+      if (['prompt', 'ai prompt', 'model', 'ai model'].includes(key)) return '';
       return '';
     }
 
     function csvEscapeCell(val, delimiter) {
-      const s = String(val ?? '').replace(/\r?\n/g, ' ');
+      const s = String(val ?? '').replace(/\r?\n/g, ' ').trim();
       const needsQuote = s.includes('"') || s.includes(delimiter) || s.includes(',');
-      return needsQuote ? `"${s.replace(/"/g, '""')}"` : `"${s}"`;
+      return needsQuote ? `"${s.replace(/"/g, '""')}"` : s;
     }
 
     function downloadBlob(blob, filename) {
@@ -1773,26 +1797,27 @@
     function exportCsv(filterId) {
       const onlyBelum = Boolean(db.settings.csvOnlyBelum);
       const tpls = db.settings.csvTemplates || {};
+      const selectedAgObj = filterId !== 'all' ? db.agencies.find(a => a.id === filterId) : null;
       const activeTpl = (filterId !== 'all' && tpls[filterId] && Array.isArray(tpls[filterId].headers) && tpls[filterId].headers.length)
         ? tpls[filterId]
         : null;
 
-      const isFreepik = filterId === 'freepik';
-      const isShutterstock = filterId === 'shutterstock';
-      const isCanva = filterId === 'canva';
+      const isFreepik = filterId === 'freepik' || (selectedAgObj && /freepik|magnific/i.test(selectedAgObj.name || ''));
+      const isShutterstock = filterId === 'shutterstock' || (selectedAgObj && /shutterstock/i.test(selectedAgObj.name || ''));
+      const isCanva = filterId === 'canva' || (selectedAgObj && /canva/i.test(selectedAgObj.name || ''));
 
       let delimiter = ',';
       let headers = ['Filename', 'Title', 'Keywords'];
-      let quoteHeaders = true;
+      let quoteHeaders = false;
 
       if (activeTpl) {
         delimiter = activeTpl.delimiter || (isFreepik ? ';' : ',');
         headers = activeTpl.headers;
-        quoteHeaders = !isFreepik;
+        quoteHeaders = false;
       } else if (isFreepik) {
         delimiter = ';';
         headers = (db.settings.freepikHeaderPreset || 'filename;title;keywords').split(';');
-        quoteHeaders = false; // Penting agar validator Freepik/Magnific langsung membaca header filename
+        quoteHeaders = false;
       } else if (isShutterstock) {
         delimiter = ',';
         headers = ['Filename', 'Description', 'Keywords', 'Categories', 'Illustration', 'Mature Content', 'Editorial'];
@@ -1815,8 +1840,8 @@
             lastExportedTargets.push({ assetId: a.id, agencyId: ag.id });
 
             let rawTitle = (a.titlesByAgency && a.titlesByAgency[ag.id]) || a.plainName || '';
-            if (isFreepik || ag.id === 'freepik') rawTitle = rawTitle.slice(0, 100);
-            if (ag.id === 'adobe') rawTitle = rawTitle.replace(/,/g, ' ');
+            if (isFreepik || /freepik|magnific/i.test(ag.name || '')) rawTitle = rawTitle.slice(0, 100);
+            if (ag.id === 'adobe' || /adobe/i.test(ag.name || '')) rawTitle = rawTitle.replace(/,/g, ' ');
 
             const ctx = {
               filename: a.filename,
@@ -2525,6 +2550,11 @@
       db.settings.freepikHeaderPreset = e.target.value;
       saveDB(false);
     });
+    $('freepikAiValueSelect').addEventListener('change', e => {
+      db.settings.freepikAiValue = e.target.value === 'yes' ? 'yes' : 'no';
+      saveDB(false);
+      renderCsvTemplateList();
+    });
     $('canvaArtistInput').addEventListener('input', e => { db.settings.canvaArtist = e.target.value; saveDB(false); });
     $('canvaLocaleInput').addEventListener('input', e => { db.settings.canvaLocale = e.target.value; saveDB(false); });
     $('shutterstockCatInput').addEventListener('input', e => { db.settings.shutterstockCategories = e.target.value; saveDB(false); });
@@ -2534,7 +2564,9 @@
       db.settings.canvaLocale = ($('canvaLocaleInput').value || 'en').trim() || 'en';
       db.settings.shutterstockCategories = ($('shutterstockCatInput').value || '').trim();
       db.settings.freepikHeaderPreset = $('freepikHeaderPreset').value || 'filename;title;keywords';
+      db.settings.freepikAiValue = $('freepikAiValueSelect').value === 'yes' ? 'yes' : 'no';
       saveDB(false);
+      renderCsvTemplateList();
       showToast('Pengaturan CSV berhasil disimpan!');
     });
 
