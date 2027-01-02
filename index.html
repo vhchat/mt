@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Metadata &amp; Tracker Mikrostok + Canva v4.8</title>
+  <title>Metadata &amp; Tracker Mikrostok + Canva v4.9</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -342,7 +342,7 @@
     <header class="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v4.8 • AI Vision + 2 Style + ID/EN</span>
+          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v4.9 • AI Vision + CSV Template + ID/EN</span>
           <span id="localBackupStatus" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">Auto-backup lokal: aktif</span>
           <span id="sheetsBackupStatus" class="hidden rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">Sheets: siap</span>
         </div>
@@ -744,12 +744,33 @@
             </div>
           </div>
         </div>
+
+        <!-- Import Template Sampel CSV per Agensi -->
+        <div class="mt-4 rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 space-y-3">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wide text-indigo-800">Template Sampel CSV (Import per Agensi)</h3>
+            <p class="mt-0.5 text-[11px] text-slate-600">Upload file <strong>.csv</strong> sampel resmi dari agensi (Shutterstock, Canva, Adobe Stock, Freepik, dll.) agar saat <strong>Export CSV</strong> per agensi, urutan kolom &amp; pemisahnya otomatis mengikuti sampel.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="csvTemplateAgencySelect" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"></select>
+            <label class="cursor-pointer rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">
+              <span>📂 Import CSV Sampel</span>
+              <input id="importCsvTemplateInput" type="file" accept=".csv,text/csv,text/plain" class="hidden" />
+            </label>
+          </div>
+          <div class="grid gap-2 sm:grid-cols-3">
+            <input id="canvaArtistInput" type="text" placeholder="Artist Canva (opsional)" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs" />
+            <input id="canvaLocaleInput" type="text" placeholder="Locale Canva (mis. en)" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs" />
+            <input id="shutterstockCatInput" type="text" placeholder="Kategori Default (mis. Objects, People)" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs" />
+          </div>
+          <div id="csvTemplateList" class="space-y-1.5"></div>
+        </div>
       </section>
     </div>
 
     <footer class="mt-8 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-center shadow-sm sm:flex sm:items-center sm:justify-between sm:px-5 sm:text-left">
       <div class="text-xs text-slate-500">
-        &copy; <span id="footerYear">2026</span> <strong class="text-slate-700">Mikrostok Suite v4.8</strong> &bull; by <a href="https://www.shutterstock.com/id/g/qaeu" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 hover:underline">qaeudigital</a> &bull; <a href="mailto:qaeudigital@gmail.com" class="hover:text-indigo-700 hover:underline">qaeudigital@gmail.com</a>
+        &copy; <span id="footerYear">2026</span> <strong class="text-slate-700">Mikrostok Suite v4.9</strong> &bull; by <a href="https://www.shutterstock.com/id/g/qaeu" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 hover:underline">qaeudigital</a> &bull; <a href="mailto:qaeudigital@gmail.com" class="hover:text-indigo-700 hover:underline">qaeudigital@gmail.com</a>
       </div>
       <div class="mt-2 text-[11px] text-slate-400 sm:mt-0">Data tersimpan lokal di browser Anda</div>
     </footer>
@@ -833,6 +854,8 @@
             csvOnlyBelum: parsed.settings?.csvOnlyBelum !== undefined ? Boolean(parsed.settings?.csvOnlyBelum) : true,
             canvaArtist: parsed.settings?.canvaArtist || '',
             canvaLocale: parsed.settings?.canvaLocale || 'en',
+            shutterstockCategories: parsed.settings?.shutterstockCategories || '',
+            csvTemplates: (parsed.settings?.csvTemplates && typeof parsed.settings.csvTemplates === 'object') ? parsed.settings.csvTemplates : {},
             geminiApiKey: parsed.settings?.geminiApiKey || '',
             aiStyle: parsed.settings?.aiStyle === 'flat' ? 'flat' : 'lineart',
             aiCustomPrompt: parsed.settings?.aiCustomPrompt || '',
@@ -847,6 +870,7 @@
           settings: {
             sheetsUrl: '', autoBackupSheets: false, pinEnabled: false, pinCode: '',
             theme: 'auto', lang: 'id', csvOnlyBelum: true, canvaArtist: '', canvaLocale: 'en',
+            shutterstockCategories: '', csvTemplates: {},
             geminiApiKey: '', aiStyle: 'lineart', aiCustomPrompt: '',
             riskyKeywords: [...DEFAULT_RISKY_KEYWORDS],
             keywordPresets: JSON.parse(JSON.stringify(DEFAULT_PRESETS))
@@ -1219,8 +1243,86 @@
       $('sheetsUrlInput').value = db.settings.sheetsUrl || '';
       $('autoBackupSheetsToggle').checked = Boolean(db.settings.autoBackupSheets);
       $('csvOnlyBelumToggle').checked = Boolean(db.settings.csvOnlyBelum);
+      $('canvaArtistInput').value = db.settings.canvaArtist || '';
+      $('canvaLocaleInput').value = db.settings.canvaLocale || 'en';
+      $('shutterstockCatInput').value = db.settings.shutterstockCategories || '';
       const sel = $('csvAgencyFilter');
       sel.innerHTML = '<option value="all">Semua Agensi</option>' + db.agencies.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`).join('');
+      const tplSel = $('csvTemplateAgencySelect');
+      if (tplSel) {
+        tplSel.innerHTML = db.agencies.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`).join('');
+      }
+      renderCsvTemplateList();
+    }
+
+    // ---- HELPER TEMPLATE SAMPEL CSV ----
+    function parseCsvLine(line, delimiter) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (inQuotes) {
+          if (ch === '"' && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            current += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delimiter) {
+            result.push(current);
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+      }
+      result.push(current);
+      return result;
+    }
+
+    function mapCsvColumnValue(header, ctx) {
+      const h = String(header || '').toLowerCase().trim().replace(/[_-]+/g, ' ');
+      if (h === 'filename' || h === 'file name' || h === 'asset name' || h === 'file' || h === 'nama file') return ctx.filename;
+      if (h === 'title' || h === 'description' || h === 'asset title' || h === 'judul' || h === 'name') return ctx.title;
+      if (h === 'keywords' || h === 'keyword' || h === 'tags' || h === 'tag') return ctx.keywords;
+      if (h === 'artist' || h === 'author' || h === 'creator' || h === 'designer') return db.settings.canvaArtist || '';
+      if (h === 'locale' || h === 'language' || h === 'lang') return db.settings.canvaLocale || 'en';
+      if (h === 'categories' || h === 'category' || h === 'kategori') return db.settings.shutterstockCategories || '';
+      if (h === 'editorial') return 'No';
+      if (h === 'mature content' || h === 'mature') return 'No';
+      if (h === 'illustration') return ctx.tipe === 'IL' ? 'Yes' : 'No';
+      if (h === 'generative ai' || h === 'ai generated' || h === 'created with ai') return 'No';
+      return '';
+    }
+
+    function renderCsvTemplateList() {
+      const wrap = $('csvTemplateList');
+      if (!wrap) return;
+      const tpls = db.settings.csvTemplates || {};
+      const keys = Object.keys(tpls);
+      if (!keys.length) {
+        wrap.innerHTML = '<div class="text-[11px] text-slate-500">Belum ada template sampel CSV. Export akan memakai format standar (<code>Filename, Title, Keywords</code>).</div>';
+        return;
+      }
+      wrap.innerHTML = keys.map(agId => {
+        const t = tpls[agId];
+        const agName = db.agencies.find(g => g.id === agId)?.name || agId;
+        const colsPreview = (t.headers || []).join(', ');
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-indigo-200 bg-white px-3 py-2 text-[11px]">
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-slate-900">${escapeHtml(agName)} <span class="font-normal text-slate-500">• ${escapeHtml(t.sampleName || 'sample.csv')} (${t.headers.length} kolom, pemisah <code>${escapeHtml(t.delimiter || ',')}</code>)</span></div>
+              <div class="truncate text-slate-600">Kolom: ${escapeHtml(colsPreview)}</div>
+            </div>
+            <button type="button" data-del-csv-tpl="${escapeHtml(agId)}" class="shrink-0 rounded-md border border-rose-200 bg-rose-50 px-2 py-1 font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
+          </div>`;
+      }).join('');
     }
 
     async function sendBackupToSheets(silent) {
@@ -1329,28 +1431,42 @@
 
     function exportCsv(filterId) {
       const onlyBelum = Boolean(db.settings.csvOnlyBelum);
+      const tpls = db.settings.csvTemplates || {};
+      const activeTpl = (filterId !== 'all' && tpls[filterId] && Array.isArray(tpls[filterId].headers) && tpls[filterId].headers.length)
+        ? tpls[filterId]
+        : null;
+      const delimiter = activeTpl ? (activeTpl.delimiter || ',') : ',';
+      const headers = activeTpl ? activeTpl.headers : ['Filename', 'Title', 'Keywords'];
       const rows = [];
       lastExportedTargets = [];
+
       db.assets.forEach(a => getAgenciesForType(a.tipe).filter(ag => filterId === 'all' || ag.id === filterId).forEach(ag => {
         const st = getStatusObj(a.statuses, ag.id);
         if (onlyBelum && st.status !== 'BELUM') return;
         lastExportedTargets.push({ assetId: a.id, agencyId: ag.id });
-        rows.push([
-          a.filename,
-          (a.titlesByAgency && a.titlesByAgency[ag.id]) || a.plainName || '',
-          (a.keywords || []).slice(0, ag.maxKw).join(ag.sep)
-        ]);
+        const ctx = {
+          filename: a.filename,
+          title: (a.titlesByAgency && a.titlesByAgency[ag.id]) || a.plainName || '',
+          keywords: (a.keywords || []).slice(0, ag.maxKw).join(ag.sep),
+          tipe: a.tipe || 'IL'
+        };
+        rows.push(activeTpl ? headers.map(h => mapCsvColumnValue(h, ctx)) : [ctx.filename, ctx.title, ctx.keywords]);
       }));
+
       if (!rows.length) return showToast('Tidak ada data untuk di-export.');
       const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const csv = ['Filename,Title,Keywords', ...rows.map(r => r.map(csvCell).join(','))].join('\r\n');
+      const csv = [headers.map(csvCell).join(delimiter), ...rows.map(r => r.map(csvCell).join(delimiter))].join('\r\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = `mikrostok-${filterId}-${todayISO()}.csv`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
       $('btnBulkMarkUploaded').classList.remove('hidden');
-      showToast(`CSV diunduh (${rows.length} baris).`);
+      showToast(activeTpl ? `CSV diunduh (${rows.length} baris • template ${activeTpl.sampleName}).` : `CSV diunduh (${rows.length} baris • format standar).`);
     }
 
     // ---- AI GENERATOR (GEMINI + VISION GAMBAR + STYLE PRESET) ----
@@ -1849,6 +1965,57 @@
       reader.readAsText(file);
     });
     $('csvOnlyBelumToggle').addEventListener('change', e => { db.settings.csvOnlyBelum = e.target.checked; saveDB(false); });
+    $('importCsvTemplateInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const agId = $('csvTemplateAgencySelect').value;
+      if (!agId) { e.target.value = ''; return showToast('Pilih agensi dulu.'); }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const rawText = String(reader.result || '').replace(/^\uFEFF/, '');
+          const firstLine = rawText.split(/\r?\n/).find(l => l.trim().length > 0);
+          if (!firstLine) throw new Error('File CSV kosong.');
+          const semiCount = (firstLine.match(/;/g) || []).length;
+          const commaCount = (firstLine.match(/,/g) || []).length;
+          const delimiter = semiCount > commaCount ? ';' : ',';
+          const headers = parseCsvLine(firstLine, delimiter).map(h => h.trim()).filter(Boolean);
+          if (!headers.length) throw new Error('Header kolom tidak ditemukan.');
+          if (!db.settings.csvTemplates || typeof db.settings.csvTemplates !== 'object') {
+            db.settings.csvTemplates = {};
+          }
+          db.settings.csvTemplates[agId] = {
+            sampleName: file.name,
+            delimiter,
+            headers,
+            updatedAt: todayISO()
+          };
+          saveDB(false);
+          renderCsvTemplateList();
+          const agName = db.agencies.find(g => g.id === agId)?.name || agId;
+          showToast(`Template CSV ${agName} tersimpan (${headers.length} kolom)!`);
+        } catch (err) {
+          showToast(`Gagal membaca CSV: ${err.message || 'Format tidak valid'}`);
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    });
+    $('csvTemplateList').addEventListener('click', e => {
+      const delBtn = e.target.closest('[data-del-csv-tpl]');
+      if (!delBtn) return;
+      const agId = delBtn.dataset.delCsvTpl;
+      if (db.settings.csvTemplates && db.settings.csvTemplates[agId]) {
+        delete db.settings.csvTemplates[agId];
+        saveDB(false);
+        renderCsvTemplateList();
+        showToast('Template CSV dihapus.');
+      }
+    });
+    $('canvaArtistInput').addEventListener('input', e => { db.settings.canvaArtist = e.target.value; saveDB(false); });
+    $('canvaLocaleInput').addEventListener('input', e => { db.settings.canvaLocale = e.target.value; saveDB(false); });
+    $('shutterstockCatInput').addEventListener('input', e => { db.settings.shutterstockCategories = e.target.value; saveDB(false); });
     $('btnExportCsv').addEventListener('click', () => exportCsv($('csvAgencyFilter').value || 'all'));
     $('btnBulkMarkUploaded').addEventListener('click', () => {
       if (!lastExportedTargets.length) return;
