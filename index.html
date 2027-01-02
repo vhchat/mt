@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Metadata &amp; Tracker Mikrostok + Canva v4.9</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Metadata &amp; Tracker Mikrostok + Canva v5.0</title>
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Typography & Scrollbar */
+    /* =====================================================================
+       Mikrostok Suite v5.0 — Complete Stylesheet
+       Deep Calm Dark Mode + Kontras Tajam untuk Semua Kartu, AI & Input
+       ===================================================================== */
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -18,69 +24,43 @@
       width: 6px;
       height: 6px;
     }
-
     .chip-scroll::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 9999px;
     }
 
-    /* =================================================================
-       DARK MODE — DEEP CALM (Gelap, Lembut, Kontras Tajam)
-       ================================================================= */
+    /* Dark Mode: Deep Calm */
     html.dark {
       color-scheme: dark;
     }
-
     html.dark body {
       background-color: #0b0e14 !important;
       color: #c9d1d9 !important;
     }
-
     html.dark .chip-scroll::-webkit-scrollbar-thumb {
       background: #2d3648;
     }
 
     /* Latar Dasar & Kartu */
-    html.dark .bg-white {
-      background-color: #12161f !important;
-    }
-
-    html.dark .bg-white\/80,
-    html.dark #aiImagePreviewWrap {
-      background-color: rgba(18, 22, 31, 0.90) !important;
-    }
-
+    html.dark .bg-white { background-color: #12161f !important; }
+    html.dark .bg-white\/80 { background-color: rgba(18, 22, 31, 0.85) !important; }
+    html.dark .bg-white\/90 { background-color: rgba(18, 22, 31, 0.92) !important; }
     html.dark .bg-slate-50,
     html.dark .bg-slate-50\/60,
-    html.dark .bg-slate-50\/70 {
-      background-color: #0e121a !important;
-    }
-
-    html.dark .bg-slate-100 {
-      background-color: #171c26 !important;
-    }
-
-    html.dark .bg-slate-200 {
-      background-color: #1e2532 !important;
-    }
-
+    html.dark .bg-slate-50\/70 { background-color: #0e121a !important; }
+    html.dark .bg-slate-100 { background-color: #171c26 !important; }
+    html.dark .bg-slate-200 { background-color: #1e2532 !important; }
     html.dark .bg-slate-900 {
-      background-color: #293548 !important;
+      background-color: #334155 !important;
+      color: #f8fafc !important;
     }
+    html.dark .bg-slate-900\/95 { background-color: rgba(11, 14, 20, 0.96) !important; }
 
     /* Border */
     html.dark .border-slate-100,
-    html.dark .border-slate-200 {
-      border-color: #212836 !important;
-    }
-
-    html.dark .border-slate-300 {
-      border-color: #2d3648 !important;
-    }
-
-    html.dark .border-black\/10 {
-      border-color: rgba(255, 255, 255, 0.14) !important;
-    }
+    html.dark .border-slate-200 { border-color: #212836 !important; }
+    html.dark .border-slate-300 { border-color: #2d3648 !important; }
+    html.dark .border-black\/10 { border-color: rgba(255, 255, 255, 0.14) !important; }
 
     /* Teks Netral */
     html.dark .text-slate-900 { color: #e2e8f0 !important; }
@@ -98,158 +78,106 @@
       color: #e2e8f0 !important;
       border-color: #2d3648 !important;
     }
-
     html.dark input::placeholder,
     html.dark textarea::placeholder {
       color: #566275 !important;
     }
-
-    html.dark .focus\:bg-white:focus {
-      background-color: #161b26 !important;
+    html.dark input:disabled,
+    html.dark select:disabled {
+      opacity: 0.65;
     }
 
     /* Aksen Indigo */
     html.dark .bg-indigo-50,
     html.dark .bg-indigo-50\/50,
-    html.dark .bg-indigo-50\/70 {
-      background-color: rgba(99, 102, 241, 0.16) !important;
-    }
-    html.dark .bg-indigo-100 {
-      background-color: rgba(99, 102, 241, 0.24) !important;
-    }
+    html.dark .bg-indigo-50\/70 { background-color: rgba(99, 102, 241, 0.15) !important; }
+    html.dark .bg-indigo-100 { background-color: rgba(99, 102, 241, 0.24) !important; }
     html.dark .border-indigo-100,
     html.dark .border-indigo-200,
-    html.dark .border-indigo-300 {
-      border-color: rgba(129, 140, 248, 0.30) !important;
-    }
+    html.dark .border-indigo-300 { border-color: rgba(129, 140, 248, 0.30) !important; }
     html.dark .text-indigo-700,
     html.dark .text-indigo-800,
-    html.dark .text-indigo-900 {
-      color: #c7d2fe !important;
+    html.dark .text-indigo-900 { color: #c7d2fe !important; }
+
+    /* Aksen Purple (Kotak AI Generator & SVG) */
+    html.dark .bg-purple-50,
+    html.dark .bg-purple-50\/70,
+    html.dark .bg-purple-50\/80 { background-color: rgba(168, 85, 247, 0.14) !important; }
+    html.dark .bg-purple-100 { background-color: rgba(168, 85, 247, 0.24) !important; }
+    html.dark .border-purple-200,
+    html.dark .border-purple-300 { border-color: rgba(192, 132, 252, 0.32) !important; }
+    html.dark .text-purple-700,
+    html.dark .text-purple-800,
+    html.dark .text-purple-900 { color: #e9d5ff !important; }
+
+    /* Preview Gambar AI di Dark Mode */
+    html.dark #aiImagePreviewWrap {
+      background-color: #0d1118 !important;
+      border-color: rgba(192, 132, 252, 0.32) !important;
     }
 
-    /* Aksen Sky (Uploaded / Menunggu Review / Sheets) */
+    /* Aksen Sky (Uploaded / Sheets) */
     html.dark .bg-sky-50,
-    html.dark .bg-sky-50\/70 {
-      background-color: rgba(14, 165, 233, 0.16) !important;
-    }
-    html.dark .bg-sky-100 {
-      background-color: rgba(14, 165, 233, 0.24) !important;
-    }
+    html.dark .bg-sky-50\/70 { background-color: rgba(14, 165, 233, 0.15) !important; }
+    html.dark .bg-sky-100 { background-color: rgba(14, 165, 233, 0.24) !important; }
     html.dark .border-sky-200,
-    html.dark .border-sky-300 {
-      border-color: rgba(56, 189, 248, 0.30) !important;
-    }
+    html.dark .border-sky-300 { border-color: rgba(56, 189, 248, 0.30) !important; }
     html.dark .text-sky-700,
     html.dark .text-sky-800,
-    html.dark .text-sky-900 {
-      color: #bae6fd !important;
-    }
+    html.dark .text-sky-900 { color: #bae6fd !important; }
 
-    /* Aksen Emerald (Approved / Aman / Lolos) */
+    /* Aksen Emerald (Approved / Save) */
     html.dark .bg-emerald-50,
-    html.dark .bg-emerald-50\/70 {
-      background-color: rgba(16, 185, 129, 0.16) !important;
-    }
-    html.dark .bg-emerald-100 {
-      background-color: rgba(16, 185, 129, 0.24) !important;
-    }
+    html.dark .bg-emerald-50\/70 { background-color: rgba(16, 185, 129, 0.15) !important; }
+    html.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.24) !important; }
     html.dark .border-emerald-200,
-    html.dark .border-emerald-300 {
-      border-color: rgba(52, 211, 153, 0.30) !important;
-    }
+    html.dark .border-emerald-300 { border-color: rgba(52, 211, 153, 0.30) !important; }
     html.dark .text-emerald-700,
     html.dark .text-emerald-800,
-    html.dark .text-emerald-900 {
-      color: #a7f3d0 !important;
-    }
+    html.dark .text-emerald-900 { color: #a7f3d0 !important; }
 
-    /* Aksen Amber (Perlu Cek / Terkunci) */
+    /* Aksen Amber (Lock / Warn) */
     html.dark .bg-amber-50,
-    html.dark .bg-amber-50\/70 {
-      background-color: rgba(245, 158, 11, 0.16) !important;
-    }
-    html.dark .bg-amber-100 {
-      background-color: rgba(245, 158, 11, 0.24) !important;
-    }
+    html.dark .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.15) !important; }
+    html.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.24) !important; }
     html.dark .border-amber-200,
-    html.dark .border-amber-300 {
-      border-color: rgba(251, 191, 36, 0.30) !important;
-    }
+    html.dark .border-amber-300 { border-color: rgba(251, 191, 36, 0.30) !important; }
     html.dark .text-amber-700,
     html.dark .text-amber-800,
-    html.dark .text-amber-900 {
-      color: #fde68a !important;
-    }
+    html.dark .text-amber-900 { color: #fde68a !important; }
 
     /* Aksen Rose (Rejected / Trademark) */
     html.dark .bg-rose-50,
-    html.dark .bg-rose-50\/70 {
-      background-color: rgba(244, 63, 94, 0.16) !important;
-    }
-    html.dark .bg-rose-100 {
-      background-color: rgba(244, 63, 94, 0.24) !important;
-    }
+    html.dark .bg-rose-50\/70 { background-color: rgba(244, 63, 94, 0.15) !important; }
+    html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.24) !important; }
     html.dark .border-rose-200,
-    html.dark .border-rose-300 {
-      border-color: rgba(251, 113, 133, 0.30) !important;
-    }
+    html.dark .border-rose-300 { border-color: rgba(251, 113, 133, 0.30) !important; }
     html.dark .text-rose-700,
     html.dark .text-rose-800,
-    html.dark .text-rose-900 {
-      color: #fecdd3 !important;
-    }
+    html.dark .text-rose-900 { color: #fecdd3 !important; }
 
-    /* Aksen Purple (Box AI Generator & Preview Gambar) */
-    html.dark .bg-purple-50,
-    html.dark .bg-purple-50\/70 {
-      background-color: rgba(168, 85, 247, 0.16) !important;
-    }
-    html.dark .bg-purple-100 {
-      background-color: rgba(168, 85, 247, 0.24) !important;
-    }
-    html.dark .border-purple-200,
-    html.dark .border-purple-300 {
-      border-color: rgba(192, 132, 252, 0.30) !important;
-    }
-    html.dark .text-purple-700,
-    html.dark .text-purple-800,
-    html.dark .text-purple-900 {
-      color: #e9d5ff !important;
-    }
-
-    /* Tabel & Divider */
+    /* Divider & Tabel */
     html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
     html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
       border-color: #212836 !important;
     }
 
-    /* Hover Lembut */
+    /* Hover States */
     html.dark .hover\:bg-slate-50:hover,
-    html.dark .hover\:bg-slate-100:hover {
-      background-color: #1c2330 !important;
-    }
+    html.dark .hover\:bg-slate-100:hover { background-color: #1c2330 !important; }
+    html.dark .hover\:bg-slate-800:hover { background-color: #475569 !important; }
     html.dark .hover\:bg-indigo-50:hover,
-    html.dark .hover\:bg-indigo-100:hover {
-      background-color: rgba(99, 102, 241, 0.26) !important;
-    }
-    html.dark .hover\:bg-amber-100:hover {
-      background-color: rgba(245, 158, 11, 0.26) !important;
-    }
-    html.dark .hover\:bg-rose-50:hover {
-      background-color: rgba(244, 63, 94, 0.24) !important;
-    }
-    html.dark .hover\:bg-rose-100:hover {
-      background-color: rgba(244, 63, 94, 0.30) !important;
-    }
-    html.dark .hover\:bg-purple-50:hover,
-    html.dark .hover\:bg-purple-100:hover {
-      background-color: rgba(168, 85, 247, 0.26) !important;
-    }
+    html.dark .hover\:bg-indigo-100:hover { background-color: rgba(99, 102, 241, 0.28) !important; }
+    html.dark .hover\:bg-purple-100:hover { background-color: rgba(168, 85, 247, 0.28) !important; }
+    html.dark .hover\:bg-amber-100:hover { background-color: rgba(245, 158, 11, 0.28) !important; }
+    html.dark .hover\:bg-rose-50:hover,
+    html.dark .hover\:bg-rose-100:hover { background-color: rgba(244, 63, 94, 0.28) !important; }
+    html.dark #btnRemoveAiImage:hover { background-color: rgba(244, 63, 94, 0.28) !important; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
-  <!-- Toast -->
+<body class="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-xl bg-slate-900 px-4 py-3 text-xs font-semibold text-white shadow-xl"></div>
 
   <!-- Layar Kunci Sandi / PIN Awal -->
@@ -260,12 +188,12 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
       </div>
-      <h2 class="text-base font-bold text-slate-900">Tracker Terkunci</h2>
-      <p class="mt-1 text-xs text-slate-500">Masukkan PIN 4-digit untuk membuka dashboard.</p>
+      <h2 id="lblAppLockTitle" class="text-base font-bold text-slate-900">Tracker Terkunci</h2>
+      <p id="lblAppLockDesc" class="mt-1 text-xs text-slate-500">Masukkan PIN 4-digit untuk membuka dashboard.</p>
       <form id="appLockForm" class="mt-4 space-y-3">
         <input id="appLockInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-center font-mono text-xl font-bold tracking-[0.5em] text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none" />
         <p id="appLockError" class="hidden text-xs font-semibold text-rose-600">PIN salah. Silakan coba lagi.</p>
-        <button type="submit" class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-700">Buka Dashboard</button>
+        <button id="lblAppLockBtn" type="submit" class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-700">Buka Dashboard</button>
       </form>
     </div>
   </div>
@@ -274,16 +202,16 @@
   <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-[1px]">
     <div class="w-full max-w-xs rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
       <div class="mb-3 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">Masukkan PIN 4-Digit</h3>
+        <h3 id="lblPinModalTitle" class="text-base font-bold text-slate-900">Masukkan PIN 4-Digit</h3>
         <button id="btnClosePinModal" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100">✕</button>
       </div>
-      <p class="mb-3 text-xs text-slate-600">Masukkan PIN untuk mengaktifkan edit tanggal &amp; hapus data.</p>
+      <p id="lblPinModalDesc" class="mb-3 text-xs text-slate-600">Masukkan PIN untuk mengaktifkan edit status, tanggal &amp; hapus data.</p>
       <form id="pinVerifyForm" class="space-y-3">
         <input id="pinVerifyInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-center font-mono text-xl font-bold tracking-[0.5em] text-slate-900 focus:border-indigo-500 focus:outline-none" />
         <p id="pinVerifyError" class="hidden text-center text-xs font-semibold text-rose-600">PIN salah.</p>
         <div class="flex justify-end gap-2 pt-1">
-          <button id="btnCancelPinModal" type="button" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700">Batal</button>
-          <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white">Buka Kunci</button>
+          <button id="btnCancelPinModal" type="button" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
+          <button id="lblPinModalSubmit" type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">Buka Kunci</button>
         </div>
       </form>
     </div>
@@ -299,11 +227,11 @@
       <form id="addAgencyForm" class="space-y-3.5">
         <input id="editAgencyId" type="hidden" value="" />
         <div>
-          <label class="mb-1 block text-xs font-semibold text-slate-700">Nama Agensi</label>
-          <input id="newAgencyName" type="text" required placeholder="Contoh: Adobe Stock" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm" />
+          <label id="lblAgName" class="mb-1 block text-xs font-semibold text-slate-700">Nama Agensi</label>
+          <input id="newAgencyName" type="text" required placeholder="Contoh: Adobe Stock" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none" />
         </div>
         <div>
-          <label class="mb-1 block text-xs font-semibold text-slate-700">Tipe Aset</label>
+          <label id="lblAgType" class="mb-1 block text-xs font-semibold text-slate-700">Tipe Aset</label>
           <select id="newAgencyType" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold">
             <option value="IL">IL (Illustration / Microstock)</option>
             <option value="EL">EL (Element — Canva Elements)</option>
@@ -312,16 +240,16 @@
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-700">Maks Karakter Judul</label>
+            <label id="lblAgMaxTitle" class="mb-1 block text-xs font-semibold text-slate-700">Maks Karakter Judul</label>
             <input id="newAgencyMaxTitle" type="number" min="10" max="500" value="200" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-700">Maks Jumlah Keyword</label>
+            <label id="lblAgMaxKw" class="mb-1 block text-xs font-semibold text-slate-700">Maks Jumlah Keyword</label>
             <input id="newAgencyMaxKw" type="number" min="1" max="200" value="50" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm" />
           </div>
         </div>
         <div>
-          <label class="mb-1 block text-xs font-semibold text-slate-700">Pemisah Keyword</label>
+          <label id="lblAgSep" class="mb-1 block text-xs font-semibold text-slate-700">Pemisah Keyword</label>
           <select id="newAgencySep" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm">
             <option value=", ">Koma + Spasi (tag1, tag2)</option>
             <option value=",">Koma Tanpa Spasi (tag1,tag2)</option>
@@ -329,8 +257,8 @@
           </select>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button id="btnCancelAgencyModal" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700">Batal</button>
-          <button type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white">Simpan Agensi</button>
+          <button id="btnCancelAgencyModal" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
+          <button id="btnSubmitAgencyModal" type="submit" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">Simpan Agensi</button>
         </div>
       </form>
     </div>
@@ -342,16 +270,16 @@
     <header class="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v4.9 • AI Vision + CSV Template + ID/EN</span>
+          <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">v5.0 • AI Vision + 2 Style + CSV</span>
           <span id="localBackupStatus" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">Auto-backup lokal: aktif</span>
           <span id="sheetsBackupStatus" class="hidden rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">Sheets: siap</span>
         </div>
-        <h1 class="mt-2 text-lg font-bold tracking-tight text-slate-900 sm:text-2xl">Metadata &amp; Tracker Mikrostok + Canva</h1>
-        <p class="text-xs text-slate-600 sm:text-sm">Pemisahan <strong>IL vs EL</strong> + <strong>Filter Keyword Rawan</strong> + <strong>Preset Cepat</strong> + <strong>Status Tracker</strong>.</p>
+        <h1 id="lblMainTitle" class="mt-2 text-lg font-bold tracking-tight text-slate-900 sm:text-2xl">Metadata &amp; Tracker Mikrostok + Canva</h1>
+        <p id="lblMainSubtitle" class="text-xs text-slate-600 sm:text-sm">Pemisahan <strong>IL vs EL</strong> • <strong>AI Metadata</strong> • <strong>Filter Keyword Rawan</strong> • <strong>Status Tracker</strong>.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <a href="eps-checker.html" class="rounded-xl bg-purple-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-purple-700">Buka EPS/SVG Checker →</a>
-        <button id="btnToggleLang" type="button" class="rounded-xl border border-indigo-300 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-100">🌐 ID</button>
+        <a id="lnkChecker" href="eps-checker.html" class="rounded-xl bg-purple-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-purple-700">Buka EPS/SVG Checker →</a>
+        <button id="btnToggleLang" type="button" class="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-100">🌐 ID</button>
         <button id="btnToggleTheme" type="button" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">🌓 Auto</button>
         <button type="button" data-toggle-lock class="lock-toggle-btn rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-800 shadow-sm hover:bg-amber-100">🔒 Terkunci (Aman)</button>
       </div>
@@ -360,24 +288,24 @@
     <!-- Statistik -->
     <section class="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
       <div class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
-        <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Total Aset</div>
+        <div id="lblStatTotal" class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Total Aset</div>
         <div id="statTotalAssets" class="mt-1 text-2xl font-bold text-slate-900">0</div>
         <div id="statAssetSplit" class="text-[11px] text-slate-500">0 IL • 0 EL</div>
       </div>
       <div class="rounded-2xl border border-sky-200 bg-sky-50/70 p-3.5 shadow-sm">
-        <div class="text-[11px] font-bold uppercase tracking-wide text-sky-700">Menunggu Review</div>
+        <div id="lblStatUploaded" class="text-[11px] font-bold uppercase tracking-wide text-sky-700">Menunggu Review</div>
         <div id="statUploaded" class="mt-1 text-2xl font-bold text-sky-900">0</div>
-        <div class="text-[11px] text-sky-700">Status Uploaded</div>
+        <div id="lblStatUploadedSub" class="text-[11px] text-sky-700">Status Uploaded</div>
       </div>
       <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 shadow-sm">
-        <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-700">Approved ✓</div>
+        <div id="lblStatApproved" class="text-[11px] font-bold uppercase tracking-wide text-emerald-700">Approved ✓</div>
         <div id="statApproved" class="mt-1 text-2xl font-bold text-emerald-900">0</div>
-        <div class="text-[11px] text-emerald-700">Diterima agensi</div>
+        <div id="lblStatApprovedSub" class="text-[11px] text-emerald-700">Diterima agensi</div>
       </div>
       <div class="rounded-2xl border border-rose-200 bg-rose-50/70 p-3.5 shadow-sm">
-        <div class="text-[11px] font-bold uppercase tracking-wide text-rose-700">Rejected ✗</div>
+        <div id="lblStatRejected" class="text-[11px] font-bold uppercase tracking-wide text-rose-700">Rejected ✗</div>
         <div id="statRejected" class="mt-1 text-2xl font-bold text-rose-900">0</div>
-        <div class="text-[11px] text-rose-700">Perlu cek catatan</div>
+        <div id="lblStatRejectedSub" class="text-[11px] text-rose-700">Perlu cek catatan</div>
       </div>
     </section>
 
@@ -396,10 +324,10 @@
       <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">1</span>
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">1</span>
             <div>
-              <h2 class="text-sm font-bold text-slate-900 sm:text-base">Langkah 1: Tipe Aset (IL / EL) &amp; Auto Nama File</h2>
-              <p class="text-xs text-slate-500">Pilih tipe file agar ekstensi dan daftar agensi otomatis tersaring.</p>
+              <h2 id="lblStep1Title" class="text-sm font-bold text-slate-900 sm:text-base">Langkah 1: Tipe Aset (IL / EL) &amp; Auto Nama File</h2>
+              <p id="lblStep1Desc" class="text-xs text-slate-500">Pilih tipe file agar ekstensi dan daftar agensi otomatis tersaring.</p>
             </div>
           </div>
           <span id="editingBadge" class="hidden rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-800">Mode Edit Aset</span>
@@ -407,22 +335,22 @@
 
         <div class="grid gap-4 md:grid-cols-12">
           <div class="md:col-span-2">
-            <label class="mb-1 block text-xs font-semibold text-slate-700">Tipe Aset</label>
+            <label id="lblAssetType" class="mb-1 block text-xs font-semibold text-slate-700">Tipe Aset</label>
             <select id="assetTypeSelect" class="w-full rounded-xl border border-slate-300 bg-indigo-50 px-3 py-2.5 text-sm font-bold text-indigo-900">
               <option value="IL">IL (Ilustrasi)</option>
               <option value="EL">EL (Element)</option>
             </select>
           </div>
           <div class="md:col-span-2">
-            <label class="mb-1 block text-xs font-semibold text-slate-700">Kode Lama</label>
-            <input id="oldCodeInput" type="text" placeholder="il1 / el1" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
+            <label id="lblOldCode" class="mb-1 block text-xs font-semibold text-slate-700">Kode Lama</label>
+            <input id="oldCodeInput" type="text" placeholder="il1 / el1" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-mono font-semibold" />
           </div>
           <div class="md:col-span-6">
-            <label class="mb-1 block text-xs font-semibold text-slate-700">Nama / Judul Biasa</label>
+            <label id="lblPlainName" class="mb-1 block text-xs font-semibold text-slate-700">Nama / Judul Biasa</label>
             <input id="plainNameInput" type="text" placeholder="Contoh: Young man showing blank smartphone screen" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium" />
           </div>
           <div class="md:col-span-2">
-            <label class="mb-1 block text-xs font-semibold text-slate-700">Ekstensi</label>
+            <label id="lblExt" class="mb-1 block text-xs font-semibold text-slate-700">Ekstensi</label>
             <select id="extSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold">
               <option value=".eps">.eps</option>
               <option value=".svg">.svg</option>
@@ -434,7 +362,7 @@
 
         <div class="mt-3.5 flex flex-col gap-2 rounded-xl border border-indigo-100 bg-indigo-50/70 p-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="min-w-0">
-            <div class="text-[11px] font-bold uppercase tracking-wide text-indigo-700">Nama File Otomatis (SEO-Friendly)</div>
+            <div id="lblAutoFilename" class="text-[11px] font-bold uppercase tracking-wide text-indigo-700">Nama File Otomatis (SEO-Friendly)</div>
             <div id="autoFilenameOutput" class="mt-0.5 truncate font-mono text-sm font-bold text-slate-900">nama-file.eps</div>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -448,10 +376,10 @@
       <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">2</span>
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">2</span>
             <div>
-              <h2 class="text-sm font-bold text-slate-900 sm:text-base">Langkah 2: Keyword, Preset &amp; Filter Rawan</h2>
-              <p class="text-xs text-slate-500">Deteksi otomatis kata merek/terlarang (bisa diedit di tab <strong>Keyword Rawan &amp; Preset</strong>).</p>
+              <h2 id="lblStep2Title" class="text-sm font-bold text-slate-900 sm:text-base">Langkah 2: AI Generator, Keyword &amp; Filter Rawan</h2>
+              <p id="lblStep2Desc" class="text-xs text-slate-500">Buat judul &amp; keyword otomatis dengan AI Vision (2 style ilustrasi jadi) atau kelola manual.</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -460,45 +388,66 @@
           </div>
         </div>
 
-        <!-- Preset Keyword Quick Chips -->
-        <div class="mb-2.5 flex flex-wrap items-center gap-1.5">
-          <span class="text-[11px] font-bold text-slate-500">Preset Cepat:</span>
-          <div id="quickPresetsBar" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <!-- Bar AI Generator -->
-        <div class="mb-3 flex flex-col gap-2 rounded-xl border border-purple-200 bg-purple-50/70 p-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-[11px] font-semibold text-purple-900">
-              ✨ <strong>AI Generator (Teks atau Gambar):</strong> Upload gambar agar AI membaca isinya langsung, atau pakai Nama/Judul Biasa.
+        <!-- KOTAK AI GENERATOR (Gemini API + Vision + 2 Style) -->
+        <div class="mb-4 rounded-2xl border border-purple-200 bg-purple-50/70 p-3.5 sm:p-4">
+          <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="lblAiBoxTitle" class="text-xs font-bold uppercase tracking-wide text-purple-900">✨ AI Metadata Generator (Gemini Vision)</h3>
+              <p id="lblAiBoxDesc" class="text-[11px] text-purple-700">Pilih gambar preview (opsional), pilih 1 dari 2 style ilustrasi jadi, lalu klik Generate AI.</p>
             </div>
-            <div class="flex flex-wrap gap-1.5">
-              <label class="cursor-pointer rounded-lg border border-purple-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-purple-700 hover:bg-purple-50">
-                <span>🖼️ Pilih Gambar</span>
+            <span id="aiModelBadge" class="rounded-full bg-purple-100 px-2.5 py-0.5 text-[10px] font-bold text-purple-800">2 Style • Ilustrasi Jadi</span>
+          </div>
+
+          <div class="grid gap-3 md:grid-cols-12">
+            <!-- Upload Gambar Preview -->
+            <div class="md:col-span-5 space-y-2">
+              <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-purple-300 bg-white/80 px-3 py-2.5 text-xs font-bold text-purple-800 transition hover:bg-purple-100">
+                <span id="lblAiPickImg">🖼️ Pilih Gambar Preview (JPG/PNG/WebP)</span>
                 <input id="aiImageInput" type="file" accept="image/*" class="hidden" />
               </label>
-              <button id="btnAiGenerateMeta" type="button" class="rounded-lg bg-purple-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-sm hover:bg-purple-700">✨ Generate AI</button>
-              <button id="btnCopyAiPrompt" type="button" class="rounded-lg border border-purple-300 bg-white px-2.5 py-1.5 text-[11px] font-bold text-purple-700 hover:bg-purple-50">Copy Prompt</button>
+
+              <div id="aiImagePreviewWrap" class="hidden items-center justify-between gap-2.5 rounded-xl border border-purple-200 bg-white/80 p-2">
+                <div class="flex min-w-0 items-center gap-2.5">
+                  <img id="aiImagePreview" src="" alt="Preview AI" class="h-12 w-12 shrink-0 rounded-lg object-cover border border-purple-200" />
+                  <div class="min-w-0">
+                    <div id="aiImageName" class="truncate text-xs font-semibold text-slate-800">gambar.jpg</div>
+                    <div id="aiImageMeta" class="text-[10px] text-slate-500">Siap dianalisis AI</div>
+                  </div>
+                </div>
+                <button id="btnRemoveAiImage" type="button" class="shrink-0 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
+              </div>
+            </div>
+
+            <!-- 2 Pilihan Style + Instruksi Tambahan -->
+            <div class="md:col-span-7 space-y-2">
+              <div class="grid gap-2 sm:grid-cols-12">
+                <select id="aiStyleSelect" class="sm:col-span-5 rounded-xl border border-purple-300 bg-white px-3 py-2 text-xs font-bold text-purple-900">
+                  <option value="line_art">Style: Line Art</option>
+                  <option value="flat">Style: Flat Illustration</option>
+                </select>
+                <div class="sm:col-span-7 flex gap-1.5">
+                  <input id="geminiApiKeyInput" type="password" placeholder="Gemini API Key (AI Studio)" class="min-w-0 flex-1 rounded-xl border border-purple-300 bg-white px-3 py-2 text-xs" />
+                  <button id="btnSaveGeminiKey" type="button" class="shrink-0 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white hover:bg-indigo-700">Simpan Key</button>
+                </div>
+              </div>
+              <div class="flex gap-1.5">
+                <textarea id="aiCustomStyleInput" rows="2" placeholder="Instruksi gaya khusus (opsional, tersimpan otomatis)..." class="min-w-0 flex-1 rounded-xl border border-purple-200 bg-white px-3 py-2 text-xs"></textarea>
+                <button id="btnSaveAiStyle" type="button" class="shrink-0 self-end rounded-xl border border-purple-300 bg-white px-3 py-2 text-[11px] font-bold text-purple-800 hover:bg-purple-100">Simpan Style</button>
+              </div>
             </div>
           </div>
 
-          <!-- Pilihan Style & Prompt Khusus -->
-          <div class="grid gap-2 sm:grid-cols-12">
-            <select id="aiStyleSelect" class="sm:col-span-4 rounded-lg border border-purple-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-800">
-              <option value="lineart">Style: Line Art</option>
-              <option value="flat">Style: Flat Illustration</option>
-            </select>
-            <input id="aiCustomPromptInput" type="text" placeholder="Instruksi gaya khusus (opsional, tersimpan otomatis)..." class="sm:col-span-8 rounded-lg border border-purple-200 bg-white px-2.5 py-1.5 text-[11px]" />
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button id="btnAiGenerateMeta" type="button" class="rounded-xl bg-purple-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-purple-700 disabled:opacity-60">✨ Generate AI (Judul + Keyword)</button>
+            <button id="btnCopyAiPrompt" type="button" class="rounded-xl border border-purple-300 bg-white px-3.5 py-2 text-xs font-bold text-purple-800 hover:bg-purple-100">📋 Copy Prompt</button>
+            <span id="aiStatusLog" class="text-[11px] font-medium text-purple-800"></span>
           </div>
+        </div>
 
-          <div id="aiImagePreviewWrap" class="hidden items-center gap-2.5 rounded-lg border border-purple-200 bg-white/80 p-2">
-            <img id="aiImagePreview" src="" alt="Preview" class="h-12 w-12 rounded-md border border-slate-200 object-cover" />
-            <div class="min-w-0 flex-1">
-              <div id="aiImageName" class="truncate text-[11px] font-bold text-slate-800"></div>
-              <div class="text-[10px] text-purple-700">Siap dianalisis AI Vision ✓</div>
-            </div>
-            <button id="btnRemoveAiImage" type="button" class="rounded-md bg-rose-50 px-2 py-1 text-[10px] font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
-          </div>
+        <!-- Preset Keyword Quick Chips -->
+        <div class="mb-2.5 flex flex-wrap items-center gap-1.5">
+          <span id="lblQuickPreset" class="text-[11px] font-bold text-slate-500">Preset Cepat:</span>
+          <div id="quickPresetsBar" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <textarea id="kwRawInput" rows="3" placeholder="Tempel keyword di sini (contoh: man, young man, smartphone, blank screen, line art, vector)" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm"></textarea>
@@ -506,7 +455,7 @@
         <!-- Peringatan Keyword Rawan -->
         <div id="riskyKwAlert" class="mt-3 hidden flex-col gap-2 rounded-xl border border-rose-300 bg-rose-50 p-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="text-xs font-semibold text-rose-800">
-            ⚠️ Terdeteksi keyword rawan/trademark: <span id="riskyKwList" class="font-bold underline"></span>
+            ⚠️ <span id="lblRiskyAlert">Terdeteksi keyword rawan/trademark:</span> <span id="riskyKwList" class="font-bold underline"></span>
           </div>
           <button id="btnRemoveRiskyKw" type="button" class="shrink-0 rounded-lg bg-rose-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-rose-700">Hapus Keyword Rawan</button>
         </div>
@@ -518,7 +467,7 @@
         </div>
 
         <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <div class="mb-2 text-[11px] font-bold uppercase tracking-wide text-slate-600">Chip Keyword Aktif</div>
+          <div id="lblActiveChips" class="mb-2 text-[11px] font-bold uppercase tracking-wide text-slate-600">Chip Keyword Aktif</div>
           <div id="kwChipsContainer" class="chip-scroll flex max-h-36 min-h-[38px] flex-wrap gap-1.5 overflow-y-auto"></div>
         </div>
       </section>
@@ -527,13 +476,13 @@
       <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">3</span>
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">3</span>
             <div>
-              <h2 class="text-sm font-bold text-slate-900 sm:text-base">Langkah 3: Copy per Agensi &amp; Status Tracker</h2>
+              <h2 id="lblStep3Title" class="text-sm font-bold text-slate-900 sm:text-base">Langkah 3: Copy per Agensi &amp; Status Tracker</h2>
               <p id="filteredAgencyHint" class="text-xs text-slate-500">Menampilkan agensi sesuai tipe aset.</p>
             </div>
           </div>
-          <button id="btnOpenAgencyModalStep3" type="button" class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700">+ Tambah Mikrostok</button>
+          <button id="btnOpenAgencyModalStep3" type="button" class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100">+ Tambah Mikrostok</button>
         </div>
 
         <div id="agencyTabsContainer" class="mb-4 flex flex-wrap gap-1.5"></div>
@@ -542,22 +491,22 @@
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="flex items-center gap-2">
-                <h3 id="selectedAgencyTitle" class="text-sm font-bold text-slate-900">Canva Elements</h3>
-                <span id="selectedAgencyTypeBadge" class="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800">EL</span>
+                <h3 id="selectedAgencyTitle" class="text-sm font-bold text-slate-900">Shutterstock</h3>
+                <span id="selectedAgencyTypeBadge" class="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800">IL</span>
               </div>
-              <p id="selectedAgencyLimits" class="text-xs text-slate-600">Batas judul: 50 karakter • Batas keyword: 20</p>
+              <p id="selectedAgencyLimits" class="text-xs text-slate-600">Batas judul: 200 karakter • Batas keyword: 50</p>
             </div>
           </div>
 
           <div class="mb-3">
             <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
               <label class="text-xs font-semibold text-slate-700">
-                Judul untuk <span id="agencyTitleLabel">Canva Elements</span>
-                (<span id="agencyTitleCount">0</span>/<span id="agencyTitleMax">50</span> kar)
+                <span id="lblTitleFor">Judul untuk</span> <span id="agencyTitleLabel">Shutterstock</span>
+                (<span id="agencyTitleCount">0</span>/<span id="agencyTitleMax">200</span>)
               </label>
               <div class="flex gap-1.5">
-                <button id="btnUsePlainNameTitle" type="button" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700">Samakan dgn Nama Biasa</button>
-                <button id="btnCopyTitle" type="button" class="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white">Copy Title</button>
+                <button id="btnUsePlainNameTitle" type="button" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50">Samakan dgn Nama Biasa</button>
+                <button id="btnCopyTitle" type="button" class="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white hover:bg-slate-800">Copy Title</button>
               </div>
             </div>
             <input id="agencyTitleInput" type="text" placeholder="Judul khusus untuk agensi ini" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
@@ -566,8 +515,8 @@
 
           <div>
             <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-slate-700">Output Keyword (<span id="agencyKwUsed">0</span>/<span id="agencyKwMax">20</span>)</span>
-              <button id="btnCopyKw" type="button" class="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white">Copy Keywords</button>
+              <span class="text-xs font-semibold text-slate-700"><span id="lblKwOutput">Output Keyword</span> (<span id="agencyKwUsed">0</span>/<span id="agencyKwMax">50</span>)</span>
+              <button id="btnCopyKw" type="button" class="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white hover:bg-slate-800">Copy Keywords</button>
             </div>
             <textarea id="agencyKwOutput" rows="2" readonly class="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs"></textarea>
             <p id="agencyKwWarn" class="mt-1 hidden text-xs font-semibold text-amber-700"></p>
@@ -576,15 +525,15 @@
 
         <div class="mt-4">
           <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-700">Status Upload, Approval &amp; Tanggal:</span>
+            <span id="lblStatusSection" class="text-xs font-bold text-slate-700">Status Upload, Approval &amp; Tanggal:</span>
             <button type="button" data-toggle-lock class="lock-toggle-btn rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-800">🔒 Terkunci (Aman)</button>
           </div>
           <div id="uploadStatusListContainer" class="space-y-2"></div>
         </div>
 
         <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4">
-          <button id="btnResetForm" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700">Form Baru / Reset</button>
-          <button id="btnSaveAsset" type="button" class="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700">Simpan ke Daftar Aset</button>
+          <button id="btnResetForm" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Form Baru / Reset</button>
+          <button id="btnSaveAsset" type="button" class="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700">💾 Simpan ke Daftar Aset</button>
         </div>
       </section>
     </div>
@@ -594,8 +543,8 @@
       <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Daftar Aset &amp; Tracker (<span id="assetsTotalLabel">0</span>)</h2>
-            <p class="text-xs text-slate-500">Filter berdasarkan status, tipe, atau pencarian cepat.</p>
+            <h2 class="text-base font-bold text-slate-900"><span id="lblAssetsHeading">Daftar Aset &amp; Tracker</span> (<span id="assetsTotalLabel">0</span>)</h2>
+            <p id="lblAssetsSub" class="text-xs text-slate-500">Buka <strong>Mode Edit</strong> untuk mengubah status/tanggal atau menghapus aset (tersimpan otomatis).</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <select id="assetTypeFilter" class="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-semibold">
@@ -617,11 +566,11 @@
       </section>
     </div>
 
-    <!-- PANEL 3: KEYWORD RAWAN & PRESET (MANUAL EDITABLE) -->
+    <!-- PANEL 3: KEYWORD RAWAN & PRESET -->
     <div id="tab-rules" class="hidden space-y-5">
       <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-        <h2 class="text-base font-bold text-slate-900">Daftar Keyword Rawan / Trademark (Manual)</h2>
-        <p class="mt-1 text-xs text-slate-600">Tambahkan atau hapus kata yang rawan ditolak agensi langsung di sini — <strong>tanpa perlu update kode HTML</strong>. Tersimpan otomatis di browser.</p>
+        <h2 id="lblRiskyTitle" class="text-base font-bold text-slate-900">Daftar Keyword Rawan / Trademark (Manual)</h2>
+        <p id="lblRiskyDesc" class="mt-1 text-xs text-slate-600">Tambahkan atau hapus kata yang rawan ditolak agensi langsung di sini. Tersimpan otomatis di browser.</p>
         <div class="mt-3 flex gap-2">
           <input id="newRiskyKwInput" type="text" placeholder="Contoh: iphone, nike, disney, lego" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium" />
           <button id="btnAddRiskyKw" type="button" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700">+ Tambah</button>
@@ -630,8 +579,8 @@
       </section>
 
       <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-        <h2 class="text-base font-bold text-slate-900">Preset Paket Keyword (Quick Tag 1-Klik)</h2>
-        <p class="mt-1 text-xs text-slate-600">Simpan grup keyword yang sering dipakai ulang agar tinggal 1 klik di Langkah 2.</p>
+        <h2 id="lblPresetTitle" class="text-base font-bold text-slate-900">Preset Paket Keyword (Quick Tag 1-Klik)</h2>
+        <p id="lblPresetDesc" class="mt-1 text-xs text-slate-600">Simpan grup keyword yang sering dipakai ulang agar tinggal 1 klik di Langkah 2.</p>
         <div class="mt-3 grid gap-2 sm:grid-cols-12">
           <input id="newPresetName" type="text" placeholder="Nama preset (mis. Line Art)" class="sm:col-span-3 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold" />
           <input id="newPresetTags" type="text" placeholder="keyword1, keyword2, keyword3" class="sm:col-span-7 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs" />
@@ -646,10 +595,10 @@
       <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Kelola Daftar Mikrostok &amp; Tipe Aset</h2>
-            <p class="text-xs text-slate-500">Atur agensi untuk <strong>IL</strong>, <strong>EL</strong>, atau <strong>KEDUANYA</strong>.</p>
+            <h2 id="lblAgenciesHeading" class="text-base font-bold text-slate-900">Kelola Daftar Mikrostok &amp; Tipe Aset</h2>
+            <p id="lblAgenciesDesc" class="text-xs text-slate-500">Atur agensi untuk <strong>IL</strong>, <strong>EL</strong>, atau <strong>KEDUANYA</strong>.</p>
           </div>
-          <button id="btnOpenAgencyModalTab" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white">+ Tambah Mikrostok</button>
+          <button id="btnOpenAgencyModalTab" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">+ Tambah Mikrostok</button>
         </div>
         <div class="overflow-x-auto rounded-xl border border-slate-200">
           <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
@@ -670,74 +619,74 @@
 
     <!-- PANEL 5: BACKUP & EXPORT -->
     <div id="tab-backup" class="hidden space-y-5">
+      <!-- PIN 4-Digit -->
       <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-        <h2 class="text-base font-bold text-slate-900">✨ Pengaturan AI (Gemini API Key)</h2>
-        <p class="mt-1 text-xs text-slate-600">API Key disimpan <strong>lokal di browser</strong> (aman untuk GitHub Pages publik). Dapatkan gratis di <a href="https://aistudio.google.com/app/apikey" target="_blank" class="font-bold text-indigo-700 underline">Google AI Studio</a>.</p>
-        <div class="mt-3 flex flex-col gap-2 sm:flex-row">
-          <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy... (Paste Gemini API Key di sini)" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-mono" />
-          <button id="btnSaveGeminiKey" type="button" class="rounded-xl bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-700">Simpan Key</button>
-        </div>
-        <p id="geminiKeyStatus" class="mt-1.5 text-[11px] font-medium text-slate-500"></p>
-      </section>
-
-      <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-        <h2 class="text-base font-bold text-slate-900">Keamanan Kunci &amp; PIN 4-Digit</h2>
-        <p class="mt-1 text-xs text-slate-600">Jika diaktifkan, PIN akan diminta setiap kali halaman dibuka maupun saat membuka kunci edit.</p>
+        <h2 id="lblPinSecTitle" class="text-base font-bold text-slate-900">Keamanan Kunci &amp; PIN 4-Digit</h2>
+        <p id="lblPinSecDesc" class="mt-1 text-xs text-slate-600">Jika diaktifkan, PIN akan diminta setiap kali halaman dibuka maupun saat membuka kunci edit.</p>
         <div class="mt-3 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
           <label class="inline-flex cursor-pointer items-center gap-2.5 text-xs font-semibold text-slate-800">
             <input id="pinEnabledToggle" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600" />
-            <span>Wajibkan PIN 4-digit (Layar Kunci Awal + Edit)</span>
+            <span id="lblPinToggle">Wajibkan PIN 4-digit (Layar Kunci Awal + Edit)</span>
           </label>
           <div class="flex flex-wrap items-center gap-2">
             <input id="pinCodeInput" type="password" inputmode="numeric" maxlength="4" placeholder="Set 4 digit PIN" class="w-36 rounded-xl border border-slate-300 bg-white px-3 py-2 text-center font-mono text-sm font-bold tracking-[0.3em]" />
-            <button id="btnSavePin" type="button" class="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white">Simpan PIN</button>
+            <button id="btnSavePin" type="button" class="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-700">Simpan PIN</button>
             <span id="pinStatusText" class="text-[11px] font-medium text-slate-500"></span>
           </div>
         </div>
       </section>
 
+      <!-- Sinkron Google Sheets -->
       <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-        <h2 class="text-base font-bold text-slate-900">Sinkron Google Sheets (Apps Script)</h2>
+        <h2 id="lblSheetsTitle" class="text-base font-bold text-slate-900">Sinkron Google Sheets (Apps Script)</h2>
         <div class="mt-3 space-y-3">
-          <input id="sheetsUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
+          <div class="flex flex-col gap-2 sm:flex-row">
+            <input id="sheetsUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" />
+            <button id="btnSaveSheetsCfg" type="button" class="shrink-0 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-700">Simpan URL</button>
+          </div>
           <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
             <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800">
               <input id="autoBackupSheetsToggle" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-indigo-600" />
-              <span>Auto-Backup saat simpan/ubah status</span>
+              <span id="lblAutoSheets">Auto-Backup saat simpan/ubah status</span>
             </label>
             <div class="flex flex-wrap gap-2">
-              <button id="btnPullSheetsNow" type="button" class="rounded-xl border border-sky-300 bg-white px-4 py-2 text-xs font-bold text-sky-700">Ambil dari Sheets</button>
-              <button id="btnBackupSheetsNow" type="button" class="rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white">Backup Sekarang</button>
+              <button id="btnPullSheetsNow" type="button" class="rounded-xl border border-sky-300 bg-white px-4 py-2 text-xs font-bold text-sky-700 hover:bg-sky-50">Ambil dari Sheets</button>
+              <button id="btnBackupSheetsNow" type="button" class="rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white hover:bg-sky-700">Backup Sekarang</button>
             </div>
           </div>
           <p id="sheetsSyncLog" class="text-xs text-slate-500">Status: belum ada pengiriman.</p>
         </div>
       </section>
 
+      <!-- Backup JSON & Export CSV -->
       <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-        <h2 class="text-base font-bold text-slate-900">Export CSV &amp; Bulk Tandai Uploaded</h2>
+        <h2 id="lblExportTitle" class="text-base font-bold text-slate-900">Backup JSON, Export CSV &amp; Template Sampel</h2>
         <div class="mt-3 grid gap-4 md:grid-cols-2">
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <!-- JSON -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
             <h3 class="text-xs font-bold uppercase text-slate-700">Backup Penuh (JSON)</h3>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <button id="btnExportJson" type="button" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white">Export JSON</button>
-              <label class="cursor-pointer rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700">
+            <p class="text-[11px] text-slate-500">Ekspor seluruh aset, agensi, keyword rawan, preset, dan pengaturan CSV.</p>
+            <div class="flex flex-wrap gap-2">
+              <button id="btnExportJson" type="button" class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800">Export JSON</button>
+              <label class="cursor-pointer rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">
                 <span>Import JSON</span>
                 <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
               </label>
             </div>
           </div>
 
+          <!-- Export CSV -->
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase text-slate-700">Export CSV ke Agensi</h3>
             <div class="flex flex-wrap items-center gap-2">
-              <select id="csvAgencyFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"></select>
-              <button id="btnExportCsv" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white">Export CSV</button>
+              <select id="csvAgencyFilter" class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"></select>
+              <button id="btnExportCsv" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700">Export CSV</button>
             </div>
             <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-emerald-900">
               <input id="csvOnlyBelumToggle" type="checkbox" class="h-4 w-4 rounded border-emerald-300 text-emerald-600" />
               <span>Hanya export yang <strong>BELUM Upload</strong></span>
             </label>
-            <div class="pt-1">
+            <div>
               <button id="btnBulkMarkUploaded" type="button" class="hidden rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white hover:bg-sky-700">
                 ✓ Tandai Semua yang Di-export sebagai Uploaded
               </button>
@@ -745,34 +694,59 @@
           </div>
         </div>
 
-        <!-- Import Template Sampel CSV per Agensi -->
+        <!-- Template Sampel CSV & Pengaturan Default -->
         <div class="mt-4 rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 space-y-3">
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wide text-indigo-800">Template Sampel CSV (Import per Agensi)</h3>
-            <p class="mt-0.5 text-[11px] text-slate-600">Upload file <strong>.csv</strong> sampel resmi dari agensi (Shutterstock, Canva, Adobe Stock, Freepik, dll.) agar saat <strong>Export CSV</strong> per agensi, urutan kolom &amp; pemisahnya otomatis mengikuti sampel.</p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="lblCsvTplTitle" class="text-xs font-bold uppercase tracking-wide text-indigo-900">Template Sampel CSV &amp; Default Kolom</h3>
+              <p class="text-[11px] text-slate-600">Otomatis mendukung format resmi <strong>Freepik/Magnific</strong> (pemisah <code>;</code> tanpa BOM), <strong>Shutterstock</strong>, &amp; <strong>Canva</strong>. Kamu juga bisa upload sampel <code>.csv</code> asli agensi.</p>
+            </div>
           </div>
+
           <div class="flex flex-wrap items-center gap-2">
-            <select id="csvTemplateAgencySelect" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"></select>
-            <label class="cursor-pointer rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700">
+            <select id="csvSampleAgencySelect" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"></select>
+            <label class="cursor-pointer rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-700">
               <span>📂 Import CSV Sampel</span>
-              <input id="importCsvTemplateInput" type="file" accept=".csv,text/csv,text/plain" class="hidden" />
+              <input id="importCsvSampleInput" type="file" accept=".csv,text/csv,text/plain" class="hidden" />
             </label>
+            <select id="freepikHeaderPreset" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold" title="Format header default Freepik/Magnific">
+              <option value="filename;title;keywords">Freepik: filename;title;keywords</option>
+              <option value="filename;title;tags">Freepik: filename;title;tags</option>
+              <option value="File name;Title;Keywords">Freepik: File name;Title;Keywords</option>
+            </select>
           </div>
+
           <div class="grid gap-2 sm:grid-cols-3">
-            <input id="canvaArtistInput" type="text" placeholder="Artist Canva (opsional)" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs" />
-            <input id="canvaLocaleInput" type="text" placeholder="Locale Canva (mis. en)" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs" />
-            <input id="shutterstockCatInput" type="text" placeholder="Kategori Default (mis. Objects, People)" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs" />
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase text-slate-500">Artist Canva</label>
+              <input id="canvaArtistInput" type="text" placeholder="Contoh: qaeudigital" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase text-slate-500">Locale Canva</label>
+              <input id="canvaLocaleInput" type="text" placeholder="en" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase text-slate-500">Kategori Default Shutterstock</label>
+              <input id="shutterstockCatInput" type="text" placeholder="Objects,People" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+            </div>
           </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-[11px] text-slate-500">Header Freepik/Magnific otomatis tanpa kutip &amp; tanpa BOM agar lolos validasi.</span>
+            <button id="btnSaveCsvDefaults" type="button" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700">💾 Simpan Pengaturan CSV</button>
+          </div>
+
           <div id="csvTemplateList" class="space-y-1.5"></div>
         </div>
       </section>
     </div>
 
+    <!-- Footer -->
     <footer class="mt-8 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-center shadow-sm sm:flex sm:items-center sm:justify-between sm:px-5 sm:text-left">
       <div class="text-xs text-slate-500">
-        &copy; <span id="footerYear">2026</span> <strong class="text-slate-700">Mikrostok Suite v4.9</strong> &bull; by <a href="https://www.shutterstock.com/id/g/qaeu" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 hover:underline">qaeudigital</a> &bull; <a href="mailto:qaeudigital@gmail.com" class="hover:text-indigo-700 hover:underline">qaeudigital@gmail.com</a>
+        &copy; <span id="footerYear">2027</span> <strong class="text-slate-700">Mikrostok Suite v5.0</strong> &bull; by <a href="https://www.shutterstock.com/id/g/qaeu" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-700 hover:underline">qaeudigital</a> &bull; <a href="mailto:qaeudigital@gmail.com" class="hover:text-indigo-700 hover:underline">qaeudigital@gmail.com</a>
       </div>
-      <div class="mt-2 text-[11px] text-slate-400 sm:mt-0">Data tersimpan lokal di browser Anda</div>
+      <div id="lblFooterNote" class="mt-2 text-[11px] text-slate-400 sm:mt-0">Data tersimpan lokal di browser Anda</div>
     </footer>
   </div>
 
@@ -782,10 +756,108 @@
 
     const STORAGE_KEY = 'microstock_canva_tracker_v3';
     const STATUS_META = {
-      BELUM: { label: 'Belum Upload', badge: 'bg-slate-100 text-slate-600 border-slate-200' },
-      UPLOADED: { label: 'Uploaded', badge: 'bg-sky-100 text-sky-800 border-sky-300' },
-      APPROVED: { label: 'Approved ✓', badge: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
-      REJECTED: { label: 'Rejected ✗', badge: 'bg-rose-100 text-rose-800 border-rose-300' }
+      BELUM:    { id: 'Belum Upload', en: 'Not Uploaded', shortId: 'Belum', shortEn: 'Pending', badge: 'bg-slate-100 text-slate-600 border-slate-200' },
+      UPLOADED: { id: 'Uploaded',     en: 'Uploaded',     shortId: 'Uploaded', shortEn: 'Uploaded', badge: 'bg-sky-100 text-sky-800 border-sky-300' },
+      APPROVED: { id: 'Approved ✓',   en: 'Approved ✓',   shortId: 'Approved ✓', shortEn: 'Approved ✓', badge: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
+      REJECTED: { id: 'Rejected ✗',   en: 'Rejected ✗',   shortId: 'Rejected ✗', shortEn: 'Rejected ✗', badge: 'bg-rose-100 text-rose-800 border-rose-300' }
+    };
+
+    const I18N = {
+      id: {
+        mainTitle: 'Metadata & Tracker Mikrostok + Canva',
+        checkerLink: 'Buka EPS/SVG Checker →',
+        statTotal: 'Total Aset',
+        statUploaded: 'Menunggu Review',
+        statUploadedSub: 'Status Uploaded',
+        statApproved: 'Approved ✓',
+        statApprovedSub: 'Diterima agensi',
+        statRejected: 'Rejected ✗',
+        statRejectedSub: 'Perlu cek catatan',
+        tabEditor: '1–3. Editor Metadata',
+        tabAssets: 'Daftar Aset',
+        tabRules: 'Keyword Rawan & Preset',
+        tabAgencies: 'Kelola Mikrostok',
+        tabBackup: 'Backup & Export',
+        locked: '🔒 Terkunci (Aman)',
+        unlocked: '🔓 Mode Edit',
+        step1Title: 'Langkah 1: Tipe Aset (IL / EL) & Auto Nama File',
+        step1Desc: 'Pilih tipe file agar ekstensi dan daftar agensi otomatis tersaring.',
+        step2Title: 'Langkah 2: AI Generator, Keyword & Filter Rawan',
+        step2Desc: 'Buat judul & keyword otomatis dengan AI Vision (2 style ilustrasi jadi) atau kelola manual.',
+        step3Title: 'Langkah 3: Copy per Agensi & Status Tracker',
+        saveAsset: '💾 Simpan ke Daftar Aset',
+        resetForm: 'Form Baru / Reset',
+        footerNote: 'Data tersimpan lokal di browser Anda',
+        applyKw: 'OK / Apply Keyword',
+        applyKwDedupe: 'Terapkan & Bersihkan Duplikat',
+        clearChips: 'Kosongkan Chip',
+        pickImg: '🖼️ Pilih Gambar Preview (JPG/PNG/WebP)',
+        genAi: '✨ Generate AI (Judul + Keyword)',
+        copyPrompt: '📋 Copy Prompt',
+        saveKey: 'Simpan Key',
+        saveStyle: 'Simpan Style',
+        saveCsv: '💾 Simpan Pengaturan CSV',
+        saveUrl: 'Simpan URL',
+        savePin: 'Simpan PIN',
+        assetsHeading: 'Daftar Aset & Tracker',
+        assetsSub: 'Buka Mode Edit untuk mengubah status/tanggal atau menghapus aset (tersimpan otomatis).',
+        riskyTitle: 'Daftar Keyword Rawan / Trademark (Manual)',
+        presetTitle: 'Preset Paket Keyword (Quick Tag 1-Klik)',
+        agenciesHeading: 'Kelola Daftar Mikrostok & Tipe Aset',
+        pinSecTitle: 'Keamanan Kunci & PIN 4-Digit',
+        sheetsTitle: 'Sinkron Google Sheets (Apps Script)',
+        exportTitle: 'Backup JSON, Export CSV & Template Sampel'
+      },
+      en: {
+        mainTitle: 'Microstock & Canva Metadata Tracker',
+        checkerLink: 'Open EPS/SVG Checker →',
+        statTotal: 'Total Assets',
+        statUploaded: 'Pending Review',
+        statUploadedSub: 'Uploaded status',
+        statApproved: 'Approved ✓',
+        statApprovedSub: 'Accepted by agency',
+        statRejected: 'Rejected ✗',
+        statRejectedSub: 'Check notes',
+        tabEditor: '1–3. Metadata Editor',
+        tabAssets: 'Asset List',
+        tabRules: 'Risky Keywords & Presets',
+        tabAgencies: 'Manage Agencies',
+        tabBackup: 'Backup & Export',
+        locked: '🔒 Locked (Safe)',
+        unlocked: '🔓 Edit Mode',
+        step1Title: 'Step 1: Asset Type (IL / EL) & Auto Filename',
+        step1Desc: 'Pick asset type to automatically filter extensions and agencies.',
+        step2Title: 'Step 2: AI Generator, Keywords & Risky Filter',
+        step2Desc: 'Generate title & keywords with AI Vision (2 finished illustration styles) or edit manually.',
+        step3Title: 'Step 3: Copy per Agency & Status Tracker',
+        saveAsset: '💾 Save to Asset List',
+        resetForm: 'New / Reset Form',
+        footerNote: 'Data is stored locally in your browser',
+        applyKw: 'OK / Apply Keywords',
+        applyKwDedupe: 'Apply & Remove Duplicates',
+        clearChips: 'Clear Chips',
+        pickImg: '🖼️ Choose Preview Image (JPG/PNG/WebP)',
+        genAi: '✨ Generate AI (Title + Keywords)',
+        copyPrompt: '📋 Copy Prompt',
+        saveKey: 'Save Key',
+        saveStyle: 'Save Style',
+        saveCsv: '💾 Save CSV Settings',
+        saveUrl: 'Save URL',
+        savePin: 'Save PIN',
+        assetsHeading: 'Asset List & Tracker',
+        assetsSub: 'Unlock Edit Mode to change status/date or delete assets (auto-saved).',
+        riskyTitle: 'Risky / Trademark Keywords (Manual)',
+        presetTitle: 'Keyword Preset Packs (1-Click)',
+        agenciesHeading: 'Manage Agencies & Asset Types',
+        pinSecTitle: 'Security Lock & 4-Digit PIN',
+        sheetsTitle: 'Google Sheets Sync (Apps Script)',
+        exportTitle: 'JSON Backup, CSV Export & Sample Templates'
+      }
+    };
+
+    const STYLE_PROMPTS = {
+      line_art: 'Style: Clean minimalist line art / monoline vector illustration (finished standalone artwork, smooth uniform strokes, editable vector look, commercial microstock friendly). IMPORTANT: This is a FINISHED illustration, NOT a modular kit, NOT a character builder, NOT mix-and-match parts. Never output keywords like "modular", "builder", "mix and match", or "customizable kit".',
+      flat: 'Style: Clean modern flat vector illustration (finished standalone artwork, crisp shapes, balanced commercial color palette, minimal/no heavy gradients or textures). IMPORTANT: Although crafted using a modular workflow internally, the uploaded file is a FINISHED illustration — NOT a modular kit, NOT a builder pack, NOT mix-and-match parts. Never output keywords like "modular", "builder", "mix and match", or "customizable kit".'
     };
 
     const DEFAULT_RISKY_KEYWORDS = [
@@ -811,10 +883,7 @@
       { id: 'adobe', name: 'Adobe Stock', tipe: 'IL', maxTitle: 200, maxKw: 50, sep: ', ' }
     ];
 
-    function todayISO() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
+    const GEMINI_MODELS = ['gemini-helium', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
 
     const $ = id => document.getElementById(id);
     let db = loadDB();
@@ -822,6 +891,7 @@
     let isLocked = true;
     let toastTimer = null;
     let lastExportedTargets = [];
+    let aiImageData = null; // { mimeType, base64, name, sizeKB }
 
     let form = {
       editingId: null,
@@ -837,30 +907,47 @@
       statuses: {}
     };
 
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function lang() {
+      return db.settings.lang === 'en' ? 'en' : 'id';
+    }
+
+    function tr(key) {
+      return (I18N[lang()] && I18N[lang()][key]) || I18N.id[key] || key;
+    }
+
     function loadDB() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : {};
+        const s = parsed.settings || {};
         return {
-          agencies: Array.isArray(parsed.agencies) && parsed.agencies.length ? parsed.agencies : JSON.parse(JSON.stringify(DEFAULT_AGENCIES)),
+          agencies: Array.isArray(parsed.agencies) && parsed.agencies.length
+            ? parsed.agencies
+            : JSON.parse(JSON.stringify(DEFAULT_AGENCIES)),
           assets: Array.isArray(parsed.assets) ? parsed.assets : [],
           settings: {
-            sheetsUrl: parsed.settings?.sheetsUrl || '',
-            autoBackupSheets: Boolean(parsed.settings?.autoBackupSheets),
-            pinEnabled: Boolean(parsed.settings?.pinEnabled),
-            pinCode: parsed.settings?.pinCode || '',
-            theme: parsed.settings?.theme || 'auto',
-            lang: parsed.settings?.lang === 'en' ? 'en' : 'id',
-            csvOnlyBelum: parsed.settings?.csvOnlyBelum !== undefined ? Boolean(parsed.settings?.csvOnlyBelum) : true,
-            canvaArtist: parsed.settings?.canvaArtist || '',
-            canvaLocale: parsed.settings?.canvaLocale || 'en',
-            shutterstockCategories: parsed.settings?.shutterstockCategories || '',
-            csvTemplates: (parsed.settings?.csvTemplates && typeof parsed.settings.csvTemplates === 'object') ? parsed.settings.csvTemplates : {},
-            geminiApiKey: parsed.settings?.geminiApiKey || '',
-            aiStyle: parsed.settings?.aiStyle === 'flat' ? 'flat' : 'lineart',
-            aiCustomPrompt: parsed.settings?.aiCustomPrompt || '',
-            riskyKeywords: Array.isArray(parsed.settings?.riskyKeywords) ? parsed.settings.riskyKeywords : [...DEFAULT_RISKY_KEYWORDS],
-            keywordPresets: Array.isArray(parsed.settings?.keywordPresets) ? parsed.settings.keywordPresets : JSON.parse(JSON.stringify(DEFAULT_PRESETS))
+            lang: s.lang === 'en' ? 'en' : 'id',
+            sheetsUrl: s.sheetsUrl || '',
+            autoBackupSheets: Boolean(s.autoBackupSheets),
+            pinEnabled: Boolean(s.pinEnabled),
+            pinCode: s.pinCode || '',
+            theme: s.theme || 'auto',
+            csvOnlyBelum: s.csvOnlyBelum !== undefined ? Boolean(s.csvOnlyBelum) : true,
+            canvaArtist: s.canvaArtist || '',
+            canvaLocale: s.canvaLocale || 'en',
+            shutterstockCategories: s.shutterstockCategories || 'Objects',
+            freepikHeaderPreset: s.freepikHeaderPreset || 'filename;title;keywords',
+            csvTemplates: s.csvTemplates && typeof s.csvTemplates === 'object' ? s.csvTemplates : {},
+            geminiApiKey: s.geminiApiKey || '',
+            aiStyle: s.aiStyle === 'flat' ? 'flat' : 'line_art',
+            aiCustomStyle: s.aiCustomStyle || '',
+            riskyKeywords: Array.isArray(s.riskyKeywords) ? s.riskyKeywords : [...DEFAULT_RISKY_KEYWORDS],
+            keywordPresets: Array.isArray(s.keywordPresets) ? s.keywordPresets : JSON.parse(JSON.stringify(DEFAULT_PRESETS))
           }
         };
       } catch {
@@ -868,10 +955,10 @@
           agencies: JSON.parse(JSON.stringify(DEFAULT_AGENCIES)),
           assets: [],
           settings: {
-            sheetsUrl: '', autoBackupSheets: false, pinEnabled: false, pinCode: '',
-            theme: 'auto', lang: 'id', csvOnlyBelum: true, canvaArtist: '', canvaLocale: 'en',
-            shutterstockCategories: '', csvTemplates: {},
-            geminiApiKey: '', aiStyle: 'lineart', aiCustomPrompt: '',
+            lang: 'id', sheetsUrl: '', autoBackupSheets: false, pinEnabled: false, pinCode: '',
+            theme: 'auto', csvOnlyBelum: true, canvaArtist: '', canvaLocale: 'en',
+            shutterstockCategories: 'Objects', freepikHeaderPreset: 'filename;title;keywords',
+            csvTemplates: {}, geminiApiKey: '', aiStyle: 'line_art', aiCustomStyle: '',
             riskyKeywords: [...DEFAULT_RISKY_KEYWORDS],
             keywordPresets: JSON.parse(JSON.stringify(DEFAULT_PRESETS))
           }
@@ -882,8 +969,11 @@
     function saveDB(triggerSheets) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-        $('localBackupStatus').textContent = `Auto-backup: ${new Date().toLocaleTimeString('id-ID', { hour12: false })}`;
-      } catch {}
+        const timeStr = new Date().toLocaleTimeString('id-ID', { hour12: false });
+        $('localBackupStatus').textContent = (lang() === 'en' ? 'Auto-backup: ' : 'Auto-backup: ') + timeStr;
+      } catch (err) {
+        showToast('Gagal menyimpan lokal (memori penuh).');
+      }
       renderStats();
       if (triggerSheets && db.settings.autoBackupSheets && db.settings.sheetsUrl) {
         sendBackupToSheets(true);
@@ -895,7 +985,7 @@
       t.textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
     }
 
     function slugify(str) {
@@ -922,16 +1012,42 @@
 
     function copyText(text, label) {
       if (!text) return showToast(`${label} kosong.`);
-      navigator.clipboard?.writeText(text).then(() => showToast(`${label} disalin!`)).catch(() => showToast('Gagal menyalin.'));
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(`${label} disalin!`);
+        } catch {
+          showToast('Gagal menyalin.');
+        }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} disalin!`)).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     }
 
     function getAgenciesForType(tipe) {
-      return db.agencies.filter(ag => ag.tipe === 'KEDUANYA' || ag.tipe === String(tipe || 'IL').toUpperCase());
+      const target = String(tipe || 'IL').toUpperCase();
+      return db.agencies.filter(ag => ag.tipe === 'KEDUANYA' || ag.tipe === target);
     }
 
     function getStatusObj(map, agId) {
       const r = map && map[agId];
-      return r ? { status: STATUS_META[r.status] ? r.status : 'BELUM', uploadDate: r.uploadDate || '', note: r.note || '' } : { status: 'BELUM', uploadDate: '', note: '' };
+      if (!r) return { status: 'BELUM', uploadDate: '', note: '' };
+      return {
+        status: STATUS_META[r.status] ? r.status : 'BELUM',
+        uploadDate: r.uploadDate || '',
+        note: r.note || ''
+      };
     }
 
     function getNextCode(tipe) {
@@ -945,6 +1061,60 @@
       return `${p}${max + 1}`;
     }
 
+    // ---- BAHASA (ID / EN) ----
+    function applyLanguage() {
+      const l = lang();
+      document.documentElement.lang = l;
+      $('btnToggleLang').textContent = l === 'en' ? '🌐 EN' : '🌐 ID';
+      $('lblMainTitle').textContent = tr('mainTitle');
+      $('lnkChecker').textContent = tr('checkerLink');
+      $('lblStatTotal').textContent = tr('statTotal');
+      $('lblStatUploaded').textContent = tr('statUploaded');
+      $('lblStatUploadedSub').textContent = tr('statUploadedSub');
+      $('lblStatApproved').textContent = tr('statApproved');
+      $('lblStatApprovedSub').textContent = tr('statApprovedSub');
+      $('lblStatRejected').textContent = tr('statRejected');
+      $('lblStatRejectedSub').textContent = tr('statRejectedSub');
+      $('lblStep1Title').textContent = tr('step1Title');
+      $('lblStep1Desc').textContent = tr('step1Desc');
+      $('lblStep2Title').textContent = tr('step2Title');
+      $('lblStep2Desc').textContent = tr('step2Desc');
+      $('lblStep3Title').textContent = tr('step3Title');
+      $('btnSaveAsset').textContent = tr('saveAsset');
+      $('btnResetForm').textContent = tr('resetForm');
+      $('lblFooterNote').textContent = tr('footerNote');
+      $('btnApplyKw').textContent = tr('applyKw');
+      $('btnApplyKwDedupe').textContent = tr('applyKwDedupe');
+      $('btnClearKwChips').textContent = tr('clearChips');
+      $('lblAiPickImg').textContent = tr('pickImg');
+      $('btnAiGenerateMeta').textContent = tr('genAi');
+      $('btnCopyAiPrompt').textContent = tr('copyPrompt');
+      $('btnSaveGeminiKey').textContent = tr('saveKey');
+      $('btnSaveAiStyle').textContent = tr('saveStyle');
+      $('btnSaveCsvDefaults').textContent = tr('saveCsv');
+      $('btnSaveSheetsCfg').textContent = tr('saveUrl');
+      $('btnSavePin').textContent = tr('savePin');
+      $('lblAssetsHeading').textContent = tr('assetsHeading');
+      $('lblAssetsSub').textContent = tr('assetsSub');
+      $('lblRiskyTitle').textContent = tr('riskyTitle');
+      $('lblPresetTitle').textContent = tr('presetTitle');
+      $('lblAgenciesHeading').textContent = tr('agenciesHeading');
+      $('lblPinSecTitle').textContent = tr('pinSecTitle');
+      $('lblSheetsTitle').textContent = tr('sheetsTitle');
+      $('lblExportTitle').textContent = tr('exportTitle');
+      renderMainTabs();
+      renderLockButtons();
+    }
+
+    // ---- THEME ----
+    function applyTheme() {
+      const mode = db.settings.theme || 'auto';
+      const useDark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', useDark);
+      $('btnToggleTheme').textContent = mode === 'dark' ? '🌙 Gelap' : mode === 'light' ? '☀️ Terang' : '🌓 Auto';
+    }
+
+    // ---- LAYAR KUNCI AWAL ----
     function checkAppLock() {
       if (db.settings.pinEnabled && /^\d{4}$/.test(db.settings.pinCode || '')) {
         $('appLockScreen').classList.remove('hidden');
@@ -956,63 +1126,7 @@
       }
     }
 
-    $('appLockForm').addEventListener('submit', e => {
-      e.preventDefault();
-      if ($('appLockInput').value === db.settings.pinCode) {
-        $('appLockScreen').classList.add('hidden');
-        $('appLockScreen').classList.remove('flex');
-        showToast('Dashboard dibuka.');
-      } else {
-        $('appLockError').classList.remove('hidden');
-      }
-    });
-
-    function applyTheme() {
-      const mode = db.settings.theme || 'auto';
-      const useDark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      document.documentElement.classList.toggle('dark', useDark);
-      $('btnToggleTheme').textContent = mode === 'dark' ? '🌙 Gelap' : mode === 'light' ? '☀️ Terang' : '🌓 Auto';
-    }
-
-    function applyLanguage() {
-      const lang = db.settings.lang === 'en' ? 'en' : 'id';
-      const isEn = lang === 'en';
-      document.documentElement.lang = lang;
-      if ($('btnToggleLang')) {
-        $('btnToggleLang').textContent = isEn ? '🌐 EN' : '🌐 ID';
-      }
-
-      const tabs = document.querySelectorAll('.main-tab-btn');
-      if (tabs[0]) tabs[0].textContent = isEn ? '1–3. Metadata Editor' : '1–3. Editor Metadata';
-      if (tabs[1]) tabs[1].innerHTML = isEn ? `Assets List (<span id="assetCountTab">${db.assets.length}</span>)` : `Daftar Aset (<span id="assetCountTab">${db.assets.length}</span>)`;
-      if (tabs[2]) tabs[2].textContent = isEn ? 'Risky KW & Presets' : 'Keyword Rawan & Preset';
-      if (tabs[3]) tabs[3].textContent = isEn ? 'Manage Agencies' : 'Kelola Mikrostok';
-      if (tabs[4]) tabs[4].textContent = isEn ? 'Backup & Export' : 'Backup & Export';
-
-      const setTxt = (id, text) => { if ($(id)) $(id).textContent = text; };
-      setTxt('btnCopyBaseName', isEn ? 'Copy No Ext' : 'Copy Tanpa Ekstensi');
-      setTxt('btnCopyFilename', isEn ? 'Copy Filename' : 'Copy Nama File');
-      setTxt('btnApplyKw', isEn ? 'OK / Apply Keywords' : 'OK / Apply Keyword');
-      setTxt('btnApplyKwDedupe', isEn ? 'Apply & Remove Duplicates' : 'Terapkan & Bersihkan Duplikat');
-      setTxt('btnClearKwChips', isEn ? 'Clear Chips' : 'Kosongkan Chip');
-      setTxt('btnResetForm', isEn ? 'New Form / Reset' : 'Form Baru / Reset');
-      setTxt('btnSaveAsset', isEn ? 'Save to Assets List' : 'Simpan ke Daftar Aset');
-      setTxt('btnExportJson', isEn ? 'Export JSON' : 'Export JSON');
-      setTxt('btnExportCsv', isEn ? 'Export CSV' : 'Export CSV');
-      setTxt('btnPullSheetsNow', isEn ? 'Pull from Sheets' : 'Ambil dari Sheets');
-      setTxt('btnBackupSheetsNow', isEn ? 'Backup Now' : 'Backup Sekarang');
-      setTxt('btnSaveGeminiKey', isEn ? 'Save Key' : 'Simpan Key');
-    }
-
-    if ($('btnToggleLang')) {
-      $('btnToggleLang').addEventListener('click', () => {
-        db.settings.lang = db.settings.lang === 'en' ? 'id' : 'en';
-        saveDB(false);
-        applyLanguage();
-        showToast(db.settings.lang === 'en' ? 'Language switched to English' : 'Bahasa diganti ke Indonesia');
-      });
-    }
-
+    // ---- RENDER STATS & TABS ----
     function renderStats() {
       let il = 0, el = 0, up = 0, ap = 0, rj = 0;
       db.assets.forEach(a => {
@@ -1024,20 +1138,31 @@
           if (st === 'REJECTED') rj++;
         });
       });
-      $('statTotalAssets').textContent = db.assets.length;
+      $('statTotalAssets').textContent = String(db.assets.length);
       $('statAssetSplit').textContent = `${il} IL • ${el} EL`;
-      $('statUploaded').textContent = up;
-      $('statApproved').textContent = ap;
-      $('statRejected').textContent = rj;
-      if ($('assetCountTab')) $('assetCountTab').textContent = db.assets.length;
+      $('statUploaded').textContent = String(up);
+      $('statApproved').textContent = String(ap);
+      $('statRejected').textContent = String(rj);
+      const countEl = $('assetCountTab');
+      if (countEl) countEl.textContent = String(db.assets.length);
     }
 
     function renderMainTabs() {
       ['editor', 'assets', 'rules', 'agencies', 'backup'].forEach(t => {
-        $(`tab-${t}`).classList.toggle('hidden', t !== activeMainTab);
+        const panel = $(`tab-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== activeMainTab);
       });
+      const labels = {
+        editor: tr('tabEditor'),
+        assets: `${tr('tabAssets')} (<span id="assetCountTab">${db.assets.length}</span>)`,
+        rules: tr('tabRules'),
+        agencies: tr('tabAgencies'),
+        backup: tr('tabBackup')
+      };
       document.querySelectorAll('.main-tab-btn').forEach(btn => {
-        const active = btn.dataset.mainTab === activeMainTab;
+        const tabKey = btn.dataset.mainTab;
+        if (labels[tabKey]) btn.innerHTML = labels[tabKey];
+        const active = tabKey === activeMainTab;
         btn.className = active
           ? 'main-tab-btn rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white shadow-sm sm:text-sm'
           : 'main-tab-btn rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:text-sm';
@@ -1046,16 +1171,190 @@
 
     function renderLockButtons() {
       document.querySelectorAll('.lock-toggle-btn').forEach(btn => {
-        btn.textContent = isLocked ? '🔒 Terkunci (Aman)' : '🔓 Mode Edit';
+        btn.textContent = isLocked ? tr('locked') : tr('unlocked');
         btn.className = isLocked
           ? 'lock-toggle-btn rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 shadow-sm hover:bg-amber-100'
           : 'lock-toggle-btn rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 shadow-sm hover:bg-emerald-100';
       });
     }
 
+    // ---- AI PROMPT BUILDER & VISION ----
+    function buildAiPromptText() {
+      const styleKey = $('aiStyleSelect').value === 'flat' ? 'flat' : 'line_art';
+      const styleGuide = STYLE_PROMPTS[styleKey];
+      const customNote = ($('aiCustomStyleInput').value || '').trim();
+      const assetTypeDesc = form.tipe === 'EL'
+        ? 'Single isolated graphic element (Canva Elements friendly, no busy background).'
+        : 'Commercial stock vector illustration.';
+      const subjectHint = form.plainName.trim() ? `Subject hint: "${form.plainName.trim()}".` : '';
+
+      return [
+        'You are a professional microstock SEO metadata specialist.',
+        assetTypeDesc,
+        styleGuide,
+        customNote ? `Additional personal style notes: ${customNote}` : '',
+        subjectHint,
+        aiImageData ? 'Analyze the attached preview image accurately.' : 'Use the subject hint provided above.',
+        'Strict rules:',
+        '- Avoid trademarked brand names, logos, or copyrighted characters.',
+        '- Output ONLY valid JSON (no markdown fences) with keys:',
+        '  {"title": "clean English title (60-95 chars, no commas)", "keywords": ["kw1", "kw2", ... 35-45 relevant lowercase English single/two-word tags ordered by importance]}'
+      ].filter(Boolean).join('\n');
+    }
+
+    function resizeImageToBase64(file, maxSide = 1024) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSide || height > maxSide) {
+              const ratio = Math.min(maxSide / width, maxSide / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            const base64 = dataUrl.split(',')[1];
+            resolve({
+              mimeType: 'image/jpeg',
+              base64,
+              dataUrl,
+              name: file.name,
+              sizeKB: Math.round((base64.length * 3) / 4 / 1024)
+            });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function extractJsonFromText(raw) {
+      const cleaned = String(raw || '').replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+      const start = cleaned.indexOf('{');
+      const end = cleaned.lastIndexOf('}');
+      if (start === -1 || end === -1 || end <= start) throw new Error('Respons AI bukan JSON valid.');
+      return JSON.parse(cleaned.slice(start, end + 1));
+    }
+
+    async function callGeminiGenerate() {
+      const apiKey = (db.settings.geminiApiKey || $('geminiApiKeyInput').value || '').trim();
+      if (!apiKey) {
+        $('aiStatusLog').textContent = 'Isi & simpan Gemini API Key dulu.';
+        return showToast('Isi Gemini API Key dari Google AI Studio terlebih dahulu.');
+      }
+      if (!aiImageData && !form.plainName.trim()) {
+        $('aiStatusLog').textContent = 'Pilih gambar preview atau isi Nama/Judul Biasa dulu.';
+        return showToast('Pilih gambar atau isi Nama/Judul Biasa dulu.');
+      }
+
+      db.settings.geminiApiKey = apiKey;
+      db.settings.aiStyle = $('aiStyleSelect').value === 'flat' ? 'flat' : 'line_art';
+      db.settings.aiCustomStyle = ($('aiCustomStyleInput').value || '').trim();
+      saveDB(false);
+
+      const btn = $('btnAiGenerateMeta');
+      const prevLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Generating...';
+      $('aiStatusLog').textContent = 'Menghubungi Gemini API...';
+
+      const parts = [{ text: buildAiPromptText() }];
+      if (aiImageData && aiImageData.base64) {
+        parts.push({ inline_data: { mime_type: aiImageData.mimeType, data: aiImageData.base64 } });
+      }
+
+      let lastErr = '';
+      let succeeded = false;
+
+      try {
+        for (const model of GEMINI_MODELS) {
+          $('aiStatusLog').textContent = `Mencoba model ${model}...`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts }],
+              generationConfig: {
+                temperature: 0.4,
+                responseMimeType: 'application/json'
+              }
+            })
+          });
+
+          const payload = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const msg = payload?.error?.message || `HTTP ${res.status}`;
+            lastErr = `${model}: ${msg}`;
+            if (/api key not valid|invalid api key|permission_denied/i.test(msg)) {
+              throw new Error(`API Key bermasalah: ${msg}`);
+            }
+            continue;
+          }
+
+          const rawText = (payload?.candidates?.[0]?.content?.parts || [])
+            .map(p => p.text || '')
+            .join('\n')
+            .trim();
+          const parsed = extractJsonFromText(rawText);
+
+          if (parsed.title) {
+            const cleanTitle = String(parsed.title).replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+            form.plainName = cleanTitle;
+            $('plainNameInput').value = cleanTitle;
+            getAgenciesForType(form.tipe).forEach(ag => {
+              form.titlesByAgency[ag.id] = cleanTitle.slice(0, ag.maxTitle);
+            });
+          }
+
+          const kws = Array.isArray(parsed.keywords)
+            ? parsed.keywords.map(k => String(k).toLowerCase().trim()).filter(Boolean)
+            : parseKeywords(parsed.keywords || '');
+          const uniq = [...new Set(kws)];
+          if (uniq.length) {
+            form.appliedKeywords = uniq;
+            form.kwRaw = uniq.join(', ');
+            $('kwRawInput').value = form.kwRaw;
+            form.kwApplied = true;
+          }
+
+          renderEditor();
+          $('aiStatusLog').textContent = `✓ Berhasil (${model}) • ${uniq.length} keyword.`;
+          showToast(`Metadata AI selesai via ${model}!`);
+          succeeded = true;
+          break;
+        }
+
+        if (!succeeded) {
+          throw new Error(lastErr || 'Semua model gagal merespons.');
+        }
+      } catch (err) {
+        const msg = err?.message || 'Terjadi kesalahan saat memanggil Gemini API.';
+        $('aiStatusLog').textContent = `Error: ${msg}`;
+        showToast(msg);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevLabel;
+      }
+    }
+
+    // ---- RENDER EDITOR ----
     function renderEditor() {
       $('editingBadge').classList.toggle('hidden', !form.editingId);
       $('assetTypeSelect').value = form.tipe;
+      $('extSelect').value = form.ext;
+      $('aiStyleSelect').value = db.settings.aiStyle === 'flat' ? 'flat' : 'line_art';
       const baseSlug = slugify([form.oldCode.trim(), form.plainName.trim()].filter(Boolean).join(' '));
       $('autoFilenameOutput').textContent = `${baseSlug}${form.ext}`;
 
@@ -1092,27 +1391,54 @@
         : '<span class="text-xs text-slate-400">Belum ada keyword aktif.</span>';
 
       const allowed = getAgenciesForType(form.tipe);
-      $('filteredAgencyHint').textContent = `Tipe ${form.tipe}: menampilkan ${allowed.length} agensi.`;
-      let ag = allowed.find(a => a.id === form.selectedAgencyId) || allowed[0];
-      if (!ag) return;
+      $('filteredAgencyHint').textContent = lang() === 'en'
+        ? `Type ${form.tipe}: showing ${allowed.length} agencies.`
+        : `Tipe ${form.tipe}: menampilkan ${allowed.length} agensi.`;
+
+      const ag = allowed.find(a => a.id === form.selectedAgencyId) || allowed[0];
+      if (!ag) {
+        $('agencyTabsContainer').innerHTML = '<span class="text-xs text-rose-600">Belum ada agensi untuk tipe ini. Tambahkan di Kelola Mikrostok.</span>';
+        $('uploadStatusListContainer').innerHTML = '';
+        return;
+      }
       form.selectedAgencyId = ag.id;
 
       $('agencyTabsContainer').innerHTML = allowed.map(a =>
-        `<button type="button" data-select-agency="${escapeHtml(a.id)}" class="rounded-xl px-3 py-1.5 text-xs font-bold ${a.id === ag.id ? 'bg-indigo-600 text-white' : 'border border-slate-200 bg-white text-slate-700'}">${escapeHtml(a.name)}</button>`
+        `<button type="button" data-select-agency="${escapeHtml(a.id)}" class="rounded-xl px-3 py-1.5 text-xs font-bold ${a.id === ag.id ? 'bg-indigo-600 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}">${escapeHtml(a.name)}</button>`
       ).join('');
 
       $('selectedAgencyTitle').textContent = ag.name;
       $('selectedAgencyTypeBadge').textContent = ag.tipe;
-      $('selectedAgencyLimits').textContent = `Batas judul: ${ag.maxTitle} • Batas keyword: ${ag.maxKw}`;
+      $('selectedAgencyLimits').textContent = lang() === 'en'
+        ? `Title limit: ${ag.maxTitle} chars • Keyword limit: ${ag.maxKw}`
+        : `Batas judul: ${ag.maxTitle} karakter • Batas keyword: ${ag.maxKw}`;
       const curTitle = form.titlesByAgency[ag.id] ?? '';
       $('agencyTitleLabel').textContent = ag.name;
-      $('agencyTitleInput').value = curTitle;
-      $('agencyTitleCount').textContent = curTitle.length;
-      $('agencyTitleMax').textContent = ag.maxTitle;
+      if (document.activeElement !== $('agencyTitleInput')) {
+        $('agencyTitleInput').value = curTitle;
+      }
+      $('agencyTitleCount').textContent = String(curTitle.length);
+      $('agencyTitleMax').textContent = String(ag.maxTitle);
+
+      const titleWarn = $('agencyTitleWarn');
+      if (curTitle.length > ag.maxTitle) {
+        titleWarn.textContent = `Judul melebihi batas ${ag.maxTitle} karakter (${curTitle.length - ag.maxTitle} berlebih).`;
+        titleWarn.classList.remove('hidden');
+      } else {
+        titleWarn.classList.add('hidden');
+      }
 
       $('agencyKwOutput').value = form.appliedKeywords.slice(0, ag.maxKw).join(ag.sep);
-      $('agencyKwUsed').textContent = Math.min(form.appliedKeywords.length, ag.maxKw);
-      $('agencyKwMax').textContent = ag.maxKw;
+      $('agencyKwUsed').textContent = String(Math.min(form.appliedKeywords.length, ag.maxKw));
+      $('agencyKwMax').textContent = String(ag.maxKw);
+
+      const kwWarn = $('agencyKwWarn');
+      if (form.appliedKeywords.length > ag.maxKw) {
+        kwWarn.textContent = `${form.appliedKeywords.length - ag.maxKw} keyword terakhir dipotong agar sesuai batas ${ag.name}.`;
+        kwWarn.classList.remove('hidden');
+      } else {
+        kwWarn.classList.add('hidden');
+      }
 
       $('uploadStatusListContainer').innerHTML = allowed.map(a => {
         const st = getStatusObj(form.statuses, a.id);
@@ -1122,7 +1448,7 @@
             <div class="sm:col-span-3 text-xs font-bold text-slate-900">${escapeHtml(a.name)}</div>
             <div class="sm:col-span-3">
               <select data-form-status="${escapeHtml(a.id)}" ${isLocked ? 'disabled' : ''} class="w-full rounded-lg border px-2 py-1.5 text-xs font-semibold ${meta.badge}">
-                <option value="BELUM" ${st.status === 'BELUM' ? 'selected' : ''}>Belum Upload</option>
+                <option value="BELUM" ${st.status === 'BELUM' ? 'selected' : ''}>${lang() === 'en' ? 'Not Uploaded' : 'Belum Upload'}</option>
                 <option value="UPLOADED" ${st.status === 'UPLOADED' ? 'selected' : ''}>Uploaded</option>
                 <option value="APPROVED" ${st.status === 'APPROVED' ? 'selected' : ''}>Approved ✓</option>
                 <option value="REJECTED" ${st.status === 'REJECTED' ? 'selected' : ''}>Rejected ✗</option>
@@ -1132,12 +1458,13 @@
               <input type="date" data-form-date="${escapeHtml(a.id)}" value="${escapeHtml(st.uploadDate)}" ${isLocked ? 'disabled' : ''} class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-1.5 text-xs" />
             </div>
             <div class="sm:col-span-3">
-              <input type="text" data-form-note="${escapeHtml(a.id)}" value="${escapeHtml(st.note)}" placeholder="Catatan..." class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-1.5 text-xs" />
+              <input type="text" data-form-note="${escapeHtml(a.id)}" value="${escapeHtml(st.note)}" placeholder="${lang() === 'en' ? 'Note...' : 'Catatan...'}" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2 py-1.5 text-xs" />
             </div>
           </div>`;
       }).join('');
     }
 
+    // ---- RENDER DAFTAR ASET ----
     function renderAssetsCards() {
       const q = ($('assetSearchInput').value || '').toLowerCase().trim();
       const tf = $('assetTypeFilter').value;
@@ -1153,7 +1480,7 @@
         return `${a.oldCode} ${a.tipe} ${a.plainName} ${a.filename} ${(a.keywords || []).join(' ')}`.toLowerCase().includes(q);
       });
 
-      $('assetsTotalLabel').textContent = filtered.length;
+      $('assetsTotalLabel').textContent = String(filtered.length);
       $('assetsCardsContainer').innerHTML = filtered.length ? filtered.map(a => {
         const baseNoExt = String(a.filename || '').replace(/\.[^.]+$/, '');
         const rows = getAgenciesForType(a.tipe).map(ag => {
@@ -1167,13 +1494,13 @@
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[11px] font-bold">${escapeHtml(ag.name)}:</span>
                 <select data-inline-asset="${escapeHtml(a.id)}" data-inline-agency="${escapeHtml(ag.id)}" data-inline-field="status" ${isLocked ? 'disabled' : ''} class="rounded border border-black/10 bg-white/80 px-1.5 py-0.5 text-[11px] font-bold text-slate-900">
-                  <option value="BELUM" ${st.status === 'BELUM' ? 'selected' : ''}>Belum</option>
+                  <option value="BELUM" ${st.status === 'BELUM' ? 'selected' : ''}>${lang() === 'en' ? 'Pending' : 'Belum'}</option>
                   <option value="UPLOADED" ${st.status === 'UPLOADED' ? 'selected' : ''}>Uploaded</option>
                   <option value="APPROVED" ${st.status === 'APPROVED' ? 'selected' : ''}>Approved ✓</option>
                   <option value="REJECTED" ${st.status === 'REJECTED' ? 'selected' : ''}>Rejected ✗</option>
                 </select>
                 <input type="date" data-inline-asset="${escapeHtml(a.id)}" data-inline-agency="${escapeHtml(ag.id)}" data-inline-field="uploadDate" value="${escapeHtml(st.uploadDate)}" ${isLocked ? 'disabled' : ''} class="rounded border border-black/10 bg-white/80 px-1.5 py-0.5 text-[11px] text-slate-900" />
-                <input type="text" data-inline-asset="${escapeHtml(a.id)}" data-inline-agency="${escapeHtml(ag.id)}" data-inline-field="note" value="${escapeHtml(st.note)}" placeholder="Catatan..." class="min-w-[110px] flex-1 rounded border border-black/10 bg-white/80 px-2 py-0.5 text-[11px] text-slate-900" />
+                <input type="text" data-inline-asset="${escapeHtml(a.id)}" data-inline-agency="${escapeHtml(ag.id)}" data-inline-field="note" value="${escapeHtml(st.note)}" placeholder="${lang() === 'en' ? 'Note...' : 'Catatan...'}" class="min-w-[110px] flex-1 rounded border border-black/10 bg-white/80 px-2 py-0.5 text-[11px] text-slate-900" />
               </div>
               ${st.status === 'REJECTED' ? `<div class="mt-1.5 flex flex-wrap gap-1">${rejectBtns}</div>` : ''}
             </div>`;
@@ -1190,19 +1517,20 @@
                 <h3 class="mt-1 text-sm font-bold text-slate-900">${escapeHtml(a.plainName || a.filename)}</h3>
                 <div class="mt-1 flex flex-wrap items-center gap-1.5">
                   <code class="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-indigo-700">${escapeHtml(a.filename)}</code>
-                  <button type="button" data-copy-text="${escapeHtml(baseNoExt)}" data-copy-label="Nama dasar" class="rounded border border-indigo-200 bg-white px-2 py-0.5 text-[10px] font-bold text-indigo-700">Copy Tanpa Ext</button>
+                  <button type="button" data-copy-text="${escapeHtml(baseNoExt)}" data-copy-label="Nama dasar" class="rounded border border-indigo-200 bg-white px-2 py-0.5 text-[10px] font-bold text-indigo-700 hover:bg-indigo-50">Copy Tanpa Ext</button>
                 </div>
               </div>
               <div class="flex gap-1.5">
-                <button type="button" data-edit-asset="${escapeHtml(a.id)}" class="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700">Edit</button>
-                <button type="button" data-del-asset="${escapeHtml(a.id)}" ${isLocked ? 'disabled' : ''} class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 disabled:opacity-40">Hapus</button>
+                <button type="button" data-edit-asset="${escapeHtml(a.id)}" class="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100">Edit</button>
+                <button type="button" data-del-asset="${escapeHtml(a.id)}" ${isLocked ? 'disabled' : ''} class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 disabled:opacity-40">${lang() === 'en' ? 'Delete' : 'Hapus'}</button>
               </div>
             </div>
             <div class="mt-3 space-y-2">${rows}</div>
           </article>`;
-      }).join('') : '<div class="rounded-xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-400">Tidak ada aset yang cocok.</div>';
+      }).join('') : `<div class="rounded-xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-400">${lang() === 'en' ? 'No matching assets.' : 'Tidak ada aset yang cocok.'}</div>`;
     }
 
+    // ---- RENDER RULES ----
     function renderRulesPanel() {
       $('riskyKwManageContainer').innerHTML = (db.settings.riskyKeywords || []).map((kw, i) =>
         `<span class="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800">
@@ -1217,11 +1545,12 @@
             <div class="font-bold text-slate-900">${escapeHtml(p.name)}</div>
             <div class="text-slate-600">${escapeHtml((p.tags || []).join(', '))}</div>
           </div>
-          <button type="button" data-del-preset="${i}" class="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 font-bold text-rose-700">Hapus</button>
+          <button type="button" data-del-preset="${i}" class="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
         </div>`
       ).join('');
     }
 
+    // ---- RENDER AGENCIES TABLE ----
     function renderAgenciesTable() {
       $('agenciesTableBody').innerHTML = db.agencies.map(a => `
         <tr>
@@ -1229,105 +1558,69 @@
           <td class="px-3 py-2.5"><span class="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-800">${escapeHtml(a.tipe)}</span></td>
           <td class="px-3 py-2.5">${a.maxTitle}</td>
           <td class="px-3 py-2.5">${a.maxKw}</td>
-          <td class="px-3 py-2.5 text-right">
-            <button type="button" data-edit-agency="${escapeHtml(a.id)}" class="rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700">Edit</button>
+          <td class="px-3 py-2.5 text-right space-x-1">
+            <button type="button" data-edit-agency="${escapeHtml(a.id)}" class="rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100">Edit</button>
+            <button type="button" data-del-agency="${escapeHtml(a.id)}" class="rounded-lg bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
           </td>
         </tr>`).join('');
     }
 
+    // ---- RENDER BACKUP & CSV TEMPLATES ----
     function renderBackupPanel() {
-      $('geminiApiKeyInput').value = db.settings.geminiApiKey || '';
-      $('geminiKeyStatus').textContent = db.settings.geminiApiKey ? 'Status: API Key tersimpan di browser ✓' : 'Status: Belum ada API Key (tombol Generate AI butuh key).';
       $('pinEnabledToggle').checked = Boolean(db.settings.pinEnabled);
-      $('pinStatusText').textContent = db.settings.pinEnabled && /^\d{4}$/.test(db.settings.pinCode || '') ? 'Status: PIN Aktif 🔒' : 'Status: Nonaktif';
+      $('pinStatusText').textContent = db.settings.pinEnabled && /^\d{4}$/.test(db.settings.pinCode || '')
+        ? 'Status: PIN Aktif 🔒'
+        : 'Status: Nonaktif';
       $('sheetsUrlInput').value = db.settings.sheetsUrl || '';
       $('autoBackupSheetsToggle').checked = Boolean(db.settings.autoBackupSheets);
       $('csvOnlyBelumToggle').checked = Boolean(db.settings.csvOnlyBelum);
       $('canvaArtistInput').value = db.settings.canvaArtist || '';
       $('canvaLocaleInput').value = db.settings.canvaLocale || 'en';
       $('shutterstockCatInput').value = db.settings.shutterstockCategories || '';
-      const sel = $('csvAgencyFilter');
-      sel.innerHTML = '<option value="all">Semua Agensi</option>' + db.agencies.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`).join('');
-      const tplSel = $('csvTemplateAgencySelect');
-      if (tplSel) {
-        tplSel.innerHTML = db.agencies.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`).join('');
+      $('freepikHeaderPreset').value = db.settings.freepikHeaderPreset || 'filename;title;keywords';
+
+      const prevExportAg = $('csvAgencyFilter').value;
+      const optionsHtml = db.agencies.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`).join('');
+      $('csvAgencyFilter').innerHTML = `<option value="all">${lang() === 'en' ? 'All Agencies' : 'Semua Agensi'}</option>` + optionsHtml;
+      if (prevExportAg && [...$('csvAgencyFilter').options].some(o => o.value === prevExportAg)) {
+        $('csvAgencyFilter').value = prevExportAg;
       }
+
+      const prevSampleAg = $('csvSampleAgencySelect').value;
+      $('csvSampleAgencySelect').innerHTML = optionsHtml;
+      if (prevSampleAg && [...$('csvSampleAgencySelect').options].some(o => o.value === prevSampleAg)) {
+        $('csvSampleAgencySelect').value = prevSampleAg;
+      }
+
       renderCsvTemplateList();
     }
 
-    // ---- HELPER TEMPLATE SAMPEL CSV ----
-    function parseCsvLine(line, delimiter) {
-      const result = [];
-      let current = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (inQuotes) {
-          if (ch === '"' && line[i + 1] === '"') {
-            current += '"';
-            i++;
-          } else if (ch === '"') {
-            inQuotes = false;
-          } else {
-            current += ch;
-          }
-        } else {
-          if (ch === '"') {
-            inQuotes = true;
-          } else if (ch === delimiter) {
-            result.push(current);
-            current = '';
-          } else {
-            current += ch;
-          }
-        }
-      }
-      result.push(current);
-      return result;
-    }
-
-    function mapCsvColumnValue(header, ctx) {
-      const h = String(header || '').toLowerCase().trim().replace(/[_-]+/g, ' ');
-      if (h === 'filename' || h === 'file name' || h === 'asset name' || h === 'file' || h === 'nama file') return ctx.filename;
-      if (h === 'title' || h === 'description' || h === 'asset title' || h === 'judul' || h === 'name') return ctx.title;
-      if (h === 'keywords' || h === 'keyword' || h === 'tags' || h === 'tag') return ctx.keywords;
-      if (h === 'artist' || h === 'author' || h === 'creator' || h === 'designer') return db.settings.canvaArtist || '';
-      if (h === 'locale' || h === 'language' || h === 'lang') return db.settings.canvaLocale || 'en';
-      if (h === 'categories' || h === 'category' || h === 'kategori') return db.settings.shutterstockCategories || '';
-      if (h === 'editorial') return 'No';
-      if (h === 'mature content' || h === 'mature') return 'No';
-      if (h === 'illustration') return ctx.tipe === 'IL' ? 'Yes' : 'No';
-      if (h === 'generative ai' || h === 'ai generated' || h === 'created with ai') return 'No';
-      return '';
-    }
-
     function renderCsvTemplateList() {
-      const wrap = $('csvTemplateList');
-      if (!wrap) return;
       const tpls = db.settings.csvTemplates || {};
       const keys = Object.keys(tpls);
       if (!keys.length) {
-        wrap.innerHTML = '<div class="text-[11px] text-slate-500">Belum ada template sampel CSV. Export akan memakai format standar (<code>Filename, Title, Keywords</code>).</div>';
+        $('csvTemplateList').innerHTML = '<div class="text-[11px] text-slate-500">Belum ada template sampel khusus yang di-upload (memakai preset otomatis bawaan per agensi).</div>';
         return;
       }
-      wrap.innerHTML = keys.map(agId => {
-        const t = tpls[agId];
-        const agName = db.agencies.find(g => g.id === agId)?.name || agId;
-        const colsPreview = (t.headers || []).join(', ');
+      $('csvTemplateList').innerHTML = keys.map(agId => {
+        const tpl = tpls[agId];
+        const ag = db.agencies.find(x => x.id === agId);
+        const agLabel = ag ? ag.name : agId;
         return `
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-indigo-200 bg-white px-3 py-2 text-[11px]">
-            <div class="min-w-0 flex-1">
-              <div class="font-bold text-slate-900">${escapeHtml(agName)} <span class="font-normal text-slate-500">• ${escapeHtml(t.sampleName || 'sample.csv')} (${t.headers.length} kolom, pemisah <code>${escapeHtml(t.delimiter || ',')}</code>)</span></div>
-              <div class="truncate text-slate-600">Kolom: ${escapeHtml(colsPreview)}</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-white px-3 py-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-900">${escapeHtml(agLabel)} <span class="font-normal text-slate-500">(${escapeHtml(tpl.sampleName || 'sample.csv')} • pemisah <code>${escapeHtml(tpl.delimiter || ',')}</code>)</span></div>
+              <div class="truncate font-mono text-[10px] text-indigo-700">${escapeHtml((tpl.headers || []).join(tpl.delimiter || ','))}</div>
             </div>
-            <button type="button" data-del-csv-tpl="${escapeHtml(agId)}" class="shrink-0 rounded-md border border-rose-200 bg-rose-50 px-2 py-1 font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
+            <button type="button" data-del-csv-tpl="${escapeHtml(agId)}" class="shrink-0 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-100">Hapus</button>
           </div>`;
       }).join('');
     }
 
+    // ---- GOOGLE SHEETS ----
     async function sendBackupToSheets(silent) {
       const url = (db.settings.sheetsUrl || '').trim();
-      if (!url) return !silent && showToast('Isi URL Web App dulu.');
+      if (!url) return !silent && showToast('Isi URL Web App Apps Script dulu.');
       const rows = [];
       db.assets.forEach(a => getAgenciesForType(a.tipe).forEach(ag => {
         const st = getStatusObj(a.statuses, ag.id);
@@ -1340,9 +1633,12 @@
       }));
       try {
         await fetch(url, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ rows }) });
-        $('sheetsSyncLog').textContent = `Terkirim ${rows.length} baris ke Sheets.`;
+        $('sheetsSyncLog').textContent = `Terkirim ${rows.length} baris ke Sheets (${new Date().toLocaleTimeString('id-ID', { hour12: false })}).`;
+        $('sheetsBackupStatus').classList.remove('hidden');
+        $('sheetsBackupStatus').textContent = `Sheets: OK (${rows.length})`;
         if (!silent) showToast('Backup Sheets terkirim!');
       } catch {
+        $('sheetsSyncLog').textContent = 'Gagal mengirim ke Sheets. Cek koneksi / URL.';
         if (!silent) showToast('Gagal kirim ke Sheets.');
       }
     }
@@ -1388,8 +1684,9 @@
           const ag = db.agencies.find(a => a.name.toLowerCase() === String(r.agensi || '').trim().toLowerCase());
           if (ag) {
             if (r.judul) item.titlesByAgency[ag.id] = String(r.judul).trim();
+            const stCode = String(r.status || 'BELUM').toUpperCase();
             item.statuses[ag.id] = {
-              status: STATUS_META[String(r.status || 'BELUM').toUpperCase()] ? String(r.status).toUpperCase() : 'BELUM',
+              status: STATUS_META[stCode] ? stCode : 'BELUM',
               uploadDate: String(r.tanggalUpload || '').trim(),
               note: String(r.catatan || '').trim()
             };
@@ -1429,212 +1726,162 @@
       }
     }
 
+    // ---- CSV PARSER & EXPORTER ----
+    function parseCsvHeaderLine(text) {
+      const clean = String(text || '').replace(/^\uFEFF/, '');
+      const firstLine = (clean.split(/\r?\n/).find(l => l.trim().length > 0) || '').trim();
+      if (!firstLine) return { headers: [], delimiter: ',' };
+      const semiCount = (firstLine.match(/;/g) || []).length;
+      const commaCount = (firstLine.match(/,/g) || []).length;
+      const delimiter = semiCount >= commaCount && semiCount > 0 ? ';' : ',';
+      const headers = firstLine.split(delimiter).map(h => h.trim().replace(/^"+|"+$/g, '').replace(/\uFEFF/g, '')).filter(Boolean);
+      return { headers, delimiter };
+    }
+
+    function mapCsvColumnValue(header, ctx) {
+      const key = String(header || '').toLowerCase().replace(/^\uFEFF/, '').replace(/[_\-]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (['filename', 'file name', 'file', 'nama file', 'namafile'].includes(key)) return ctx.filename;
+      if (['title', 'description', 'judul', 'caption'].includes(key)) return ctx.title;
+      if (['keywords', 'keyword', 'tags', 'tag'].includes(key)) return ctx.keywords;
+      if (['artist', 'creator', 'author'].includes(key)) return db.settings.canvaArtist || '';
+      if (['locale', 'language', 'lang'].includes(key)) return db.settings.canvaLocale || 'en';
+      if (['categories', 'category', 'kategori'].includes(key)) return db.settings.shutterstockCategories || (ctx.tipe === 'EL' ? 'Illustrations' : 'Objects');
+      if (['illustration', 'vector'].includes(key)) return 'Yes';
+      if (['mature content', 'mature', 'adult', 'nsfw'].includes(key)) return 'No';
+      if (['editorial'].includes(key)) return 'No';
+      if (['is ai', 'ai', 'ai generated'].includes(key)) return 'false';
+      return '';
+    }
+
+    function csvEscapeCell(val, delimiter) {
+      const s = String(val ?? '').replace(/\r?\n/g, ' ');
+      const needsQuote = s.includes('"') || s.includes(delimiter) || s.includes(',');
+      return needsQuote ? `"${s.replace(/"/g, '""')}"` : `"${s}"`;
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
     function exportCsv(filterId) {
       const onlyBelum = Boolean(db.settings.csvOnlyBelum);
       const tpls = db.settings.csvTemplates || {};
       const activeTpl = (filterId !== 'all' && tpls[filterId] && Array.isArray(tpls[filterId].headers) && tpls[filterId].headers.length)
         ? tpls[filterId]
         : null;
-      const delimiter = activeTpl ? (activeTpl.delimiter || ',') : ',';
-      const headers = activeTpl ? activeTpl.headers : ['Filename', 'Title', 'Keywords'];
+
+      const isFreepik = filterId === 'freepik';
+      const isShutterstock = filterId === 'shutterstock';
+      const isCanva = filterId === 'canva';
+
+      let delimiter = ',';
+      let headers = ['Filename', 'Title', 'Keywords'];
+      let quoteHeaders = true;
+
+      if (activeTpl) {
+        delimiter = activeTpl.delimiter || (isFreepik ? ';' : ',');
+        headers = activeTpl.headers;
+        quoteHeaders = !isFreepik;
+      } else if (isFreepik) {
+        delimiter = ';';
+        headers = (db.settings.freepikHeaderPreset || 'filename;title;keywords').split(';');
+        quoteHeaders = false; // Penting agar validator Freepik/Magnific langsung membaca header filename
+      } else if (isShutterstock) {
+        delimiter = ',';
+        headers = ['Filename', 'Description', 'Keywords', 'Categories', 'Illustration', 'Mature Content', 'Editorial'];
+      } else if (isCanva) {
+        delimiter = ',';
+        headers = (db.settings.canvaArtist || '').trim()
+          ? ['Filename', 'Title', 'Keywords', 'Artist', 'Locale']
+          : ['Filename', 'Title', 'Keywords'];
+      }
+
       const rows = [];
       lastExportedTargets = [];
 
-      db.assets.forEach(a => getAgenciesForType(a.tipe).filter(ag => filterId === 'all' || ag.id === filterId).forEach(ag => {
-        const st = getStatusObj(a.statuses, ag.id);
-        if (onlyBelum && st.status !== 'BELUM') return;
-        lastExportedTargets.push({ assetId: a.id, agencyId: ag.id });
-        const ctx = {
-          filename: a.filename,
-          title: (a.titlesByAgency && a.titlesByAgency[ag.id]) || a.plainName || '',
-          keywords: (a.keywords || []).slice(0, ag.maxKw).join(ag.sep),
-          tipe: a.tipe || 'IL'
-        };
-        rows.push(activeTpl ? headers.map(h => mapCsvColumnValue(h, ctx)) : [ctx.filename, ctx.title, ctx.keywords]);
-      }));
+      db.assets.forEach(a => {
+        getAgenciesForType(a.tipe)
+          .filter(ag => filterId === 'all' || ag.id === filterId)
+          .forEach(ag => {
+            const st = getStatusObj(a.statuses, ag.id);
+            if (onlyBelum && st.status !== 'BELUM') return;
+            lastExportedTargets.push({ assetId: a.id, agencyId: ag.id });
+
+            let rawTitle = (a.titlesByAgency && a.titlesByAgency[ag.id]) || a.plainName || '';
+            if (isFreepik || ag.id === 'freepik') rawTitle = rawTitle.slice(0, 100);
+            if (ag.id === 'adobe') rawTitle = rawTitle.replace(/,/g, ' ');
+
+            const ctx = {
+              filename: a.filename,
+              title: rawTitle.replace(/\s+/g, ' ').trim(),
+              keywords: (a.keywords || []).slice(0, ag.maxKw).join(ag.sep === '\n' ? ', ' : ag.sep),
+              tipe: a.tipe || 'IL'
+            };
+
+            rows.push(headers.map(h => mapCsvColumnValue(h, ctx)));
+          });
+      });
 
       if (!rows.length) return showToast('Tidak ada data untuk di-export.');
-      const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const csv = [headers.map(csvCell).join(delimiter), ...rows.map(r => r.map(csvCell).join(delimiter))].join('\r\n');
+
+      const headerLine = quoteHeaders
+        ? headers.map(h => csvEscapeCell(h, delimiter)).join(delimiter)
+        : headers.join(delimiter);
+
+      const dataLines = rows.map(r => r.map(v => csvEscapeCell(v, delimiter)).join(delimiter));
+      const csv = [headerLine, ...dataLines].join('\r\n'); // Tanpa UTF-8 BOM
+
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `mikrostok-${filterId}-${todayISO()}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      downloadBlob(blob, `mikrostok-${filterId}-${todayISO()}.csv`);
       $('btnBulkMarkUploaded').classList.remove('hidden');
-      showToast(activeTpl ? `CSV diunduh (${rows.length} baris • template ${activeTpl.sampleName}).` : `CSV diunduh (${rows.length} baris • format standar).`);
+
+      showToast(activeTpl
+        ? `CSV diunduh (${rows.length} baris • template ${activeTpl.sampleName}).`
+        : isFreepik
+          ? `CSV Freepik/Magnific diunduh (${rows.length} baris • ${headers.join(';')}).`
+          : `CSV diunduh (${rows.length} baris).`);
     }
 
-    // ---- AI GENERATOR (GEMINI + VISION GAMBAR + STYLE PRESET) ----
-    let aiImageData = null; // { mimeType, base64, name }
-
-    const AI_STYLE_INSTRUCTIONS = {
-      lineart: 'This is a finished clean LINE ART / MONOLINE vector illustration. Emphasize keywords like line art, monoline, outline, stroke, minimalist, clean vector, linear. Do NOT include words like modular kit, builder, or customizable.',
-      flat: 'This is a finished FLAT VECTOR illustration (NOT a modular kit or builder pack). Emphasize keywords like flat design, flat illustration, modern, geometric, clean shapes, colorful, vector illustration. Do NOT include words like modular kit, builder, or mix and match.'
-    };
-
-    function getAiStyleInstruction() {
-      const styleKey = db.settings.aiStyle === 'flat' ? 'flat' : 'lineart';
-      const base = AI_STYLE_INSTRUCTIONS[styleKey];
-      const custom = (db.settings.aiCustomPrompt || '').trim();
-      return custom ? `${base} Additional style instructions: ${custom}` : base;
+    // ---- MODAL AGENSI HELPERS ----
+    function openAgencyModal(agencyObj) {
+      $('editAgencyId').value = agencyObj ? agencyObj.id : '';
+      $('agencyModalTitle').textContent = agencyObj ? 'Edit Mikrostok' : '+ Tambah Mikrostok';
+      $('newAgencyName').value = agencyObj ? agencyObj.name : '';
+      $('newAgencyType').value = agencyObj ? agencyObj.tipe : 'IL';
+      $('newAgencyMaxTitle').value = agencyObj ? agencyObj.maxTitle : 200;
+      $('newAgencyMaxKw').value = agencyObj ? agencyObj.maxKw : 50;
+      $('newAgencySep').value = agencyObj ? agencyObj.sep : ', ';
+      $('agencyModal').classList.remove('hidden');
+      $('agencyModal').classList.add('flex');
+      setTimeout(() => $('newAgencyName').focus(), 40);
     }
 
-    $('aiStyleSelect').value = db.settings.aiStyle === 'flat' ? 'flat' : 'lineart';
-    $('aiCustomPromptInput').value = db.settings.aiCustomPrompt || '';
-
-    $('aiStyleSelect').addEventListener('change', e => {
-      db.settings.aiStyle = e.target.value;
-      saveDB(false);
-    });
-
-    $('aiCustomPromptInput').addEventListener('input', e => {
-      db.settings.aiCustomPrompt = e.target.value;
-      saveDB(false);
-    });
-
-    $('aiImageInput').addEventListener('change', e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const result = String(reader.result || '');
-        const commaIdx = result.indexOf(',');
-        if (commaIdx === -1) return showToast('Gagal membaca gambar.');
-        aiImageData = {
-          mimeType: file.type || 'image/jpeg',
-          base64: result.slice(commaIdx + 1),
-          name: file.name
-        };
-        $('aiImagePreview').src = result;
-        $('aiImageName').textContent = file.name;
-        $('aiImagePreviewWrap').classList.remove('hidden');
-        $('aiImagePreviewWrap').classList.add('flex');
-        showToast('Gambar siap dianalisis AI!');
-      };
-      reader.readAsDataURL(file);
-    });
-
-    $('btnRemoveAiImage').addEventListener('click', () => {
-      aiImageData = null;
-      $('aiImageInput').value = '';
-      $('aiImagePreviewWrap').classList.add('hidden');
-      $('aiImagePreviewWrap').classList.remove('flex');
-    });
-
-    $('btnCopyAiPrompt').addEventListener('click', () => {
-      const desc = form.plainName.trim() || 'vector illustration';
-      const styleNote = getAiStyleInstruction();
-      const prompt = `Buatkan metadata microstock bahasa Inggris untuk aset ${form.tipe === 'EL' ? 'Canva Element (SVG)' : 'Ilustrasi Vektor (EPS)'} bertema: "${desc}". Gaya: ${styleNote} Berikan 1 judul SEO-friendly (maks 10 kata, tanpa tanda baca) dan 35 keyword relevan dipisahkan koma (tanpa merek/trademark).`;
-      copyText(prompt, 'Prompt AI');
-    });
-
-    $('btnAiGenerateMeta').addEventListener('click', async () => {
-      const apiKey = (db.settings.geminiApiKey || '').trim();
-      if (!apiKey) {
-        activeMainTab = 'backup';
-        renderMainTabs();
-        renderBackupPanel();
-        return showToast('Isi Gemini API Key dulu di tab Backup & Export.');
-      }
-      const desc = form.plainName.trim();
-      if (!desc && !aiImageData) return showToast('Isi Nama/Judul Biasa di Langkah 1 atau pilih gambar dulu.');
-
-      const btn = $('btnAiGenerateMeta');
-      const prevText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = '⏳ Berpikir...';
-
-      try {
-        const assetLabel = form.tipe === 'EL' ? 'Canva Element SVG' : 'vector illustration EPS';
-        const styleNote = getAiStyleInstruction();
-        const promptText = aiImageData
-          ? `You are a microstock SEO expert. Analyze this image (${assetLabel})${desc ? ` with hint "${desc}"` : ''}. Style context: ${styleNote} Respond ONLY with valid JSON (no markdown fences) in this exact format: {"title":"SEO friendly English title max 12 words","keywords":["kw1","kw2","...35 lowercase relevant single or two-word keywords, no trademarks or brands"]}`
-          : `You are a microstock SEO expert. For this ${assetLabel} concept: "${desc}". Style context: ${styleNote} Respond ONLY with valid JSON (no markdown fences) in this exact format: {"title":"SEO friendly English title max 12 words","keywords":["kw1","kw2","...35 lowercase relevant single or two-word keywords, no trademarks or brands"]}`;
-
-        const parts = [{ text: promptText }];
-        if (aiImageData) {
-          parts.push({ inlineData: { mimeType: aiImageData.mimeType, data: aiImageData.base64 } });
-        }
-
-        // Gunakan gemini-helium (model andalan Google AI Plus) dengan thinking minimal,
-        // lalu otomatis fallback ke gemini-3.5-flash-lite jika kuota/region tidak tersedia.
-        const candidateModels = ['gemini-helium', 'gemini-3.5-flash-lite'];
-        let data = null;
-        let usedModel = '';
-        let lastErr = null;
-
-        for (const model of candidateModels) {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts }],
-              generationConfig: {
-                thinkingConfig: { thinkingLevel: 'MINIMAL' }
-              }
-            })
-          });
-          const json = await res.json().catch(() => ({}));
-
-          if (res.ok) {
-            data = json;
-            usedModel = model;
-            break;
-          }
-
-          const errMsg = json?.error?.message || `HTTP ${res.status}: Gagal memanggil Gemini API.`;
-          lastErr = new Error(errMsg);
-
-          // Jika API Key salah atau tidak berizin, hentikan langsung tanpa coba model cadangan
-          const errStatus = json?.error?.status || '';
-          const isAuthErr = res.status === 401 || res.status === 403 || /api key/i.test(errMsg) || errStatus === 'UNAUTHENTICATED';
-          if (isAuthErr) throw lastErr;
-        }
-
-        if (!data) throw (lastErr || new Error('Semua model Gemini gagal merespons.'));
-
-        // Ambil teks respons non-thinking pertama agar aman pada Gemini Helium & 3.x
-        const resParts = data?.candidates?.[0]?.content?.parts || [];
-        const rawText = (resParts.find(p => !p.thought && p.text)?.text || '')
-          .replace(/`{3}json|`{3}/gi, '')
-          .trim();
-
-        // Ekstrak objek JSON dengan aman walau ada teks tambahan di luar kurung kurawal
-        const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) throw new Error(`Respons dari ${usedModel} kosong atau bukan JSON valid.`);
-        const parsed = JSON.parse(jsonMatch[0]);
-
-        if (parsed.title) {
-          form.plainName = parsed.title.trim();
-          $('plainNameInput').value = form.plainName;
-          getAgenciesForType(form.tipe).forEach(ag => {
-            form.titlesByAgency[ag.id] = parsed.title.trim().slice(0, ag.maxTitle);
-          });
-        }
-        if (Array.isArray(parsed.keywords) && parsed.keywords.length) {
-          const cleanKws = [...new Set(parsed.keywords.map(k => String(k).toLowerCase().trim()).filter(Boolean))];
-          form.appliedKeywords = cleanKws;
-          form.kwRaw = cleanKws.join(', ');
-          $('kwRawInput').value = form.kwRaw;
-          form.kwApplied = true;
-        }
-        renderEditor();
-        showToast(aiImageData ? `✨ Metadata dibuat dari gambar! (${usedModel})` : `✨ Judul & keyword berhasil dibuat! (${usedModel})`);
-      } catch (err) {
-        showToast(`Error AI: ${err.message || 'Gagal memanggil Gemini API.'}`);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = prevText;
-      }
-    });
+    function closeAgencyModal() {
+      $('agencyModal').classList.add('hidden');
+      $('agencyModal').classList.remove('flex');
+    }
 
     // ---- EVENT LISTENERS ----
+    // Lock Screen Awal
+    $('appLockForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if ($('appLockInput').value === db.settings.pinCode) {
+        $('appLockScreen').classList.add('hidden');
+        $('appLockScreen').classList.remove('flex');
+        showToast('Dashboard dibuka.');
+      } else {
+        $('appLockError').classList.remove('hidden');
+      }
+    });
+
+    // Main Tabs
     document.querySelectorAll('.main-tab-btn').forEach(btn => btn.addEventListener('click', () => {
       activeMainTab = btn.dataset.mainTab;
       renderMainTabs();
@@ -1644,34 +1891,75 @@
       if (activeMainTab === 'backup') renderBackupPanel();
     }));
 
+    // Language & Theme
+    $('btnToggleLang').addEventListener('click', () => {
+      db.settings.lang = lang() === 'en' ? 'id' : 'en';
+      saveDB(false);
+      applyLanguage();
+      renderEditor();
+      if (activeMainTab === 'assets') renderAssetsCards();
+      if (activeMainTab === 'backup') renderBackupPanel();
+      showToast(db.settings.lang === 'en' ? 'Language switched to English.' : 'Bahasa diubah ke Indonesia.');
+    });
+
     $('btnToggleTheme').addEventListener('click', () => {
       const order = ['auto', 'dark', 'light'];
       db.settings.theme = order[(order.indexOf(db.settings.theme || 'auto') + 1) % 3];
-      saveDB(false); applyTheme();
+      saveDB(false);
+      applyTheme();
     });
 
+    // Edit Mode Lock Toggle
     document.querySelectorAll('[data-toggle-lock]').forEach(btn => btn.addEventListener('click', () => {
-      if (!isLocked) { isLocked = true; renderLockButtons(); renderEditor(); renderAssetsCards(); return; }
+      if (!isLocked) {
+        isLocked = true;
+        renderLockButtons();
+        renderEditor();
+        if (activeMainTab === 'assets') renderAssetsCards();
+        showToast('Mode Kunci Aktif (Aman).');
+        return;
+      }
       if (db.settings.pinEnabled && /^\d{4}$/.test(db.settings.pinCode || '')) {
-        $('pinVerifyInput').value = ''; $('pinVerifyError').classList.add('hidden');
-        $('pinModal').classList.remove('hidden'); $('pinModal').classList.add('flex');
-      } else { isLocked = false; renderLockButtons(); renderEditor(); renderAssetsCards(); }
+        $('pinVerifyInput').value = '';
+        $('pinVerifyError').classList.add('hidden');
+        $('pinModal').classList.remove('hidden');
+        $('pinModal').classList.add('flex');
+        setTimeout(() => $('pinVerifyInput').focus(), 40);
+      } else {
+        isLocked = false;
+        renderLockButtons();
+        renderEditor();
+        if (activeMainTab === 'assets') renderAssetsCards();
+        showToast('Mode Edit aktif.');
+      }
     }));
 
-    $('btnClosePinModal').addEventListener('click', () => $('pinModal').classList.add('hidden'));
-    $('btnCancelPinModal').addEventListener('click', () => $('pinModal').classList.add('hidden'));
+    $('btnClosePinModal').addEventListener('click', () => { $('pinModal').classList.add('hidden'); $('pinModal').classList.remove('flex'); });
+    $('btnCancelPinModal').addEventListener('click', () => { $('pinModal').classList.add('hidden'); $('pinModal').classList.remove('flex'); });
     $('pinVerifyForm').addEventListener('submit', e => {
       e.preventDefault();
       if ($('pinVerifyInput').value === db.settings.pinCode) {
-        $('pinModal').classList.add('hidden'); isLocked = false;
-        renderLockButtons(); renderEditor(); renderAssetsCards(); showToast('Mode Edit aktif.');
-      } else { $('pinVerifyError').classList.remove('hidden'); }
+        $('pinModal').classList.add('hidden');
+        $('pinModal').classList.remove('flex');
+        isLocked = false;
+        renderLockButtons();
+        renderEditor();
+        if (activeMainTab === 'assets') renderAssetsCards();
+        showToast('Mode Edit aktif.');
+      } else {
+        $('pinVerifyError').classList.remove('hidden');
+      }
     });
 
+    // Step 1
     $('assetTypeSelect').addEventListener('change', e => {
-      form.tipe = e.target.value; form.ext = form.tipe === 'EL' ? '.svg' : '.eps';
+      form.tipe = e.target.value;
+      form.ext = form.tipe === 'EL' ? '.svg' : '.eps';
       $('extSelect').value = form.ext;
-      if (!form.editingId) { form.oldCode = getNextCode(form.tipe); $('oldCodeInput').value = form.oldCode; }
+      if (!form.editingId) {
+        form.oldCode = getNextCode(form.tipe);
+        $('oldCodeInput').value = form.oldCode;
+      }
       renderEditor();
     });
     $('oldCodeInput').addEventListener('input', e => { form.oldCode = e.target.value; renderEditor(); });
@@ -1680,13 +1968,84 @@
     $('btnCopyFilename').addEventListener('click', () => copyText($('autoFilenameOutput').textContent, 'Nama file'));
     $('btnCopyBaseName').addEventListener('click', () => copyText($('autoFilenameOutput').textContent.replace(/\.[^.]+$/, ''), 'Nama tanpa ekstensi'));
 
+    // AI Generator
+    $('aiImageInput').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        $('aiStatusLog').textContent = 'Memproses gambar...';
+        const info = await resizeImageToBase64(file, 1024);
+        aiImageData = info;
+        $('aiImagePreview').src = info.dataUrl;
+        $('aiImageName').textContent = info.name;
+        $('aiImageMeta').textContent = `${info.sizeKB} KB • siap dianalisis AI`;
+        $('aiImagePreviewWrap').classList.remove('hidden');
+        $('aiImagePreviewWrap').classList.add('flex');
+        $('aiStatusLog').textContent = 'Gambar siap. Klik Generate AI.';
+      } catch (err) {
+        showToast(err.message || 'Gagal membaca gambar.');
+        $('aiStatusLog').textContent = '';
+      }
+    });
+
+    $('btnRemoveAiImage').addEventListener('click', () => {
+      aiImageData = null;
+      $('aiImageInput').value = '';
+      $('aiImagePreview').src = '';
+      $('aiImagePreviewWrap').classList.add('hidden');
+      $('aiImagePreviewWrap').classList.remove('flex');
+      $('aiStatusLog').textContent = '';
+    });
+
+    $('aiStyleSelect').addEventListener('change', e => {
+      db.settings.aiStyle = e.target.value === 'flat' ? 'flat' : 'line_art';
+      saveDB(false);
+    });
+
+    $('aiCustomStyleInput').addEventListener('input', e => {
+      db.settings.aiCustomStyle = e.target.value;
+      saveDB(false);
+    });
+
+    $('btnSaveAiStyle').addEventListener('click', () => {
+      db.settings.aiStyle = $('aiStyleSelect').value === 'flat' ? 'flat' : 'line_art';
+      db.settings.aiCustomStyle = ($('aiCustomStyleInput').value || '').trim();
+      saveDB(false);
+      showToast('Style & instruksi AI disimpan!');
+    });
+
+    $('btnSaveGeminiKey').addEventListener('click', () => {
+      const key = ($('geminiApiKeyInput').value || '').trim();
+      db.settings.geminiApiKey = key;
+      saveDB(false);
+      showToast(key ? 'Gemini API Key disimpan!' : 'Gemini API Key dikosongkan.');
+    });
+
+    $('btnAiGenerateMeta').addEventListener('click', callGeminiGenerate);
+    $('btnCopyAiPrompt').addEventListener('click', () => copyText(buildAiPromptText(), 'Prompt AI'));
+
+    // Step 2 Keywords
     $('kwRawInput').addEventListener('input', e => { form.kwRaw = e.target.value; form.kwApplied = false; renderEditor(); });
-    $('btnApplyKw').addEventListener('click', () => { form.appliedKeywords = parseKeywords(form.kwRaw); form.kwApplied = true; renderEditor(); showToast('Keyword diterapkan.'); });
+    $('btnApplyKw').addEventListener('click', () => {
+      form.appliedKeywords = parseKeywords(form.kwRaw);
+      form.kwApplied = true;
+      renderEditor();
+      showToast('Keyword diterapkan.');
+    });
     $('btnApplyKwDedupe').addEventListener('click', () => {
       const uniq = [...new Set(parseKeywords(form.kwRaw).map(k => k.toLowerCase()))];
-      form.appliedKeywords = uniq; form.kwRaw = uniq.join(', '); $('kwRawInput').value = form.kwRaw; form.kwApplied = true; renderEditor();
+      form.appliedKeywords = uniq;
+      form.kwRaw = uniq.join(', ');
+      $('kwRawInput').value = form.kwRaw;
+      form.kwApplied = true;
+      renderEditor();
+      showToast(`${uniq.length} keyword unik diterapkan.`);
     });
-    $('btnClearKwChips').addEventListener('click', () => { form.appliedKeywords = []; renderEditor(); });
+    $('btnClearKwChips').addEventListener('click', () => {
+      form.appliedKeywords = [];
+      form.kwApplied = true;
+      renderEditor();
+    });
     $('btnRemoveRiskyKw').addEventListener('click', () => {
       const bad = new Set(findRiskyKeywords(parseKeywords(form.kwRaw).concat(form.appliedKeywords)).map(x => x.toLowerCase()));
       form.appliedKeywords = form.appliedKeywords.filter(k => !bad.has(k.toLowerCase()));
@@ -1701,115 +2060,179 @@
       if (!btn) return;
       const p = (db.settings.keywordPresets || []).find(x => x.id === btn.dataset.usePreset);
       if (!p) return;
-      const merged = [...new Set([...form.appliedKeywords, ...p.tags])];
-      form.appliedKeywords = merged; form.kwRaw = merged.join(', '); $('kwRawInput').value = form.kwRaw; form.kwApplied = true;
-      renderEditor(); showToast(`Preset "${p.name}" ditambahkan.`);
+      const merged = [...new Set([...form.appliedKeywords, ...(p.tags || [])])];
+      form.appliedKeywords = merged;
+      form.kwRaw = merged.join(', ');
+      $('kwRawInput').value = form.kwRaw;
+      form.kwApplied = true;
+      renderEditor();
+      showToast(`Preset "${p.name}" ditambahkan.`);
     });
 
     $('kwChipsContainer').addEventListener('click', e => {
       const btn = e.target.closest('[data-rm-kw]');
       if (!btn) return;
       form.appliedKeywords.splice(Number(btn.dataset.rmKw), 1);
-      form.kwRaw = form.appliedKeywords.join(', '); $('kwRawInput').value = form.kwRaw; renderEditor();
+      form.kwRaw = form.appliedKeywords.join(', ');
+      $('kwRawInput').value = form.kwRaw;
+      renderEditor();
     });
 
+    // Step 3 Agencies & Status Tracker (Editor)
     $('agencyTabsContainer').addEventListener('click', e => {
       const btn = e.target.closest('[data-select-agency]');
-      if (btn) { form.selectedAgencyId = btn.dataset.selectAgency; renderEditor(); }
+      if (btn) {
+        form.selectedAgencyId = btn.dataset.selectAgency;
+        renderEditor();
+      }
     });
-    $('agencyTitleInput').addEventListener('input', e => { form.titlesByAgency[form.selectedAgencyId] = e.target.value; renderEditor(); });
-    $('btnUsePlainNameTitle').addEventListener('click', () => { form.titlesByAgency[form.selectedAgencyId] = form.plainName; renderEditor(); });
+    $('agencyTitleInput').addEventListener('input', e => {
+      form.titlesByAgency[form.selectedAgencyId] = e.target.value;
+      renderEditor();
+    });
+    $('btnUsePlainNameTitle').addEventListener('click', () => {
+      form.titlesByAgency[form.selectedAgencyId] = form.plainName;
+      $('agencyTitleInput').value = form.plainName;
+      renderEditor();
+    });
     $('btnCopyTitle').addEventListener('click', () => copyText($('agencyTitleInput').value, 'Title'));
     $('btnCopyKw').addEventListener('click', () => copyText($('agencyKwOutput').value, 'Keywords'));
 
-    // Listener perubahan status, tanggal, dan catatan di Langkah 3 (Editor)
     $('uploadStatusListContainer').addEventListener('change', e => {
-      const stEl = e.target.closest('[data-form-status]');
-      if (stEl) {
-        if (isLocked) { renderEditor(); return showToast('Buka kunci dulu untuk mengubah status.'); }
-        const agId = stEl.dataset.formStatus;
-        const st = getStatusObj(form.statuses, agId);
-        st.status = STATUS_META[stEl.value] ? stEl.value : 'BELUM';
-        if ((st.status === 'UPLOADED' || st.status === 'APPROVED') && !st.uploadDate) {
-          st.uploadDate = todayISO();
+      const stSel = e.target.closest('[data-form-status]');
+      if (stSel) {
+        if (isLocked) { renderEditor(); return showToast('Buka Mode Edit dulu.'); }
+        const agId = stSel.dataset.formStatus;
+        const prev = getStatusObj(form.statuses, agId);
+        prev.status = stSel.value;
+        if ((stSel.value === 'UPLOADED' || stSel.value === 'APPROVED') && !prev.uploadDate) {
+          prev.uploadDate = todayISO();
         }
-        if (st.status === 'BELUM') st.uploadDate = '';
-        form.statuses[agId] = st;
+        form.statuses[agId] = prev;
         renderEditor();
         return;
       }
-      const dtEl = e.target.closest('[data-form-date]');
-      if (dtEl) {
-        if (isLocked) { renderEditor(); return showToast('Buka kunci dulu untuk mengubah tanggal.'); }
-        const agId = dtEl.dataset.formDate;
-        const st = getStatusObj(form.statuses, agId);
-        st.uploadDate = dtEl.value;
-        form.statuses[agId] = st;
+      const dateInp = e.target.closest('[data-form-date]');
+      if (dateInp) {
+        if (isLocked) { renderEditor(); return showToast('Buka Mode Edit dulu.'); }
+        const agId = dateInp.dataset.formDate;
+        const prev = getStatusObj(form.statuses, agId);
+        prev.uploadDate = dateInp.value;
+        form.statuses[agId] = prev;
       }
     });
-
     $('uploadStatusListContainer').addEventListener('input', e => {
-      const ntEl = e.target.closest('[data-form-note]');
-      if (!ntEl) return;
-      const agId = ntEl.dataset.formNote;
-      const st = getStatusObj(form.statuses, agId);
-      st.note = ntEl.value;
-      form.statuses[agId] = st;
+      const noteInp = e.target.closest('[data-form-note]');
+      if (!noteInp) return;
+      const agId = noteInp.dataset.formNote;
+      const prev = getStatusObj(form.statuses, agId);
+      prev.note = noteInp.value;
+      form.statuses[agId] = prev;
     });
 
     $('btnSaveAsset').addEventListener('click', () => {
       const src = [form.oldCode.trim(), form.plainName.trim()].filter(Boolean).join(' ');
       if (!src) return showToast('Isi nama atau kode dulu.');
+      if (!form.kwApplied) {
+        form.appliedKeywords = parseKeywords(form.kwRaw);
+        form.kwApplied = true;
+      }
       const item = {
         id: form.editingId || 'asset-' + Date.now().toString(36),
-        oldCode: form.oldCode.trim(), tipe: form.tipe, plainName: form.plainName.trim(),
-        ext: form.ext, filename: `${slugify(src)}${form.ext}`,
-        keywords: [...form.appliedKeywords], titlesByAgency: { ...form.titlesByAgency },
-        statuses: JSON.parse(JSON.stringify(form.statuses)), updatedAt: new Date().toLocaleString('id-ID')
+        oldCode: form.oldCode.trim(),
+        tipe: form.tipe,
+        plainName: form.plainName.trim(),
+        ext: form.ext,
+        filename: `${slugify(src)}${form.ext}`,
+        keywords: [...form.appliedKeywords],
+        titlesByAgency: { ...form.titlesByAgency },
+        statuses: JSON.parse(JSON.stringify(form.statuses)),
+        updatedAt: new Date().toLocaleString('id-ID')
       };
       const idx = db.assets.findIndex(a => a.id === item.id);
-      if (idx >= 0) db.assets[idx] = item; else db.assets.unshift(item);
-      saveDB(true); showToast('Aset disimpan!');
+      if (idx >= 0) {
+        db.assets[idx] = item;
+        showToast('Perubahan aset tersimpan!');
+      } else {
+        db.assets.unshift(item);
+        form.editingId = item.id;
+        showToast('Aset baru disimpan ke Daftar Aset!');
+      }
+      saveDB(true);
+      renderEditor();
     });
 
     $('btnResetForm').addEventListener('click', () => {
-      form = { editingId: null, tipe: 'IL', oldCode: getNextCode('IL'), plainName: '', ext: '.eps', kwRaw: '', appliedKeywords: [], kwApplied: true, selectedAgencyId: 'shutterstock', titlesByAgency: {}, statuses: {} };
-      $('oldCodeInput').value = form.oldCode; $('plainNameInput').value = ''; $('kwRawInput').value = ''; renderEditor();
+      const nextTipe = form.tipe || 'IL';
+      form = {
+        editingId: null,
+        tipe: nextTipe,
+        oldCode: getNextCode(nextTipe),
+        plainName: '',
+        ext: nextTipe === 'EL' ? '.svg' : '.eps',
+        kwRaw: '',
+        appliedKeywords: [],
+        kwApplied: true,
+        selectedAgencyId: getAgenciesForType(nextTipe)[0]?.id || '',
+        titlesByAgency: {},
+        statuses: {}
+      };
+      $('oldCodeInput').value = form.oldCode;
+      $('plainNameInput').value = '';
+      $('kwRawInput').value = '';
+      $('agencyTitleInput').value = '';
+      renderEditor();
+      showToast('Form baru siap diisi.');
     });
 
-    $('btnAddRiskyKw').addEventListener('click', () => {
-      const vals = parseKeywords($('newRiskyKwInput').value).map(v => v.toLowerCase());
-      if (!vals.length) return;
-      db.settings.riskyKeywords = [...new Set([...db.settings.riskyKeywords, ...vals])];
-      $('newRiskyKwInput').value = ''; saveDB(false); renderRulesPanel(); renderEditor(); showToast('Keyword rawan ditambahkan.');
-    });
-    $('riskyKwManageContainer').addEventListener('click', e => {
-      const btn = e.target.closest('[data-del-risky]');
-      if (!btn) return;
-      db.settings.riskyKeywords.splice(Number(btn.dataset.delRisky), 1);
-      saveDB(false); renderRulesPanel(); renderEditor();
-    });
-    $('btnAddPreset').addEventListener('click', () => {
-      const name = $('newPresetName').value.trim();
-      const tags = parseKeywords($('newPresetTags').value);
-      if (!name || !tags.length) return showToast('Isi nama dan keyword preset.');
-      db.settings.keywordPresets.push({ id: 'p-' + Date.now().toString(36), name, tags });
-      $('newPresetName').value = ''; $('newPresetTags').value = '';
-      saveDB(false); renderRulesPanel(); renderEditor(); showToast('Preset disimpan.');
-    });
-    $('presetsManageContainer').addEventListener('click', e => {
-      const btn = e.target.closest('[data-del-preset]');
-      if (!btn) return;
-      db.settings.keywordPresets.splice(Number(btn.dataset.delPreset), 1);
-      saveDB(false); renderRulesPanel(); renderEditor();
-    });
-
+    // Daftar Aset (Auto-save status, tanggal, catatan & 2-klik hapus)
     $('assetSearchInput').addEventListener('input', renderAssetsCards);
     $('assetTypeFilter').addEventListener('change', renderAssetsCards);
     $('assetStatusFilter').addEventListener('change', renderAssetsCards);
+
+    $('assetsCardsContainer').addEventListener('change', e => {
+      const el = e.target.closest('[data-inline-asset]');
+      if (!el) return;
+      const field = el.dataset.inlineField;
+      if (field !== 'status' && field !== 'uploadDate') return;
+      if (isLocked) {
+        renderAssetsCards();
+        return showToast('Buka Mode Edit dulu untuk mengubah status/tanggal.');
+      }
+      const asset = db.assets.find(x => x.id === el.dataset.inlineAsset);
+      if (!asset) return;
+      if (!asset.statuses) asset.statuses = {};
+      const agId = el.dataset.inlineAgency;
+      const prev = getStatusObj(asset.statuses, agId);
+      prev[field] = el.value;
+      if (field === 'status' && (el.value === 'UPLOADED' || el.value === 'APPROVED') && !prev.uploadDate) {
+        prev.uploadDate = todayISO();
+      }
+      asset.statuses[agId] = prev;
+      asset.updatedAt = new Date().toLocaleString('id-ID');
+      saveDB(true);
+      renderAssetsCards();
+      showToast(`Status tersimpan (${STATUS_META[prev.status].id}).`);
+    });
+
+    $('assetsCardsContainer').addEventListener('input', e => {
+      const el = e.target.closest('[data-inline-asset]');
+      if (!el || el.dataset.inlineField !== 'note') return;
+      const asset = db.assets.find(x => x.id === el.dataset.inlineAsset);
+      if (!asset) return;
+      if (!asset.statuses) asset.statuses = {};
+      const agId = el.dataset.inlineAgency;
+      const prev = getStatusObj(asset.statuses, agId);
+      prev.note = el.value;
+      asset.statuses[agId] = prev;
+      asset.updatedAt = new Date().toLocaleString('id-ID');
+      saveDB(false);
+    });
+
     $('assetsCardsContainer').addEventListener('click', e => {
       const copyBtn = e.target.closest('[data-copy-text]');
       if (copyBtn) return copyText(copyBtn.dataset.copyText, copyBtn.dataset.copyLabel);
+
       const chipBtn = e.target.closest('[data-chip-note]');
       if (chipBtn) {
         const a = db.assets.find(x => x.id === chipBtn.dataset.chipAsset);
@@ -1818,204 +2241,234 @@
         const prev = getStatusObj(a.statuses, chipBtn.dataset.chipAgency);
         prev.note = prev.note ? `${prev.note}, ${chipBtn.dataset.chipNote}` : chipBtn.dataset.chipNote;
         a.statuses[chipBtn.dataset.chipAgency] = prev;
-        saveDB(true); renderAssetsCards(); return;
+        saveDB(true);
+        renderAssetsCards();
+        return;
       }
+
       const editBtn = e.target.closest('[data-edit-asset]');
       if (editBtn) {
         const item = db.assets.find(a => a.id === editBtn.dataset.editAsset);
         if (!item) return;
         form = {
-          editingId: item.id, tipe: item.tipe, oldCode: item.oldCode || '', plainName: item.plainName || '',
-          ext: item.ext || '.eps', kwRaw: (item.keywords || []).join(', '), appliedKeywords: [...(item.keywords || [])],
-          kwApplied: true, selectedAgencyId: getAgenciesForType(item.tipe)[0]?.id || '',
-          titlesByAgency: { ...(item.titlesByAgency || {}) }, statuses: JSON.parse(JSON.stringify(item.statuses || {}))
+          editingId: item.id,
+          tipe: item.tipe || 'IL',
+          oldCode: item.oldCode || '',
+          plainName: item.plainName || '',
+          ext: item.ext || '.eps',
+          kwRaw: (item.keywords || []).join(', '),
+          appliedKeywords: [...(item.keywords || [])],
+          kwApplied: true,
+          selectedAgencyId: getAgenciesForType(item.tipe)[0]?.id || '',
+          titlesByAgency: { ...(item.titlesByAgency || {}) },
+          statuses: JSON.parse(JSON.stringify(item.statuses || {}))
         };
-        $('oldCodeInput').value = form.oldCode; $('plainNameInput').value = form.plainName; $('kwRawInput').value = form.kwRaw;
-        activeMainTab = 'editor'; renderMainTabs(); renderEditor();
+        $('oldCodeInput').value = form.oldCode;
+        $('plainNameInput').value = form.plainName;
+        $('kwRawInput').value = form.kwRaw;
+        activeMainTab = 'editor';
+        renderMainTabs();
+        renderEditor();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
+
       const delBtn = e.target.closest('[data-del-asset]');
       if (delBtn) {
-        if (isLocked) return showToast('Buka kunci dulu untuk menghapus aset.');
-        if (delBtn.dataset.confirmDel !== '1') {
-          delBtn.dataset.confirmDel = '1';
-          delBtn.textContent = 'Yakin?';
+        if (isLocked) return showToast('Buka Mode Edit dulu untuk menghapus.');
+        if (delBtn.dataset.armed !== '1') {
+          delBtn.dataset.armed = '1';
+          delBtn.textContent = 'Yakin Hapus?';
           setTimeout(() => {
-            if (delBtn.isConnected) {
-              delBtn.dataset.confirmDel = '0';
-              delBtn.textContent = 'Hapus';
+            if (document.body.contains(delBtn) && delBtn.dataset.armed === '1') {
+              delBtn.dataset.armed = '';
+              delBtn.textContent = lang() === 'en' ? 'Delete' : 'Hapus';
             }
           }, 3000);
           return;
         }
-        db.assets = db.assets.filter(a => a.id !== delBtn.dataset.delAsset);
+        const id = delBtn.dataset.delAsset;
+        db.assets = db.assets.filter(a => a.id !== id);
+        if (form.editingId === id) form.editingId = null;
         saveDB(true);
         renderAssetsCards();
         showToast('Aset dihapus.');
       }
     });
 
-    // Simpan perubahan status, tanggal, dan catatan langsung di Daftar Aset
-    $('assetsCardsContainer').addEventListener('change', e => {
-      const el = e.target.closest('[data-inline-asset]');
-      if (!el) return;
-      const assetId = el.dataset.inlineAsset;
-      const agencyId = el.dataset.inlineAgency;
-      const field = el.dataset.inlineField;
-      const asset = db.assets.find(x => x.id === assetId);
-      if (!asset) return;
-      if (!asset.statuses) asset.statuses = {};
-      const st = getStatusObj(asset.statuses, agencyId);
+    // Rules (Risky Keywords & Presets)
+    $('btnAddRiskyKw').addEventListener('click', () => {
+      const vals = parseKeywords($('newRiskyKwInput').value).map(v => v.toLowerCase());
+      if (!vals.length) return;
+      db.settings.riskyKeywords = [...new Set([...db.settings.riskyKeywords, ...vals])];
+      $('newRiskyKwInput').value = '';
+      saveDB(false);
+      renderRulesPanel();
+      renderEditor();
+      showToast('Keyword rawan ditambahkan.');
+    });
+    $('riskyKwManageContainer').addEventListener('click', e => {
+      const btn = e.target.closest('[data-del-risky]');
+      if (!btn) return;
+      db.settings.riskyKeywords.splice(Number(btn.dataset.delRisky), 1);
+      saveDB(false);
+      renderRulesPanel();
+      renderEditor();
+    });
+    $('btnAddPreset').addEventListener('click', () => {
+      const name = $('newPresetName').value.trim();
+      const tags = parseKeywords($('newPresetTags').value);
+      if (!name || !tags.length) return showToast('Isi nama dan keyword preset.');
+      db.settings.keywordPresets.push({ id: 'p-' + Date.now().toString(36), name, tags });
+      $('newPresetName').value = '';
+      $('newPresetTags').value = '';
+      saveDB(false);
+      renderRulesPanel();
+      renderEditor();
+      showToast('Preset disimpan!');
+    });
+    $('presetsManageContainer').addEventListener('click', e => {
+      const btn = e.target.closest('[data-del-preset]');
+      if (!btn) return;
+      db.settings.keywordPresets.splice(Number(btn.dataset.delPreset), 1);
+      saveDB(false);
+      renderRulesPanel();
+      renderEditor();
+    });
 
-      if (field === 'status') {
-        if (isLocked) { renderAssetsCards(); return showToast('Buka kunci dulu untuk mengubah status.'); }
-        st.status = STATUS_META[el.value] ? el.value : 'BELUM';
-        if ((st.status === 'UPLOADED' || st.status === 'APPROVED') && !st.uploadDate) {
-          st.uploadDate = todayISO();
+    // Modal Mikrostok
+    $('btnOpenAgencyModalStep3').addEventListener('click', () => openAgencyModal(null));
+    $('btnOpenAgencyModalTab').addEventListener('click', () => openAgencyModal(null));
+    $('btnCloseAgencyModal').addEventListener('click', closeAgencyModal);
+    $('btnCancelAgencyModal').addEventListener('click', closeAgencyModal);
+
+    $('addAgencyForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = $('editAgencyId').value.trim();
+      const name = $('newAgencyName').value.trim();
+      const tipe = $('newAgencyType').value;
+      const maxTitle = Math.max(10, parseInt($('newAgencyMaxTitle').value, 10) || 200);
+      const maxKw = Math.max(1, parseInt($('newAgencyMaxKw').value, 10) || 50);
+      const sep = $('newAgencySep').value;
+      if (!name) return showToast('Isi nama agensi.');
+
+      if (editId) {
+        const idx = db.agencies.findIndex(a => a.id === editId);
+        if (idx >= 0) db.agencies[idx] = { ...db.agencies[idx], name, tipe, maxTitle, maxKw, sep };
+        showToast('Agensi diperbarui!');
+      } else {
+        const id = slugify(name) + '-' + Date.now().toString(36).slice(-3);
+        db.agencies.push({ id, name, tipe, maxTitle, maxKw, sep });
+        showToast('Agensi baru ditambahkan!');
+      }
+      saveDB(false);
+      closeAgencyModal();
+      renderAgenciesTable();
+      renderEditor();
+      renderBackupPanel();
+    });
+
+    $('agenciesTableBody').addEventListener('click', e => {
+      const editBtn = e.target.closest('[data-edit-agency]');
+      if (editBtn) {
+        const ag = db.agencies.find(a => a.id === editBtn.dataset.editAgency);
+        if (ag) openAgencyModal(ag);
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-agency]');
+      if (delBtn) {
+        if (db.agencies.length <= 1) return showToast('Minimal sisakan 1 agensi.');
+        if (delBtn.dataset.armed !== '1') {
+          delBtn.dataset.armed = '1';
+          delBtn.textContent = 'Yakin?';
+          setTimeout(() => {
+            if (document.body.contains(delBtn) && delBtn.dataset.armed === '1') {
+              delBtn.dataset.armed = '';
+              delBtn.textContent = 'Hapus';
+            }
+          }, 3000);
+          return;
         }
-        if (st.status === 'BELUM') {
-          st.uploadDate = '';
-        }
-        asset.statuses[agencyId] = st;
-        asset.updatedAt = new Date().toLocaleString('id-ID');
-        saveDB(true);
-        renderAssetsCards();
-        const agName = db.agencies.find(g => g.id === agencyId)?.name || agencyId;
-        showToast(`${agName}: diubah ke ${STATUS_META[st.status].label}`);
-      } else if (field === 'uploadDate') {
-        if (isLocked) { renderAssetsCards(); return showToast('Buka kunci dulu untuk mengubah tanggal.'); }
-        st.uploadDate = el.value;
-        asset.statuses[agencyId] = st;
-        asset.updatedAt = new Date().toLocaleString('id-ID');
-        saveDB(true);
-        showToast('Tanggal upload disimpan.');
-      } else if (field === 'note') {
-        st.note = el.value;
-        asset.statuses[agencyId] = st;
-        asset.updatedAt = new Date().toLocaleString('id-ID');
-        saveDB(true);
+        db.agencies = db.agencies.filter(a => a.id !== delBtn.dataset.delAgency);
+        saveDB(false);
+        renderAgenciesTable();
+        renderEditor();
+        renderBackupPanel();
+        showToast('Agensi dihapus.');
       }
     });
 
-    // Simpan catatan secara lokal saat mengetik tanpa kehilangan fokus kursor
-    $('assetsCardsContainer').addEventListener('input', e => {
-      const el = e.target.closest('[data-inline-field="note"]');
-      if (!el) return;
-      const asset = db.assets.find(x => x.id === el.dataset.inlineAsset);
-      if (!asset) return;
-      if (!asset.statuses) asset.statuses = {};
-      const st = getStatusObj(asset.statuses, el.dataset.inlineAgency);
-      st.note = el.value;
-      asset.statuses[el.dataset.inlineAgency] = st;
-      asset.updatedAt = new Date().toLocaleString('id-ID');
-      saveDB(false);
-    });
-
+    // Backup, PIN, Sheets, JSON & CSV
     $('btnSavePin').addEventListener('click', () => {
       const val = $('pinCodeInput').value.trim();
-      if (!/^\d{4}$/.test(val)) return showToast('PIN harus 4 angka.');
-      db.settings.pinCode = val; db.settings.pinEnabled = true; saveDB(false); renderBackupPanel(); showToast('PIN disimpan!');
+      if (!/^\d{4}$/.test(val)) return showToast('PIN harus tepat 4 angka.');
+      db.settings.pinCode = val;
+      db.settings.pinEnabled = true;
+      $('pinCodeInput').value = '';
+      saveDB(false);
+      renderBackupPanel();
+      showToast('PIN disimpan & diaktifkan!');
     });
-    $('pinEnabledToggle').addEventListener('change', e => { db.settings.pinEnabled = e.target.checked; saveDB(false); renderBackupPanel(); });
+    $('pinEnabledToggle').addEventListener('change', e => {
+      if (e.target.checked && !/^\d{4}$/.test(db.settings.pinCode || '')) {
+        e.target.checked = false;
+        return showToast('Isi & klik Simpan PIN 4 angka terlebih dahulu.');
+      }
+      db.settings.pinEnabled = e.target.checked;
+      saveDB(false);
+      renderBackupPanel();
+    });
+
     $('sheetsUrlInput').addEventListener('input', e => { db.settings.sheetsUrl = e.target.value.trim(); saveDB(false); });
+    $('btnSaveSheetsCfg').addEventListener('click', () => {
+      db.settings.sheetsUrl = ($('sheetsUrlInput').value || '').trim();
+      saveDB(false);
+      showToast('URL Google Sheets disimpan!');
+    });
     $('autoBackupSheetsToggle').addEventListener('change', e => { db.settings.autoBackupSheets = e.target.checked; saveDB(false); });
     $('btnPullSheetsNow').addEventListener('click', () => pullFromSheets());
     $('btnBackupSheetsNow').addEventListener('click', () => sendBackupToSheets(false));
+
+    // Export & Import JSON
     $('btnExportJson').addEventListener('click', () => {
-      const jsonStr = JSON.stringify(db, null, 2);
-      const blob = new Blob([jsonStr], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `mikrostok-backup-${todayISO()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(a.href);
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      downloadBlob(blob, `backup-mikrostok-${todayISO()}.json`);
       showToast('Backup JSON berhasil diunduh!');
     });
+
     $('importJsonInput').addEventListener('change', e => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = ev => {
         try {
-          const parsed = JSON.parse(String(reader.result || '{}'));
-          if (!parsed || typeof parsed !== 'object') throw new Error('Format JSON tidak valid.');
+          const parsed = JSON.parse(String(ev.target.result || '{}'));
+          if (!Array.isArray(parsed.assets)) throw new Error('Format JSON tidak memiliki daftar assets.');
           if (Array.isArray(parsed.agencies) && parsed.agencies.length) db.agencies = parsed.agencies;
-          if (Array.isArray(parsed.assets)) db.assets = parsed.assets;
+          db.assets = parsed.assets;
           if (parsed.settings && typeof parsed.settings === 'object') {
             db.settings = { ...db.settings, ...parsed.settings };
           }
           saveDB(false);
           applyTheme();
           applyLanguage();
-          renderStats();
           renderEditor();
           renderAssetsCards();
-          renderRulesPanel();
           renderAgenciesTable();
+          renderRulesPanel();
           renderBackupPanel();
-          showToast('Data JSON berhasil diimpor!');
+          showToast(`Import JSON sukses (${db.assets.length} aset)!`);
         } catch (err) {
-          showToast(`Gagal import JSON: ${err.message || 'File rusak'}`);
+          showToast(`Gagal import JSON: ${err.message}`);
         } finally {
           e.target.value = '';
         }
       };
       reader.readAsText(file);
     });
+
+    // Export CSV & Bulk Mark Uploaded
     $('csvOnlyBelumToggle').addEventListener('change', e => { db.settings.csvOnlyBelum = e.target.checked; saveDB(false); });
-    $('importCsvTemplateInput').addEventListener('change', e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const agId = $('csvTemplateAgencySelect').value;
-      if (!agId) { e.target.value = ''; return showToast('Pilih agensi dulu.'); }
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const rawText = String(reader.result || '').replace(/^\uFEFF/, '');
-          const firstLine = rawText.split(/\r?\n/).find(l => l.trim().length > 0);
-          if (!firstLine) throw new Error('File CSV kosong.');
-          const semiCount = (firstLine.match(/;/g) || []).length;
-          const commaCount = (firstLine.match(/,/g) || []).length;
-          const delimiter = semiCount > commaCount ? ';' : ',';
-          const headers = parseCsvLine(firstLine, delimiter).map(h => h.trim()).filter(Boolean);
-          if (!headers.length) throw new Error('Header kolom tidak ditemukan.');
-          if (!db.settings.csvTemplates || typeof db.settings.csvTemplates !== 'object') {
-            db.settings.csvTemplates = {};
-          }
-          db.settings.csvTemplates[agId] = {
-            sampleName: file.name,
-            delimiter,
-            headers,
-            updatedAt: todayISO()
-          };
-          saveDB(false);
-          renderCsvTemplateList();
-          const agName = db.agencies.find(g => g.id === agId)?.name || agId;
-          showToast(`Template CSV ${agName} tersimpan (${headers.length} kolom)!`);
-        } catch (err) {
-          showToast(`Gagal membaca CSV: ${err.message || 'Format tidak valid'}`);
-        } finally {
-          e.target.value = '';
-        }
-      };
-      reader.readAsText(file);
-    });
-    $('csvTemplateList').addEventListener('click', e => {
-      const delBtn = e.target.closest('[data-del-csv-tpl]');
-      if (!delBtn) return;
-      const agId = delBtn.dataset.delCsvTpl;
-      if (db.settings.csvTemplates && db.settings.csvTemplates[agId]) {
-        delete db.settings.csvTemplates[agId];
-        saveDB(false);
-        renderCsvTemplateList();
-        showToast('Template CSV dihapus.');
-      }
-    });
-    $('canvaArtistInput').addEventListener('input', e => { db.settings.canvaArtist = e.target.value; saveDB(false); });
-    $('canvaLocaleInput').addEventListener('input', e => { db.settings.canvaLocale = e.target.value; saveDB(false); });
-    $('shutterstockCatInput').addEventListener('input', e => { db.settings.shutterstockCategories = e.target.value; saveDB(false); });
     $('btnExportCsv').addEventListener('click', () => exportCsv($('csvAgencyFilter').value || 'all'));
     $('btnBulkMarkUploaded').addEventListener('click', () => {
       if (!lastExportedTargets.length) return;
@@ -2028,18 +2481,75 @@
       });
       saveDB(true);
       $('btnBulkMarkUploaded').classList.add('hidden');
+      if (activeMainTab === 'assets') renderAssetsCards();
       showToast(`${lastExportedTargets.length} aset ditandai Uploaded!`);
     });
 
-    $('footerYear').textContent = new Date().getFullYear();
+    // Template Sampel CSV & Pengaturan Default
+    $('importCsvSampleInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const agId = $('csvSampleAgencySelect').value || 'freepik';
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const { headers, delimiter } = parseCsvHeaderLine(String(ev.target.result || ''));
+        if (!headers.length) {
+          e.target.value = '';
+          return showToast('Header CSV sampel tidak terbaca.');
+        }
+        if (!db.settings.csvTemplates) db.settings.csvTemplates = {};
+        db.settings.csvTemplates[agId] = {
+          sampleName: file.name,
+          delimiter,
+          headers
+        };
+        saveDB(false);
+        renderCsvTemplateList();
+        showToast(`Template ${file.name} disimpan (${headers.length} kolom, pemisah "${delimiter}").`);
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    $('csvTemplateList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-del-csv-tpl]');
+      if (!btn) return;
+      const agId = btn.dataset.delCsvTpl;
+      if (db.settings.csvTemplates) delete db.settings.csvTemplates[agId];
+      saveDB(false);
+      renderCsvTemplateList();
+      showToast('Template CSV dihapus.');
+    });
+
+    $('freepikHeaderPreset').addEventListener('change', e => {
+      db.settings.freepikHeaderPreset = e.target.value;
+      saveDB(false);
+    });
+    $('canvaArtistInput').addEventListener('input', e => { db.settings.canvaArtist = e.target.value; saveDB(false); });
+    $('canvaLocaleInput').addEventListener('input', e => { db.settings.canvaLocale = e.target.value; saveDB(false); });
+    $('shutterstockCatInput').addEventListener('input', e => { db.settings.shutterstockCategories = e.target.value; saveDB(false); });
+
+    $('btnSaveCsvDefaults').addEventListener('click', () => {
+      db.settings.canvaArtist = ($('canvaArtistInput').value || '').trim();
+      db.settings.canvaLocale = ($('canvaLocaleInput').value || 'en').trim() || 'en';
+      db.settings.shutterstockCategories = ($('shutterstockCatInput').value || '').trim();
+      db.settings.freepikHeaderPreset = $('freepikHeaderPreset').value || 'filename;title;keywords';
+      saveDB(false);
+      showToast('Pengaturan CSV berhasil disimpan!');
+    });
+
+    // ---- INIT ----
+    $('footerYear').textContent = String(new Date().getFullYear());
+    $('geminiApiKeyInput').value = db.settings.geminiApiKey || '';
+    $('aiCustomStyleInput').value = db.settings.aiCustomStyle || '';
+    form.oldCode = getNextCode('IL');
+    $('oldCodeInput').value = form.oldCode;
+    form.selectedAgencyId = getAgenciesForType('IL')[0]?.id || 'shutterstock';
+
     applyTheme();
     applyLanguage();
     checkAppLock();
-    form.oldCode = getNextCode('IL');
-    $('oldCodeInput').value = form.oldCode;
     renderStats();
-    renderLockButtons();
-    renderMainTabs();
     renderEditor();
   })();
   </script>
